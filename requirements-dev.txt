@@ -1,0 +1,3 @@
+pytest>=8
+pillow>=10   # tools/art/make_art.py only
+numpy>=1.26  # tools/art/make_art.py only

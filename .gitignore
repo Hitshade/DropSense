@@ -1,0 +1,7 @@
+inputs/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+tools/sources.lock.proposed.json

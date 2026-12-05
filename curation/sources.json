@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sources": {
+    "FDB": {
+      "title": "ForeverDB at e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe: qx item objectives, repeatable flag (specialFlags bit 1), reputation rewards; qg quest givers",
+      "url": "https://github.com/foreverfraddons/forever-db/tree/e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe",
+      "note": "Read at build time with the restricted Lua parser. Each curated record must still match these edges or the build fails."
+    },
+    "WH-Q7902": {
+      "title": "Wowhead WoW Forever quest 7902 'Vibrant Plumes' (human cross-check)",
+      "url": "https://www.wowhead.com/forever/quest=7902/vibrant-plumes",
+      "checked": "2026-12-05",
+      "note": "Page showed: starts and ends at Yebb Neblegear, objective 5x Vibrant Plume, Sharable, +100 Darkmoon Faire reputation. Consulted for verification only; no text or data copied."
+    },
+    "WH-I5117": {
+      "title": "Wowhead WoW Forever item 5117 'Vibrant Plume' (human cross-check)",
+      "url": "https://www.wowhead.com/forever/item=5117/vibrant-plume",
+      "checked": "2026-12-05",
+      "note": "Page listed 53 'dropped by' NPCs including Northspring Windcaller, Primitive Owlbeast and Frayfeather Hippogryph, which the shipped EG Link layer also observed. Consulted for verification only; nothing copied."
+    },
+    "DT": {
+      "title": "Forever Drop Tables shared data at b3ea6f02c1a673c54334da6671cb821732b10c76",
+      "url": "https://github.com/valcheffnet/DropTables/tree/b3ea6f02c1a673c54334da6671cb821732b10c76/data"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Embedded libraries (unchanged copies, taken from BuffTap's Libs folder, which documents them as the official
+LibDBIcon v12.0.3 release: https://repos.wowace.com/wow/libdbicon-1-0/tags/v12.0.3/):
+
+- LibStub (minor 2): public domain (see source header).
+- CallbackHandler-1.0 (minor 8) and LibDBIcon-1.0 (minor 56): Ace3-style BSD licence, see LICENSE-Ace3.txt.
+- LibDataBroker-1.1: copyright its authors; embedded as its official project instructs
+  (https://www.wowace.com/projects/libdatabroker-1-1). See README.textile.
+
+These libraries are not covered by DropSense's GPL-3.0-or-later licence. They are used only for the
+minimap button and data-broker launcher.

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "taxonomy": [
+    {"key": "wishlist",           "default": true,  "priority": 1000, "bypassFloor": true},
+    {"key": "darkmoon",           "default": true,  "priority": 90,   "bypassFloor": false},
+    {"key": "reputation",         "default": true,  "priority": 85,   "bypassFloor": false},
+    {"key": "rare_recipe",        "default": true,  "priority": 80,   "bypassFloor": true},
+    {"key": "collectible",        "default": true,  "priority": 75,   "bypassFloor": true},
+    {"key": "forever_special",    "default": true,  "priority": 75,   "bypassFloor": false},
+    {"key": "consumable_material","default": true,  "priority": 65,   "bypassFloor": false},
+    {"key": "profession",         "default": true,  "priority": 55,   "bypassFloor": false},
+    {"key": "quest",              "default": false, "priority": 50,   "bypassFloor": false},
+    {"key": "market",             "default": true,  "priority": 40,   "bypassFloor": false},
+    {"key": "gear",               "default": false, "priority": 20,   "bypassFloor": false},
+    {"key": "vendor",             "default": false, "priority": 5,    "bypassFloor": false}
+  ],
+  "runtimeClassRules": [
+    {"classID": 7,  "subclassID": null, "key": "profession",  "label": "CRAFTING_SUBCLASS", "note": "Trade Goods; subclass name comes from the game client (GetItemSubClassInfo)."},
+    {"classID": 9,  "subclassID": null, "key": "rare_recipe", "label": "RECIPE",            "note": "Recipe class. Called Recipe, never 'rare', unless a curated record says so."},
+    {"classID": 15, "subclassID": 2,    "key": "collectible", "label": "PET",               "note": "Miscellaneous > Companion Pets"},
+    {"classID": 15, "subclassID": 5,    "key": "collectible", "label": "MOUNT",             "note": "Miscellaneous > Mount"},
+    {"classID": 12, "subclassID": null, "key": "quest",       "label": "QUEST_ITEM",        "note": "Quest class: labelled 'may require quest'."},
+    {"classID": 2,  "subclassID": null, "key": "gear",        "label": "GEAR",              "note": "Weapon"},
+    {"classID": 4,  "subclassID": null, "key": "gear",        "label": "GEAR",              "note": "Armor"}
+  ],
+  "vendorRule": "Poor quality (0) items with a positive client sell price are 'vendor'. Unknown sell price never becomes vendor.",
+  "evidenceReliability": {"observed": 3, "alternate": 2, "reference": 1, "classic": 0},
+  "sampleBands": {"low": 10, "established": 50}
+}

@@ -1,0 +1,1279 @@
+{
+ "schema": 1,
+ "licence": "CC-BY-SA-4.0 (original curation; facts cross-checked against the sources listed)",
+ "records": [
+  {
+   "itemId": 4363,
+   "sourceName": "Copper Modulator",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7894
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 4582,
+   "sourceName": "Soft Bushy Tail",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7901
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 5117,
+   "sourceName": "Vibrant Plume",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7902
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB",
+    "WH-Q7902",
+    "WH-I5117"
+   ],
+   "review": "verified-public",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "high",
+   "asOf": "2026-12-05",
+   "quantity": 5
+  },
+  {
+   "itemId": 5134,
+   "sourceName": "Small Furry Paw",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7899
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 8483,
+   "sourceName": "Wastewander Water Pouch",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    1878
+   ],
+   "factions": [
+    369
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 9259,
+   "sourceName": "Troll Tribal Necklace",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    2881
+   ],
+   "factions": [
+    471
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 11382,
+   "sourceName": "Blood of the Mountain",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    6646
+   ],
+   "factions": [
+    59
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 11404,
+   "sourceName": "Evil Bat Eye",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7903,
+    7943
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 11407,
+   "sourceName": "Torn Bear Pelt",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    7900
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 12840,
+   "sourceName": "Minion's Scourgestone",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    5402,
+    5408,
+    5510
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 12841,
+   "sourceName": "Invader's Scourgestone",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    5403,
+    5407,
+    5509
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 12843,
+   "sourceName": "Corruptor's Scourgestone",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    5404,
+    5406,
+    5508
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 14047,
+   "sourceName": "Runecloth",
+   "key": "reputation",
+   "label": "CLOTH_TURNIN",
+   "quests": [
+    7796,
+    7801,
+    7806,
+    7812,
+    7819,
+    7825,
+    7832,
+    7837
+   ],
+   "factions": [
+    47,
+    54,
+    68,
+    69,
+    72,
+    76,
+    81,
+    530,
+    2778,
+    2779
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 17010,
+   "sourceName": "Fiery Core",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    6643
+   ],
+   "factions": [
+    59
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 17011,
+   "sourceName": "Lava Core",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    6644
+   ],
+   "factions": [
+    59
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 18945,
+   "sourceName": "Dark Iron Residue",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    7737
+   ],
+   "factions": [
+    59
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19698,
+   "sourceName": "Zulian Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8195
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19699,
+   "sourceName": "Razzashi Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8195
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19700,
+   "sourceName": "Hakkari Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8195
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19701,
+   "sourceName": "Gurubashi Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8238
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19702,
+   "sourceName": "Vilebranch Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8238
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19703,
+   "sourceName": "Witherbark Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8238
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19704,
+   "sourceName": "Sandfury Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8239
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19705,
+   "sourceName": "Skullsplitter Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8239
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19706,
+   "sourceName": "Bloodscalp Coin",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8239
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19813,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8184
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19814,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8186
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19815,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8185
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19816,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8187
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19817,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8188
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19818,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8189
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19819,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8190
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19820,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8191
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19821,
+   "sourceName": "Punctured Voodoo Doll",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8192
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 19933,
+   "sourceName": "Glowing Scorpid Blood",
+   "key": "darkmoon",
+   "label": "DMF_TURNIN",
+   "quests": [
+    8222,
+    8223
+   ],
+   "factions": [
+    909
+   ],
+   "conditions": [
+    "repeatable",
+    "event"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 20404,
+   "sourceName": "Encrypted Twilight Text",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8319
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 20513,
+   "sourceName": "Abyssal Crest",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8362
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 20514,
+   "sourceName": "Abyssal Signet",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8363
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 20515,
+   "sourceName": "Abyssal Scepter",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8364
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 20803,
+   "sourceName": "Twilight Battle Orders",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8498
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 21229,
+   "sourceName": "Qiraji Lord's Insignia",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8595
+   ],
+   "factions": [
+    609
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 21377,
+   "sourceName": "Deadwood Headdress Feather",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8466,
+    8467
+   ],
+   "factions": [
+    576
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 21383,
+   "sourceName": "Winterfall Spirit Beads",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8469
+   ],
+   "factions": [
+    576
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22523,
+   "sourceName": "Insignia of the Dawn",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9221,
+    9222,
+    9223,
+    9224,
+    9225,
+    9226,
+    9227,
+    9228
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22524,
+   "sourceName": "Insignia of the Crusade",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9211,
+    9213,
+    9221,
+    9222,
+    9223,
+    9224,
+    9225,
+    9226
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22525,
+   "sourceName": "Crypt Fiend Parts",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9125
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22526,
+   "sourceName": "Bone Fragments",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9127
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22527,
+   "sourceName": "Core of Elements",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9129
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22528,
+   "sourceName": "Dark Iron Scraps",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9132
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22529,
+   "sourceName": "Savage Frond",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    9137
+   ],
+   "factions": [
+    529
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  },
+  {
+   "itemId": 22637,
+   "sourceName": "Primal Hakkari Idol",
+   "key": "reputation",
+   "label": "REP_TURNIN",
+   "quests": [
+    8184,
+    8185,
+    8186,
+    8187,
+    8188,
+    8189,
+    8190,
+    8191
+   ],
+   "factions": [
+    270
+   ],
+   "conditions": [
+    "repeatable",
+    "faction"
+   ],
+   "sourceRefs": [
+    "FDB"
+   ],
+   "review": "source-edge",
+   "reviewer": "Claude (automated FDB cross-check, DropSense 1.0.0-beta.1)",
+   "reviewedOn": "2026-12-05",
+   "confidence": "medium",
+   "asOf": "2026-12-05"
+  }
+ ]
+}

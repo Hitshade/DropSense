@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "note": "Items or NPCs removed from the distributable observed layers, each with a reason and evidence. Empty for 1.0.0-beta.1: no sourced removal evidence was found, and small samples are never treated as removal.",
+  "items": [],
+  "npcs": []
+}

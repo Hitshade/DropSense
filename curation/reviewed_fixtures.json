@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "note": "Real NPC/item pairs checked against a human-readable reference. Tests assert the build reproduces these from the pinned inputs.",
+  "fixtures": [
+    {
+      "npcId": 5366, "npcName": "Northspring Windcaller", "itemId": 5117, "itemName": "Vibrant Plume",
+      "layer": "alternate", "source": "EGL",
+      "expect": {"kills": 16, "lootable": 16, "opened": 15, "drops": 4},
+      "purpose": "darkmoon",
+      "crossCheck": "WH-I5117 lists Northspring Windcaller as a Vibrant Plume source (2026-12-05).",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "npcId": 2928, "npcName": "Primitive Owlbeast", "itemId": 5117, "itemName": "Vibrant Plume",
+      "layer": "alternate", "source": "EGL",
+      "expect": {"kills": 61, "lootable": 59, "opened": 59, "drops": 6},
+      "purpose": "darkmoon",
+      "crossCheck": "WH-I5117 lists Primitive Owlbeast (2026-12-05).",
+      "reviewedOn": "2026-12-05"
+    },
+    {
+      "npcId": 1529, "npcName": "Bleeding Horror", "itemId": 2589, "itemName": "Linen Cloth",
+      "layer": "observed", "source": "DT",
+      "expect": {"kills": 147, "lootable": 131, "opened": 121},
+      "purpose": null,
+      "crossCheck": "DT data/README.md uses this npc/item pair as its worked example (solo bucket only); the build sums all group buckets.",
+      "reviewedOn": "2026-12-05"
+    }
+  ]
+}
