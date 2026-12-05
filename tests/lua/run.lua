@@ -342,6 +342,24 @@ test("prices: Auctionator estimate makes a market row above threshold", function
   ok(found.primary.text:find("2g 50s"), found.primary.text)
 end)
 
+test("prices: a 5 silver auction estimate qualifies at a 5 silver cutoff", function()
+  local ns = fresh()
+  _G.TSM_API = { GetCustomPriceValue = function(_, item)
+    if item == "i:9001" then return 500 end
+  end }
+  local function listed()
+    local r = ns.Ranking:Select(100, ns.db, true)
+    for _, row in ipairs(r.rows) do
+      if row.itemId == 9001 then return row.primary.key end
+    end
+  end
+  eq(listed(), nil, "below default cutoff")
+  ns.Settings:Set("priceThreshold", 500)
+  eq(listed(), "market", "equal to cutoff")
+  ns.Settings:Set("priceThreshold", 1000)
+  eq(listed(), nil, "below 10 silver cutoff")
+end)
+
 test("prices: malformed provider output is unknown", function()
   local ns = fresh()
   local values = { -5, 0, "12", 0/0, math.huge }
@@ -675,7 +693,14 @@ test("options controls: every switch, slider, dropdown and page works", function
       c:Click()
       switches = switches + 1
     elseif rawget(c, "edit") then
-      c.edit:SetText("4"); c.edit:Fire("OnEnterPressed")
+      if c.label:GetText() == ns.L.OPT_THRESHOLD then
+        c.edit:SetText("5"); c.edit:Fire("OnEnterPressed")
+        eq(ns.db.priceThreshold, 500, "5 silver is stored as 500 copper")
+        c.edit:SetText("8"); c.edit:Fire("OnEnterPressed")
+        eq(c.edit:GetText(), "10", "round to the nearest 5 silver")
+      else
+        c.edit:SetText("4"); c.edit:Fire("OnEnterPressed")
+      end
       sliders = sliders + 1
     elseif rawget(c, "items") then
       c.field:Click(); ok(c.menu:IsShown(), "menu opens")
@@ -686,7 +711,7 @@ test("options controls: every switch, slider, dropdown and page works", function
   end
   ok(switches >= 22, "switches found: " .. switches)
   eq(sliders, 4); eq(dropdowns, 1)
-  eq(ns.db.compactLimit, 4); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 4); eq(ns.db.priceThreshold, 40000)
+  eq(ns.db.compactLimit, 4); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 4); eq(ns.db.priceThreshold, 1000)
   ns.Options:Refresh()
 end)
 

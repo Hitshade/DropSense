@@ -130,9 +130,9 @@ pages.prices = function(page, f)
   f.controls[#f.controls + 1] = ss
   local c2 = card(page, -226, 140, L.SEC_THRESHOLD)
   local th = T.Slider(c2, { label = L.OPT_THRESHOLD, get = getter("priceThreshold"), set = setter("priceThreshold"),
-                            min = 0, max = 100, step = 1, unit = "g", width = INNER_W,
-                            toDisplay = function(c) return math.floor((c or 0) / 10000 + .5) end,
-                            fromDisplay = function(g) return g * 10000 end })
+                            min = 0, max = 10000, step = 5, unit = "s", width = INNER_W,
+                            toDisplay = function(c) return c / 100 end,
+                            fromDisplay = function(silver) return silver * 100 end })
   th:SetPoint("TOPLEFT", CARD_PAD, -40)
   f.controls[#f.controls + 1] = th
   local note = T.Text(c2, "Small", L.DESC_PRICES)
