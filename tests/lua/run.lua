@@ -37,7 +37,7 @@ local function synthetic()
       [200] = big,
       [400] = { 100000, 100000, 100000, 9004, 1 },          -- 0.001 %
     },
-    Alternate = { [100] = { 20, 20, 20, 12840, 2 } },
+    Alternate = { [100] = { 50, 50, 50, 12840, 5 } },
     Classic = { [100] = { 9005, 1800 }, [300] = { 4306, 2500, 9006, 50 } },
     Purposes = {
       [5117] = { { k = "darkmoon", l = "DMF_TURNIN", q = { 7902 }, f = { 909 }, c = "event,repeatable", r = "verified-public", n = 5 } },
@@ -226,7 +226,7 @@ test("shift expands to details with evidence and quantity", function()
   ok(has(GameTooltip, "12%% observed %(100 looted corpses%)"), "12 of 100 corpses is 12 %")
   ok(has(GameTooltip, "5 per turn%-in"), "verified quantity")
   ok(has(GameTooltip, "Quest item; may require the quest"), "quest-class note")
-  ok(has(GameTooltip, "observed by EG Link %(20 solo corpses%)"), "alternate layer label")
+  ok(has(GameTooltip, "observed by EG Link %(50 solo corpses%)"), "alternate layer label")
   ok(has(GameTooltip, "~ Classic estimate: 18%%"), "classic label")
   ok(has(GameTooltip, "Sources: Forever Drop Tables, EG Link; ~ Classic"), "credit line")
 end)
@@ -706,6 +706,30 @@ test("localized item names come from the client", function()
 end)
 
 ------------------------------------------------------------------------------------------------ real data
+test("small samples are opt-in in both views and compact rates are replaced by a marker", function()
+  local d = synthetic()
+  d.Observed[100] = { 60, 49, 49, 4306, 1 }
+  d.Alternate[100] = { 60, 17, 17, 12840, 1 }
+  local ns = fresh({ data = d, saved = { showChanceCompact = true, categories = { gear = true } } })
+  eq(ns.db.showSmallSampleLoot, false)
+  hostile(100)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "Silk Cloth") and not has(GameTooltip, "Scourgestone"))
+  ok(has(GameTooltip, "~Classic"), "Classic keeps its own evidence label")
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "Silk Cloth") and not has(GameTooltip, "Scourgestone"))
+  ns.Settings:Set("showSmallSampleLoot", true)
+  M.shift = false
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Silk Cloth.*low sample"))
+  ok(has(GameTooltip, "Scourgestone.*low sample"))
+  ok(not has(GameTooltip, "Silk Cloth.*%%"), "compact rate hidden")
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "limited sample"), "details retain the sample context")
+end)
+
 test("real generated data loads; Vibrant Plume shows on Northspring Windcaller", function()
   collectgarbage("collect")
   local before = collectgarbage("count")
@@ -717,6 +741,7 @@ test("real generated data loads; Vibrant Plume shows on Northspring Windcaller",
   local m = ns.Database:GetManifest()
   ok(m.counts.observedNpcs > 2000, "observed npcs")
   ok(ns.Database:GetPurposes(5117)[1].n == 5)
+  ns.Settings:Set("showSmallSampleLoot", true)
   hostile(5366); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Vibrant Plume | Darkmoon Faire turn%-in"), table.concat(lines(GameTooltip), "\n"))
   io.write(("    [info] generated data + addon Lua memory: %.1f MiB (mock VM, Lua 5.1)\n"):format((after - before) / 1024))

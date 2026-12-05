@@ -67,7 +67,11 @@ local function addRows(tooltip, result)
     if row.layer == "alternate" then usedEGL = true elseif row.layer == "classic" then usedClassic = true end
     if not expanded then
       local right = ns.Settings.Tint(row.primary.key, purpose)
-      if db.showChanceCompact then right = right .. "  " .. pct(row.chance, row.tiny) end
+      if row.smallSample then
+        right = right .. "  |cffd9a461[" .. L.SAMPLE_LOW .. "]|r"
+      elseif db.showChanceCompact then
+        right = right .. "  " .. pct(row.chance, row.tiny)
+      end
       if db.priceShow and db.showValueCompact and row.price and row.primary.key ~= "market" then
         right = right .. "  " .. ns.Prices.Coins(row.price)
       end

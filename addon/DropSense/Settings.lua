@@ -50,6 +50,7 @@ local DEFAULTS = {
   liveShift = true,
   showHint = true,
   showChanceCompact = false,
+  showSmallSampleLoot = false,
   showValueCompact = true,  -- auction value next to each row in the short view
   colorPurposes = true,     -- tint each purpose label by its category
   showDead = false,
