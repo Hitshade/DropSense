@@ -221,6 +221,7 @@ function T.Switch(parent, label, desc, get, set, width, rightAligned)
     row.desc:SetPoint("RIGHT", row, "RIGHT", 0, 0)
     row.desc:SetWordWrap(true)
   end
+  local syncing = false
   function row:Refresh()
     local on = get() and true or false
     knob:ClearAllPoints()
@@ -268,7 +269,10 @@ function T.Slider(parent, opts)
   local toD = opts.toDisplay or function(v) return v end
   local fromD = opts.fromDisplay or function(v) return v end
   local lo, hi, step = opts.min, opts.max, opts.step or 1
-  local edit = editField(row, 64, 26)
+  local scale = opts.trackScale
+  local trackLo, trackHi, trackStep = lo, hi, step
+  if scale then trackLo, trackHi, trackStep = 0, 1000, 1 end
+  local edit = editField(row, opts.editWidth or 64, 26)
   edit:SetPoint("LEFT", opts.labelWidth or 210, 0)
   edit:SetJustifyH("CENTER")
   edit:SetTextInsets(6, 6, 0, 0)
@@ -287,8 +291,8 @@ function T.Slider(parent, opts)
   track:SetPoint("RIGHT", row, "RIGHT", -4, 0)
   track:SetHeight(18)
   track:SetOrientation("HORIZONTAL")
-  track:SetMinMaxValues(lo, hi)
-  track:SetValueStep(step)
+  track:SetMinMaxValues(trackLo, trackHi)
+  track:SetValueStep(trackStep)
   if track.SetObeyStepOnDrag then track:SetObeyStepOnDrag(true) end
   local rail, fill = T.Pill(track, "BACKGROUND", 0), T.Pill(track, "ARTWORK", 0)
   rail:Color(T.white, .10); fill:Color(T.gold)
@@ -305,31 +309,54 @@ function T.Slider(parent, opts)
     local w = track:GetWidth()
     w = (type(w) == "number" and w > 16) and w or 200
     rail:Place(track, 0, 0, w, 4)
-    fill:Place(track, 0, 0, 8 + (w - 16) * math.max(0, math.min(1, (v - lo) / math.max(step, hi - lo))), 4)
+    local position = scale and scale.toTrack(v) or v
+    fill:Place(track, 0, 0, 8 + (w - 16) * math.max(0, math.min(1, (position - trackLo) / (trackHi - trackLo))), 4)
   end
   local function fmt(v)
     if opts.format then return opts.format(v) end
     return (v == math.floor(v)) and tostring(v) or ("%.1f"):format(v)
   end
+  if opts.displayText then
+    row.readout = T.Text(edit, "Field", "")
+    row.readout:SetPoint("CENTER")
+    edit:HookScript("OnEditFocusGained", function(self)
+      row.readout:Hide()
+      self:SetText(fmt(toD(opts.get())))
+      self:HighlightText()
+    end)
+    edit:HookScript("OnEditFocusLost", function() row:Refresh() end)
+  end
+  local function showValue(v)
+    if edit:HasFocus() then return end
+    if opts.displayText then
+      edit:SetText("")
+      row.readout:SetText(opts.displayText(v))
+      row.readout:Show()
+    else
+      edit:SetText(fmt(v))
+    end
+  end
   function row:Refresh()
     local v = toD(opts.get())
     if type(v) ~= "number" then v = lo end
-    self.syncing = true
-    track:SetValue(v)
-    self.syncing = nil
-    if not edit:HasFocus() then edit:SetText(fmt(v)) end
+    syncing = true
+    track:SetValue(scale and scale.toTrack(v) or v)
+    syncing = false
+    showValue(v)
     paint(v)
   end
   track:SetScript("OnValueChanged", function(_, v)
-    if row.syncing or type(v) ~= "number" then return end
-    v = clamp(v)
+    if syncing or type(v) ~= "number" then return end
+    v = clamp(scale and scale.fromTrack(v) or v)
     opts.set(fromD(v))
-    if not edit:HasFocus() then edit:SetText(fmt(v)) end
+    showValue(v)
     paint(v)
   end)
   track:SetScript("OnSizeChanged", function() row:Refresh() end)
   edit:SetScript("OnEnterPressed", function(self)
-    local v = tonumber((self:GetText() or ""):match("[%d%.]+"))
+    local text = self:GetText() or ""
+    local v
+    if opts.parse then v = opts.parse(text) else v = tonumber(text:match("[%d%.]+")) end
     if v then opts.set(fromD(clamp(v))) end
     self:ClearFocus()
     row:Refresh()

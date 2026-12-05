@@ -696,8 +696,17 @@ test("options controls: every switch, slider, dropdown and page works", function
       if c.label:GetText() == ns.L.OPT_THRESHOLD then
         c.edit:SetText("5"); c.edit:Fire("OnEnterPressed")
         eq(ns.db.priceThreshold, 500, "5 silver is stored as 500 copper")
+        ok(c.readout:GetText():find("5|TInterface", 1, true) and c.readout:GetText():find("UI-SilverIcon", 1, true))
+        c.edit:SetText("200"); c.edit:Fire("OnEnterPressed")
+        ok(c.readout:GetText():find("2|TInterface", 1, true) and c.readout:GetText():find("UI-GoldIcon", 1, true))
+        c.edit:SetText("1g 5s"); c.edit:Fire("OnEnterPressed")
+        eq(ns.db.priceThreshold, 10500, "mixed coin input")
+        c.track:Fire("OnValueChanged", 25)
+        eq(ns.db.priceThreshold, 500, "5s has its own usable rail position")
+        c.track:Fire("OnValueChanged", 500)
+        eq(ns.db.priceThreshold, 10000, "1g is halfway along the rail")
         c.edit:SetText("8"); c.edit:Fire("OnEnterPressed")
-        eq(c.edit:GetText(), "10", "round to the nearest 5 silver")
+        ok(c.readout:GetText():find("10|TInterface", 1, true), "round to the nearest 5 silver")
       else
         c.edit:SetText("4"); c.edit:Fire("OnEnterPressed")
       end

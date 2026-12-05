@@ -106,6 +106,35 @@ pages.categories = function(page, f)
   note:SetWordWrap(true)
 end
 
+-- Reserve half the rail for 0-1g, the next quarter for 1-10g, and the rest for 10-100g.
+local MONEY_POINTS = { { 0, 0 }, { 100, 500 }, { 1000, 750 }, { 10000, 1000 } }
+local function moneyScale(value, input, output)
+  for i = 2, #MONEY_POINTS do
+    local a, b = MONEY_POINTS[i - 1], MONEY_POINTS[i]
+    if value <= b[input] then
+      local fraction = math.max(0, (value - a[input]) / (b[input] - a[input]))
+      return a[output] + fraction * (b[output] - a[output])
+    end
+  end
+  return MONEY_POINTS[#MONEY_POINTS][output]
+end
+
+local function moneyText(silver, goldUnit, silverUnit)
+  local gold, rest = math.floor(silver / 100), silver % 100
+  if gold == 0 then return rest .. silverUnit end
+  if rest == 0 then return gold .. goldUnit end
+  return gold .. goldUnit .. " " .. rest .. silverUnit
+end
+
+local function parseMoney(text)
+  text = text:lower():match("^%s*(.-)%s*$")
+  local gold, silver = text:match("^(%d+)%s*g%s*(%d+)%s*s$")
+  if gold then return tonumber(gold) * 100 + tonumber(silver) end
+  gold = text:match("^(%d+)%s*g$")
+  if gold then return tonumber(gold) * 100 end
+  return tonumber(text:match("^(%d+)%s*s?$"))
+end
+
 pages.prices = function(page, f)
   local c1 = card(page, 0, 214, L.SEC_PROVIDER)
   local labels = {}
@@ -130,12 +159,22 @@ pages.prices = function(page, f)
   f.controls[#f.controls + 1] = ss
   local c2 = card(page, -226, 140, L.SEC_THRESHOLD)
   local th = T.Slider(c2, { label = L.OPT_THRESHOLD, get = getter("priceThreshold"), set = setter("priceThreshold"),
-                            min = 0, max = 10000, step = 5, unit = "s", width = INNER_W,
+                            min = 0, max = 10000, step = 5, editWidth = 96, width = INNER_W,
                             toDisplay = function(c) return c / 100 end,
-                            fromDisplay = function(silver) return silver * 100 end })
+                            fromDisplay = function(silver) return silver * 100 end,
+                            format = function(v) return moneyText(v, "g", "s") end,
+                            displayText = function(v)
+                              return moneyText(v, "|TInterface\\MoneyFrame\\UI-GoldIcon:13:13|t",
+                                "|TInterface\\MoneyFrame\\UI-SilverIcon:13:13|t")
+                            end,
+                            parse = parseMoney,
+                            trackScale = {
+                              toTrack = function(v) return moneyScale(v, 1, 2) end,
+                              fromTrack = function(v) return moneyScale(v, 2, 1) end,
+                            } })
   th:SetPoint("TOPLEFT", CARD_PAD, -40)
   f.controls[#f.controls + 1] = th
-  local note = T.Text(c2, "Small", L.DESC_PRICES)
+  local note = T.Text(c2, "Small", L.DESC_THRESHOLD_INPUT .. " " .. L.DESC_PRICES)
   note:SetPoint("TOPLEFT", CARD_PAD, -80)
   note:SetWidth(INNER_W)
   note:SetWordWrap(true)
