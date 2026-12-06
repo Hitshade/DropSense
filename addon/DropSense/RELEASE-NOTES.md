@@ -18,8 +18,7 @@ house, and anything on your wishlist. Hold Shift for drop chances and how much d
 - A reminder to scan the auction house when Auctionator prices are a few days old.
 - Wishlist: track up to 200 items. Eligible wishlist drops rank first and skip the minimum chance.
 - Options window, minimap button, and `/dropsense` commands.
-- About 4,500 enemies covered: real WoW: Forever loot records first, Classic estimates (marked "~Classic") where
-  nothing has been recorded yet.
+- Player-recorded Forever loot for about 2,800 enemies.
 
 **Good to know**
 - An item that is not listed is unknown, not impossible.

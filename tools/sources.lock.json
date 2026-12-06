@@ -80,7 +80,7 @@
         "LegacyForever, Shortest Path Forever (GPL-3.0-or-later)"
       ],
       "schemaVersion": "README.md table list at this revision; generated Lua line grammar checked by tools/adapters/luadata.py",
-      "ruleset": "WoW Forever, with Classic 1.12 server data filling gaps",
+      "ruleset": "WoW Forever",
       "enabled": true,
       "distribute": false,
       "distributeNote": "Build-time evidence only: verifies curated purpose facts and feeds review reports. The derived turn-in edge layer (Data/Reference.lua) is not shipped until the owner accepts the mixed-constituent risk (qx quest objectives come from QuestieDB). See docs/reports/DATA_AUDIT.md.",
@@ -124,41 +124,6 @@
       "files": []
     },
     {
-      "key": "PFQ",
-      "name": "pfQuest vanilla database (VMaNGOS-derived)",
-      "repo": "shagu/pfQuest",
-      "homepage": "https://github.com/shagu/pfQuest",
-      "revision": "104f35678ca39ab1fb78b655f815cc7016f5e0c8",
-      "revisionDate": "2025-08-25T20:25:51Z",
-      "retrievedAt": "2026-12-05T18:04:00Z",
-      "dataAsOf": "Classic 1.12 server loot tables (VMaNGOS) as compiled by pfQuest at this revision",
-      "licence": "MIT (pfQuest, (c) 2017-2021 Eric Mauser); data generated from VMaNGOS (GPL-2.0-or-later). Shipped as part of the GPL-3.0-or-later addon.",
-      "licenceFile": "LICENSE",
-      "attribution": "pfQuest by Shagu (MIT), database powered by VMaNGOS (GPL-2.0-or-later)",
-      "constituents": [
-        "pfQuest compilation (MIT)",
-        "VMaNGOS world database loot tables (GPL-2.0-or-later)"
-      ],
-      "schemaVersion": "db/items.lua pfDB[\"items\"][\"data\"] with U/O/V/R keys at this revision",
-      "ruleset": "Classic 1.12 (not Forever)",
-      "enabled": true,
-      "distribute": true,
-      "files": [
-        {
-          "path": "db/items.lua",
-          "role": "classic estimate (creature loot U)",
-          "sha256": "b173e338ff04fdece3b4bfcbb1b66aff4bb9d23fa7a13890311ea2cbc447d808",
-          "bytes": 5374201
-        },
-        {
-          "path": "LICENSE",
-          "role": "licence",
-          "sha256": "7ee3c5402cd719de230f3bbc59a6506a3b2b65981d0d793f143fa5b08f926510",
-          "bytes": 1081
-        }
-      ]
-    },
-    {
       "key": "CM",
       "name": "cMaNGOS classic-db",
       "repo": "cmangos/classic-db",
@@ -166,7 +131,7 @@
       "licence": "GPL-3.0 (to be confirmed from LICENSE.md before enabling)",
       "enabled": false,
       "distribute": false,
-      "disabledReason": "Not needed for 1.0: the Classic estimate layer uses pfQuest's VMaNGOS-derived loot data (key PFQ), which ships as a parsed Lua data file. cMaNGOS stays a documented alternative.",
+      "disabledReason": "Classic loot is not used by the addon.",
       "files": []
     },
     {

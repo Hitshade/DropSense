@@ -36,6 +36,7 @@ local function synthetic()
     Observed = {
       [100] = { 100, 100, 100, 5117, 12, 4306, 40, 9001, 1, 9002, 30, 9003, 5 },
       [200] = big,
+      [301] = { 100, 100, 100, 4306, 25 },
       [400] = { 100000, 100000, 100000, 9004, 1 },          -- 0.001 %
     },
     Alternate = { [100] = { 50, 50, 50, 12840, 5 } },
@@ -214,8 +215,9 @@ test("reused tooltip frame starts clean after clear", function()
   local ns = fresh()
   hostile(100); M.SetUnit(GameTooltip, "mouseover")
   GameTooltip:ClearLines()
-  hostile(300); M.SetUnit(GameTooltip, "mouseover")
+  hostile(301); M.SetUnit(GameTooltip, "mouseover")
   eq(count(GameTooltip, "DropSense"), 1)
+  ok(has(GameTooltip, "Silk Cloth"), "new mob has its own rows")
   ok(not has(GameTooltip, "Vibrant Plume"), "no stale rows from the previous unit")
 end)
 
@@ -228,8 +230,7 @@ test("shift expands to details with evidence and quantity", function()
   ok(has(GameTooltip, "5 per turn%-in"), "verified quantity")
   ok(has(GameTooltip, "Quest item; may require the quest"), "quest-class note")
   ok(has(GameTooltip, "observed by EG Link %(50 solo corpses%)"), "alternate layer label")
-  ok(has(GameTooltip, "~ Classic estimate: 18%%"), "classic label")
-  ok(has(GameTooltip, "Sources: Forever Drop Tables, EG Link; ~ Classic"), "credit line")
+  ok(has(GameTooltip, "Sources: Forever Drop Tables, EG Link"), "credit line")
 end)
 
 test("probability uses corpses with the item, never stack quantity", function()
@@ -250,14 +251,15 @@ test("tiny chances are not rounded to zero", function()
   ok(not has(GameTooltip, " 0%%"), "never 0%")
 end)
 
-test("classic rows are marked in the compact view", function()
-  local ns = fresh()
+test("legacy Classic loot never appears in either tooltip", function()
+  local ns = fresh({ saved = { sources = { classic = true } } })
+  eq(ns.db.sources.classic, nil)
+  eq(ns.Database:HasNPC(300), false)
+  eq(ns.Database:GetCandidates(300), nil)
   hostile(300); M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "Silk Cloth | Crafting: Cloth.*~Classic"))
-  ok(has(GameTooltip, "Rare Mount | Mount.*~Classic"), "collectible bypasses floor (0.5 % < 1 %) but still marked")
-  ns.Settings:SetSource("classic", false)
-  M.SetUnit(GameTooltip, "mouseover")
-  eq(#GameTooltip.lines, 0, "classic off hides estimate-only npc")
+  eq(#GameTooltip.lines, 0)
+  M.shift = true; M.SetUnit(GameTooltip, "mouseover")
+  eq(#GameTooltip.lines, 0)
 end)
 
 ------------------------------------------------------------------------------------------------ ranking
@@ -267,8 +269,8 @@ test("ranking: purpose priority first, then evidence, chance, id", function()
   eq(r.rows[1].itemId, 5117, "darkmoon (90) first")
   eq(r.rows[2].itemId, 12840, "reputation (85)")
   eq(r.rows[3].itemId, 9003, "recipe (80)")
-  eq(r.rows[4].itemId, 4306, "profession observed before classic profession")
-  eq(r.rows[5].itemId, 9005, "classic estimate last")
+  eq(r.rows[4].itemId, 4306, "observed profession")
+  eq(#r.rows, 4)
 end)
 
 test("wishlist outranks everything and bypasses the floor", function()
@@ -310,7 +312,6 @@ end)
 test("duplicate items across layers appear once", function()
   local d = synthetic()
   d.Alternate[100] = { 20, 20, 20, 5117, 3 }
-  d.Classic[100] = { 5117, 9000, 9005, 1800 }
   local ns = fresh({ data = d })
   local seen = 0
   for _, c in ipairs(ns.Database:GetCandidates(100)) do if c.itemId == 5117 then seen = seen + 1; eq(c.layer, "observed") end end
@@ -318,7 +319,7 @@ test("duplicate items across layers appear once", function()
 end)
 
 test("empty database is harmless", function()
-  local ns = fresh({ data = { Manifest = {}, Observed = {}, Alternate = {}, Classic = {}, Purposes = {} } })
+  local ns = fresh({ data = { Manifest = {}, Observed = {}, Alternate = {}, Purposes = {} } })
   hostile(100); M.SetUnit(GameTooltip, "mouseover")
   eq(#GameTooltip.lines, 0)
   eq(ns.Database:GetCandidates(100), nil)
@@ -436,7 +437,7 @@ test("settings: corrupt or hostile saved data is repaired", function()
   eq(ns.db.enabled, true); eq(ns.db.compactLimit, 10); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 1)
   eq(ns.db.priceProvider, "auto"); eq(ns.db.categories.darkmoon, false); eq(ns.db.categories.bogus, nil)
   eq(ns.db.wishlist[5117], true); eq(ns.db.wishlist[-1], nil); eq(ns.db.wishlist[1.5], nil)
-  eq(ns.db.sources.classic, false); eq(ns.db.sources.extra, nil); eq(ns.db.unknownField, nil)
+  eq(ns.db.sources.classic, nil); eq(ns.db.sources.extra, nil); eq(ns.db.unknownField, nil)
   eq(ns.db.schema, ns.Settings.SCHEMA)
 end)
 
@@ -777,7 +778,6 @@ test("tiny-sample one-offs are opt-in and limited samples keep visible evidence"
   ok(has(GameTooltip, "Silk Cloth.*low sample"), "repeat drops in tiny samples still show")
   ok(has(GameTooltip, "Scourgestone.*limited sample"), "a 17-corpse sample passes the visibility filter")
   ok(not has(GameTooltip, "Dull Sword"), "tiny one-off hidden")
-  ok(has(GameTooltip, "~Classic"), "Classic keeps its own evidence label")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
   ok(not has(GameTooltip, "Dull Sword"), "tiny one-off also hidden in Shift")

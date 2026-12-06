@@ -9,8 +9,6 @@ from collections import Counter
 from pathlib import Path
 
 from .adapters.foreverdb import ForeverDB
-from .adapters.luadata import parse_value
-from .adapters.pfquest import HEAD as PFQ_HEAD
 from .common import DEFAULT_INPUTS, DEFAULT_LOCK, DEFAULT_REPORTS, load_json, load_lock, verify_inputs, write_text
 
 
@@ -70,15 +68,6 @@ def audit(lock_path: Path = DEFAULT_LOCK, inputs: Path = DEFAULT_INPUTS) -> str:
             "- Used only for quest-class items that the DT merge leaves out (see quest-items.json)."]
     qi = load_json(inputs / "DT" / "data" / "quest-items.json")
     out += ["", "## DT data/quest-items.json", "", f"- Fields: {_fmt(Counter(qi.keys()))}; items: {len(qi.get('items', []))}"]
-
-    text = (inputs / "PFQ" / "db" / "items.lua").read_text(encoding="utf-8")
-    data = parse_value(text[len(PFQ_HEAD):].strip(), "pfQuest")
-    recs = [r for r in data.values() if isinstance(r, dict)]
-    out += ["", "## PFQ db/items.lua", "",
-            f"- First line starts with `{PFQ_HEAD.strip()}`; parsed with the restricted data parser (no code executed).",
-            f"- Items: {len(data)}. Record keys: {_fmt(_keys(recs))}",
-            f"- Creature-loot entries (`U`): {sum(len(r.get('U') or {}) for r in recs)}",
-            "- Used: `U` (creature loot percent) only."]
 
     fdb = ForeverDB.load(inputs / "FDB")
     out += ["", "## FDB ForeverDB.lua + ForeverDB_3.lua (build-time only, not shipped)", "",

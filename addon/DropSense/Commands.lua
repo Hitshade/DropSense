@@ -14,13 +14,12 @@ local function sources()
   local m = ns.Database:GetManifest()
   local c = m.counts or {}
   ns.Print(L.DATASET_LINE:format(m.dataVersion or "?"))
-  ns.Print(L.DATASET_COUNTS:format(c.observedNpcs or 0, (c.observedPairs or 0) + (c.alternatePairs or 0),
-    c.classicNpcs or 0, c.classicPairs or 0, c.purposeItems or 0))
+  ns.Print(L.DATASET_COUNTS:format(c.allNpcs or 0, (c.observedPairs or 0) + (c.alternatePairs or 0),
+    c.purposeItems or 0))
   local dt = m.sources and m.sources.DT
   if dt then ns.Print(L.DATASET_DT:format(dt.dataAsOf or "?")) end
   ns.Print(L.CREDIT_DT)
   ns.Print(L.CREDIT_EGL)
-  ns.Print(L.CREDIT_PFQ)
   ns.Print(L.LIMITATIONS)
 end
 

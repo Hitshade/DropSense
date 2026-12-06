@@ -13,24 +13,23 @@ def _table(rows, headers):
     return "\n".join(out) + "\n"
 
 
-def coverage(manifest, observed, alternate, classic, canon, stats):
+def coverage(manifest, observed, alternate, canon, stats):
     bands = Counter(c["sampleBand"] for c in canon)
     by_layer = Counter(c["layer"] for c in canon)
     tiny = sum(1 for c in canon if c["tiny"])
     unknown = sum(1 for c in canon if c["chance"] is None)
-    npcs_any = set(observed.npcs) | set(alternate.npcs) | set(classic)
+    npcs_any = set(observed.npcs) | set(alternate.npcs)
     mob_bands = Counter(sample_band(v[2]) for v in observed.npcs.values())
     s = ["# Coverage report\n",
          f"Built from DT `{manifest['sources']['DT']['revision'][:12]}` (data built {manifest['sources']['DT']['dataAsOf']}) "
-         f"and EG Link via DT, plus Classic estimates from pfQuest `{manifest['sources']['PFQ']['revision'][:12]}` (VMaNGOS). Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.\n",
+         f"and EG Link via DT. Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.\n",
          "Coverage is partial by nature: these are the NPCs that players reported. Absence means *unknown*, never *does not drop*.\n",
          "## Layers\n",
          _table([["observed (DT shared.json)", len(observed.npcs), by_layer["observed"]],
                  ["alternate (EG Link via DT, quest-class items only)", len(alternate.npcs), by_layer["alternate"]],
-                 ["classic estimate (pfQuest/VMaNGOS, pairs without Forever observations, >=0.1 %)", len(classic), by_layer["classic"]],
                  ["any layer", len(npcs_any), len(canon)]], ["Layer", "NPCs", "NPC-item pairs"]),
          "## Sample size of item pairs (opened corpses)\n",
-         _table([["low (<10)", bands["low"]], ["limited (10-49)", bands["limited"]], ["established (>=50)", bands["established"]], ["Classic estimate (no sample)", bands["estimate"]]], ["Band", "Pairs"]),
+         _table([["low (<10)", bands["low"]], ["limited (10-49)", bands["limited"]], ["established (>=50)", bands["established"]]], ["Band", "Pairs"]),
          "## Observed NPCs by looted-corpse sample\n",
          _table([[k, mob_bands[k]] for k in ("low", "limited", "established")], ["Band", "NPCs"]),
          "## Quality checks\n",
@@ -42,10 +41,7 @@ def coverage(manifest, observed, alternate, classic, canon, stats):
                  ["EG Link pairs shadowed by DT (not added)", stats["egl_pairs_shadowed"]],
                  ["pairs removed by curation/exclusions.json", stats["excluded_pairs"]],
                  ["DT records with inconsistent counts (items dropped)", stats.get("dt_errors", 0)],
-                 ["Classic pairs below 0.1 % (world drops, not shipped)", stats.get("pfq_below_min", 0)],
-                 ["Classic pairs already observed on Forever (Forever wins, not shipped)", stats.get("pfq_shadowed", 0)],
-                 ["NPCs known only from Classic estimates", stats.get("pfq_new_npcs", 0)],
-                 ["rulesets", "WoW Forever live (observed; DT includes a small Forever-beta import, see DATA_AUDIT) and Classic 1.12 (estimates, labelled)"],
+                 ["rulesets", "WoW Forever live (observed; DT includes a small Forever-beta import, see DATA_AUDIT)"],
                  ["methods", "kill only"]], ["Check", "Value"]),
          "## Competitor comparison\n",
          "Not performed with numbers: MobValue and Tnny's Mob Loot publish no licensed data files and their listing "
@@ -81,15 +77,12 @@ def conflicts(dt_set, egl_set, quest_items):
     return "\n".join(s)
 
 
-def classification(purposes, review_rows, observed, alternate, classic, fdb, quest_items):
+def classification(purposes, review_rows, observed, alternate, fdb, quest_items):
     item_npcs = defaultdict(list)
     for layer in (observed, alternate):
         for npc_id, (_, _, _, items) in layer.npcs.items():
             for item_id, _ in items:
                 item_npcs[item_id].append(npc_id)
-    for npc_id, items in classic.items():
-        for item_id, _ in items:
-            item_npcs[item_id].append(npc_id)
     cats = Counter()
     for recs in purposes.values():
         for r in recs:

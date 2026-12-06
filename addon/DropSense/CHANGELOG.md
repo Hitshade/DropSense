@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed Classic loot estimates and their source toggle. DropSense shows only Forever observations.
+
 ## 1.0.1 (2026-12-05)
 
 - Refreshed the pinned Drop Tables dataset to `fcce56a0994a` (data `029b98974ab5`).

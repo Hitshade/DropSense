@@ -58,7 +58,7 @@ local DEFAULTS = {
   minChance = 1,            -- percent, 0..100
   compactLimit = 5,         -- 3..10
   detailLimit = 25,         -- 10..40
-  sources = { observed = true, alternate = true, classic = true },
+  sources = { observed = true, alternate = true },
   priceProvider = "auto",
   priceShow = true,
   staleReminder = true,     -- remind to scan the AH when Auctionator prices are old

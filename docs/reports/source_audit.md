@@ -7,10 +7,9 @@ pinned revisions, counted across all records. Nothing here is copied from upstre
 
 | Key | Repository | Revision | Enabled | Shipped | Licence |
 |---|---|---|---|---|---|
-| DT | valcheffnet/DropTables | `b3ea6f02c1a6` | True | True | CC-BY-SA-4.0 |
+| DT | valcheffnet/DropTables | `fcce56a0994a` | True | True | CC-BY-SA-4.0 |
 | FDB | foreverfraddons/forever-db | `e31cb7220ddb` | True | False | GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt |
 | EL | Everloot/everloot | `1453617b74c3` | False | False | data CC-BY-SA-4.0; code AGPL-3.0 |
-| PFQ | shagu/pfQuest | `104f35678ca3` | True | True | MIT (pfQuest, (c) 2017-2021 Eric Mauser); data generated from VMaNGOS (GPL-2.0-or-later). Shipped as part of the GPL-3.0-or-later addon. |
 | CM | cmangos/classic-db | `` | False | False | GPL-3.0 (to be confirmed from LICENSE.md before enabling) |
 | NDB | zmarotrix/NorgannonDB | `` | False | False | GPL-3.0 per repository (constituents not audited) |
 
@@ -20,7 +19,7 @@ Input hash check: all pinned files match
 
 | Source | File | Bytes | SHA-256 |
 |---|---|---|---|
-| DT | data/shared.json | 3585696 | `5d283553866cadcbd37a0d61e3f47c545d3e21a0bf526a2e86259d99f17345e9` |
+| DT | data/shared.json | 3655348 | `d87623c4d8b7444bb3cfdc6fc751dd6f07c38912e46980f2197a5b177101c073` |
 | DT | data/imports/eglink.json | 1525870 | `c7170438da32d42f4e1f9113fa95c060c24f47edd79abef2d01ba3e3c61ae42c` |
 | DT | data/quest-items.json | 36790 | `b48158b1b69607c28aff91153beb78a50fa7bfe8797d663b7580092845d72bb2` |
 | DT | LICENSE-DATA | 24522 | `9040904034456b98133cf7da358cf06abc4f6123d9c02f284ab43b2a3d306c45` |
@@ -29,23 +28,21 @@ Input hash check: all pinned files match
 | FDB | ForeverDB/ForeverDB_3.lua | 3321460 | `7d907c118a9a4e9815c09023850b6e3656c8e43fa43734f4e37dc3fdc352c7a8` |
 | FDB | ForeverDB/LICENSE-DATA.txt | 3664 | `73af73e8a7e02cf6c7c58bb443162ae891977421be22f584635ec707bc1606c3` |
 | FDB | README.md | 18210 | `5059556437e85f5421750df25103edcfbd5eee0c2a05d4a8546c3f5f07562713` |
-| PFQ | db/items.lua | 5374201 | `b173e338ff04fdece3b4bfcbb1b66aff4bb9d23fa7a13890311ea2cbc447d808` |
-| PFQ | LICENSE | 1081 | `7ee3c5402cd719de230f3bbc59a6506a3b2b65981d0d793f143fa5b08f926510` |
 
 Disabled source EL: Already inside DT shared.json (DT imports the Everloot corpus daily; summing would double count). everloot.app was unreachable from the build environment, and bulk export needs an account API key. Kept as a documented alternate for v1.1.
 
-Disabled source CM: Not needed for 1.0: the Classic estimate layer uses pfQuest's VMaNGOS-derived loot data (key PFQ), which ships as a parsed Lua data file. cMaNGOS stays a documented alternative.
+Disabled source CM: Classic loot is not used by the addon.
 
 Disabled source NDB: Alternative metadata provider; one provider per relationship family (FDB chosen).
 
 ## DT data/shared.json
 
 - Top-level fields: `attribution` (1), `built` (1), `imports` (1), `license` (1), `mobs` (1), `submissions` (1)
-- `license` value: `CC-BY-SA-4.0`; `built`: 1796487415
-- Mobs: 3204. Mob fields: `buckets` (3204), `from` (3204), `maps` (3204), `maxLevel` (2307), `minLevel` (2307), `name` (2691), `skins` (565), `spots` (2272)
-- Bucket keys (group size): `1` (2906), `2` (488), `3` (186), `4` (145), `5` (695), `6` (58)
-- Bucket fields: `items` (4478), `kills` (4478), `lootable` (4478), `money` (4478), `opened` (4478)
-- Item record fields: `drops` (16880), `max` (13503), `min` (13503), `qty` (16880)
+- `license` value: `CC-BY-SA-4.0`; `built`: 1796522740
+- Mobs: 3208. Mob fields: `buckets` (3208), `from` (3208), `maps` (3208), `maxLevel` (2313), `minLevel` (2313), `name` (2695), `skins` (567), `spots` (2278)
+- Bucket keys (group size): `1` (2909), `2` (532), `3` (198), `4` (158), `5` (707), `6` (58)
+- Bucket fields: `items` (4562), `kills` (4562), `lootable` (4562), `money` (4562), `opened` (4562)
+- Item record fields: `drops` (17229), `max` (13895), `min` (13895), `qty` (17229)
 - Used: kills, lootable, opened, items[].drops (qty for reports only). Ignored: name, levels, maps, spots, from, skins, money.
 
 ## DT data/imports/eglink.json
@@ -59,13 +56,6 @@ Disabled source NDB: Alternative metadata provider; one provider per relationshi
 ## DT data/quest-items.json
 
 - Fields: `about` (1), `build` (1), `items` (1); items: 4068
-
-## PFQ db/items.lua
-
-- First line starts with `pfDB["items"]["data"] =`; parsed with the restricted data parser (no code executed).
-- Items: 17712. Record keys: `O` (2560), `R` (5135), `U` (3145), `V` (1931)
-- Creature-loot entries (`U`): 198811
-- Used: `U` (creature loot percent) only.
 
 ## FDB ForeverDB.lua + ForeverDB_3.lua (build-time only, not shipped)
 

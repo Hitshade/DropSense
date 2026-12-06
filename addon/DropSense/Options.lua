@@ -256,11 +256,10 @@ pages.wishlist = function(page, f)
 end
 
 pages.sources = function(page, f)
-  local c1 = card(page, 0, 206, L.SEC_EVIDENCE)
+  local c1 = card(page, 0, 158, L.SEC_EVIDENCE)
   local y = -40
   for _, r in ipairs({ { "observed", L.OPT_SRC_OBSERVED, L.DESC_OBSERVED },
-                       { "alternate", L.OPT_SRC_ALTERNATE, L.DESC_ALTERNATE },
-                       { "classic", L.OPT_SRC_CLASSIC, L.DESC_CLASSIC } }) do
+                       { "alternate", L.OPT_SRC_ALTERNATE, L.DESC_ALTERNATE } }) do
     local s = T.Switch(c1, r[2], r[3], function() return ns.db.sources[r[1]] end,
       function(v) ns.Settings:SetSource(r[1], v) end, INNER_W)
     s:SetPoint("TOPLEFT", CARD_PAD, y)
@@ -269,15 +268,15 @@ pages.sources = function(page, f)
   end
   local m = ns.Database:GetManifest()
   local cnt = m.counts or {}
-  local c2 = card(page, -218, 188, L.SEC_DATASET)
+  local c2 = card(page, -170, 188, L.SEC_DATASET)
   local stamp = T.Text(c2, "Tiny", L.DATASET_LINE:format(m.dataVersion or "?") .. "  |  " ..
     L.DATASET_DT:format(m.sources and m.sources.DT and m.sources.DT.dataAsOf or "?"))
   stamp:SetPoint("TOPRIGHT", -CARD_PAD, -16)
   stamp:SetJustifyH("RIGHT")
   local lines = {
-    { "Body", L.DATASET_COUNTS:format(cnt.observedNpcs or 0, (cnt.observedPairs or 0) + (cnt.alternatePairs or 0),
-        cnt.classicNpcs or 0, cnt.classicPairs or 0, cnt.purposeItems or 0) },
-    { "Tiny", L.CREDIT_DT }, { "Tiny", L.CREDIT_EGL }, { "Tiny", L.CREDIT_PFQ }, { "Tiny", L.CREDIT_FDB },
+    { "Body", L.DATASET_COUNTS:format(cnt.allNpcs or 0, (cnt.observedPairs or 0) + (cnt.alternatePairs or 0),
+        cnt.purposeItems or 0) },
+    { "Tiny", L.CREDIT_DT }, { "Tiny", L.CREDIT_EGL }, { "Tiny", L.CREDIT_FDB },
     { "Tiny", L.LIMITATIONS },
   }
   local prev

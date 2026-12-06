@@ -60,8 +60,6 @@ trigger that reminder. Bound items never show a value.
   Blackthornes Farmer, EG Link and Everloot data. Chance = share of kills that were lootable x share of opened
   corpses that held the item.
 - **EG Link:** for quest items that Drop Tables leaves out, Efficient Games' solo-corpse counts.
-- **~Classic:** where nothing has been recorded on Forever yet, the Classic loot table chance from pfQuest's
-  VMaNGOS-based database, always marked `~Classic`. Forever may differ.
 
 An item that is not listed is unknown, not impossible. Chances are never shown as 0 %, and small samples are
 labelled.
@@ -69,7 +67,7 @@ labelled.
 ## Known limits
 - Kill loot only. Skinning, pickpocketing, gathering, fishing and containers are not covered yet.
 - Some quest items only drop while you have the quest. Those rows say so.
-- Coverage depends on what players have recorded. Rare enemies may only have Classic estimates, or nothing.
+- Coverage depends on what players have recorded. Some enemies have no recorded drops.
 - English text only for now.
 
 ## Licence

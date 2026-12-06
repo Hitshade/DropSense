@@ -19,7 +19,6 @@ Compat.lua
 Data\Manifest.lua
 Data\Observed.lua
 Data\Alternate.lua
-Data\Classic.lua
 Data\Purposes.lua
 Settings.lua
 Recorder.lua

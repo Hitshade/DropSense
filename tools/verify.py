@@ -53,7 +53,7 @@ def check(addon: Path = DEFAULT_ADDON, rebuild: bool = True) -> list[str]:
                     if m.group(1) not in GLOBAL_ALLOW:
                         problems.append(f"{f}: writes global {m.group(1)}")
     manifest = (addon / "Data" / "Manifest.lua").read_text(encoding="utf-8")
-    for name in ("Observed.lua", "Alternate.lua", "Classic.lua", "Purposes.lua"):
+    for name in ("Observed.lua", "Alternate.lua", "Purposes.lua"):
         if sha256_file(addon / "Data" / name) not in manifest:
             problems.append(f"Manifest checksum mismatch for Data/{name}")
     toc_ver = re.search(r"^## Version:\s*(\S+)", (addon / f"{addon.name}.toc").read_text(), re.M)

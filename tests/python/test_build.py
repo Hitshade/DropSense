@@ -31,7 +31,7 @@ def test_build_is_reproducible(built, tmp_path):
 def test_manifest_checksums_match_files(built):
     res, out = built
     from tools.common import sha256_file
-    for name in ("Observed.lua", "Alternate.lua", "Classic.lua", "Purposes.lua"):
+    for name in ("Observed.lua", "Alternate.lua", "Purposes.lua"):
         assert sha256_file(out / "data" / name) == res["files"][name]["sha256"]
         assert res["files"][name]["sha256"] in (out / "data" / "Manifest.lua").read_text()
 
@@ -97,3 +97,12 @@ def test_shipped_data_matches_a_fresh_build(built):
     from tools.common import DEFAULT_ADDON
     for name in build.DATA_FILES:
         assert (DEFAULT_ADDON / "Data" / name).read_bytes() == (out / "data" / name).read_bytes(), name
+
+
+def test_only_forever_loot_is_shipped(built):
+    res, _ = built
+    from tools.common import DEFAULT_ADDON
+    from tools.package import collect
+    assert {row["layer"] for row in res["canon"]} == {"observed", "alternate"}
+    assert "PFQ" not in res["manifest"]["sources"]
+    assert not {"Classic.lua", "pfQuest-MIT.txt"} & {p.name for p in collect(DEFAULT_ADDON)}

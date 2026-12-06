@@ -6,13 +6,12 @@ ns.Database = DB
 
 local CACHE_CAP = 256
 local cache, cacheSize = {}, 0
-local observed, alternate, classic, purposes, manifest
+local observed, alternate, purposes, manifest
 
 function DB:Init()
   local d = ns.Data or {}
   observed = d.Observed or {}
   alternate = d.Alternate or {}
-  classic = d.Classic or {}
   purposes = d.Purposes or {}
   manifest = d.Manifest or {}
   cache, cacheSize = {}, 0
@@ -43,20 +42,6 @@ local function addLayer(list, seen, rec, layer, source)
   end
 end
 
--- Classic estimates: {itemId, basisPoints, ...}. No sample size exists for these.
-local function addClassic(list, seen, rec)
-  if type(rec) ~= "table" then return end
-  local i = 1
-  while rec[i] do
-    local itemId, bps = rec[i], rec[i + 1]
-    if not seen[itemId] and type(bps) == "number" and bps > 0 then
-      seen[itemId] = true
-      list[#list + 1] = { itemId = itemId, chance = bps / 10000, tiny = false, layer = "classic", source = "PFQ" }
-    end
-    i = i + 2
-  end
-end
-
 -- Returns the candidate list for an NPC (shared, do not modify) or nil when nothing is known.
 function DB:GetCandidates(npcId)
   if type(npcId) ~= "number" then return nil end
@@ -65,7 +50,6 @@ function DB:GetCandidates(npcId)
   local list, seen = {}, {}
   addLayer(list, seen, observed[npcId], "observed", "DT")
   addLayer(list, seen, alternate[npcId], "alternate", "EGL")
-  addClassic(list, seen, classic[npcId])
   if cacheSize >= CACHE_CAP then cache, cacheSize = {}, 0 end
   cacheSize = cacheSize + 1
   if #list == 0 then
@@ -85,5 +69,5 @@ function DB:GetManifest()
 end
 
 function DB:HasNPC(npcId)
-  return observed[npcId] ~= nil or alternate[npcId] ~= nil or classic[npcId] ~= nil
+  return observed[npcId] ~= nil or alternate[npcId] ~= nil
 end

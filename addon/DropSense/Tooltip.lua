@@ -16,7 +16,6 @@ local GRAY = { 0.62, 0.64, 0.68 }
 local MUTED = { 0.78, 0.80, 0.84 }
 local GOLD = { 0.91, 0.71, 0.36 }
 local STALE = { 0.85, 0.62, 0.38 }
-local CLASSIC_TAG = " |cff8a8f99~Classic|r"
 
 local function pct(p, tiny)
   if p == nil then return L.CHANCE_UNKNOWN end
@@ -54,13 +53,13 @@ end
 local function addRows(tooltip, result, npcId)
   local db = ns.db
   local expanded = result.expanded
-  local usedEGL, usedClassic = false, false
+  local usedEGL = false
   tooltip:AddLine((expanded and "%s - %s" or "%s - %s"):format(ns.Brand.name, expanded and L.HEADER_DETAILS or L.HEADER_COMPACT), GOLD[1], GOLD[2], GOLD[3])
   for i = 1, #result.rows do
     local row = result.rows[i]
     local name, r, g, b, placeholder = itemText(row.itemId)
     local purpose = row.primary.text
-    if row.layer == "alternate" then usedEGL = true elseif row.layer == "classic" then usedClassic = true end
+    if row.layer == "alternate" then usedEGL = true end
     if not expanded then
       local vendorText = row.vendorPrice and L.VENDOR_PRICE_LINE:format(ns.Prices.Coins(row.vendorPrice, true))
       if row.primary.key == "vendor" and vendorText then purpose = vendorText end
@@ -77,7 +76,6 @@ local function addRows(tooltip, result, npcId)
         right = right .. "  " .. ns.Prices.Coins(row.price)
       end
       if vendorText and row.primary.key ~= "vendor" then right = right .. "  " .. vendorText end
-      if row.classic then right = right .. CLASSIC_TAG end
       tooltip:AddDoubleLine(name, right, r, g, b, MUTED[1], MUTED[2], MUTED[3])
       if placeholder then remember(tooltip, row.itemId, tooltip:NumLines(), name) end
     else
@@ -88,8 +86,6 @@ local function addRows(tooltip, result, npcId)
       local ev
       if row.chance == nil then
         ev = L.CHANCE_UNKNOWN
-      elseif row.layer == "classic" then
-        ev = L.CHANCE_CLASSIC:format(pct(row.chance, row.tiny))
       elseif row.layer == "alternate" then
         ev = L.CHANCE_ALTERNATE:format(pct(row.chance, row.tiny), row.opened)
       else
@@ -133,7 +129,6 @@ local function addRows(tooltip, result, npcId)
       tooltip:AddLine(L.MORE_NOT_SHOWN:format(result.omitted, db.detailLimit), GRAY[1], GRAY[2], GRAY[3])
     end
     local credit = usedEGL and L.SOURCES_SHORT_EGL or L.SOURCES_SHORT
-    if usedClassic then credit = credit .. L.SOURCES_CLASSIC_SUFFIX end
     tooltip:AddLine(credit, GRAY[1], GRAY[2], GRAY[3])
   end
 end

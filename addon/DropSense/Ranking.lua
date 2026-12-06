@@ -6,7 +6,7 @@ local L = ns.L
 local Ranking = {}
 ns.Ranking = Ranking
 
-local RELIABILITY = { observed = 3, alternate = 2, reference = 1, classic = 0 }
+local RELIABILITY = { observed = 3, alternate = 2, reference = 1 }
 local PRICE_BUDGET = 30      -- price lookups per selection
 local LOW_SAMPLE_OPENED = 10
 local LIMITED_SAMPLE_OPENED = 50
@@ -100,8 +100,7 @@ function Ranking:Select(npcId, db, expanded)
         if c.chance == nil then
           passFloor = bypass or primary.priority >= 75
         else
-          -- Classic estimates always respect the floor; Forever observations may show below it when expanded
-          passFloor = bypass or (expanded and c.layer ~= "classic") or c.chance >= floor
+          passFloor = bypass or expanded or c.chance >= floor
         end
         if passFloor then
           eligible[#eligible + 1] = {
@@ -110,7 +109,7 @@ function Ranking:Select(npcId, db, expanded)
             price = price and price.unitCopper or nil, priceProvider = price and price.provider or nil,
             priceStale = price and price.stale or false,
             vendorPrice = vendorPrice,
-            questClass = questClass, wish = wish and true or false, classic = c.layer == "classic",
+            questClass = questClass, wish = wish and true or false,
             sampleLabel = lowSample and L.SAMPLE_LOW or limitedSample and L.SAMPLE_LIMITED or nil,
             drops = c.drops,
           }
