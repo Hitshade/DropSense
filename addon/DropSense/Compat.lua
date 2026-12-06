@@ -18,7 +18,7 @@ function Compat.IsSecret(value)
 end
 
 local function readable(v)
-  return v ~= nil and not Compat.IsSecret(v)
+  return not Compat.IsSecret(v) and v ~= nil
 end
 Compat.Readable = readable
 
@@ -50,7 +50,7 @@ function Compat.GetTooltipNPC(tooltip, data)
   local unit
   if tooltip.GetUnit then
     local ok, _, u = pcall(tooltip.GetUnit, tooltip)
-    if ok and u ~= nil then
+    if ok then
       if Compat.IsSecret(u) then return nil, "secret" end
       if type(u) == "string" then unit = u end
     end
@@ -58,14 +58,20 @@ function Compat.GetTooltipNPC(tooltip, data)
   if not unit then return nil, "nounit" end
   local okGuid, guid = call(UnitGUID, unit)
   if not okGuid or not readable(guid) then return nil, "guid" end
-  if data and data.guid ~= nil and readable(data.guid) and data.guid ~= guid then return nil, "stale" end
+  if data then
+    local tooltipGuid = data.guid
+    if Compat.IsSecret(tooltipGuid) then return nil, "secret" end
+    if tooltipGuid ~= nil and tooltipGuid ~= guid then return nil, "stale" end
+  end
   if bool(UnitIsPlayer, unit) ~= false then return nil, "player" end
   if bool(UnitPlayerControlled, unit) ~= false then return nil, "pet" end
   local okAttack, canAttack = call(UnitCanAttack, "player", unit)
   if not okAttack or Compat.IsSecret(canAttack) or not canAttack then return nil, "friendly" end
   local id, why = Compat.NpcIdFromGUID(guid)
   if not id then return nil, why end
-  if bool(UnitIsDead, unit) then return id, "dead", unit, guid end
+  local dead = bool(UnitIsDead, unit)
+  if dead == nil then return nil, "deadstate" end
+  if dead then return id, "dead", unit, guid end
   return id, nil, unit, guid
 end
 
@@ -76,7 +82,7 @@ local getSubClass = (C_Item and C_Item.GetItemSubClassInfo) or GetItemSubClassIn
 -- classID, subclassID from the client's own item tables (no cache needed).
 function Compat.ItemClass(itemId)
   local ok, id, _, _, _, _, classID, subclassID = call(getInstant, itemId)
-  if not ok or id == nil then return nil end
+  if not ok or not readable(id) then return nil end
   if Compat.IsSecret(classID) or Compat.IsSecret(subclassID) then return nil end
   return classID, subclassID
 end
@@ -110,7 +116,7 @@ end
 
 function Compat.ShiftDown()
   local ok, v = call(IsShiftKeyDown)
-  return ok and v and not Compat.IsSecret(v) and true or false
+  return ok and not Compat.IsSecret(v) and v == true
 end
 
 function Compat.QualityColor(quality)

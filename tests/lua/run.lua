@@ -872,6 +872,36 @@ test("real generated data loads; Vibrant Plume shows on Northspring Windcaller",
   io.write(("    [info] generated data + addon Lua memory: %.1f MiB (mock VM, Lua 5.1)\n"):format((after - before) / 1024))
 end)
 
+test("dungeon tooltip uses observed data and skips restricted or unknown enemies", function()
+  M.units = {}; M.items = {}; M.shift = false; M.secret = {}
+  items()
+  local ns = load({})
+  local previousInstance = IsInInstance
+  local previousDead = UnitIsDead
+  _G.IsInInstance = function() return true, "party" end
+  hostile(4421, { guid = "Creature-0-4372-129-17-4421-0000ABCDEF" })
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Silk Cloth.*limited sample"), "instance GUID matches the shipped boss record")
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "found in 1 of 11 opened"), "instance uses the actual observed sample")
+
+  GameTooltip:ClearLines()
+  ns.Tooltip.OnUnit(GameTooltip, { guid = { secret = true } })
+  eq(#GameTooltip.lines, 0, "restricted tooltip payload is skipped even with a readable unit GUID")
+
+  _G.UnitIsDead = function() return { secret = true } end
+  M.SetUnit(GameTooltip, "mouseover")
+  eq(#GameTooltip.lines, 0, "restricted corpse state is skipped")
+  _G.UnitIsDead = previousDead
+
+  hostile(2147483647, { guid = "Creature-0-4372-129-17-2147483647-0000ABCDEF" })
+  M.SetUnit(GameTooltip, "mouseover")
+  eq(#GameTooltip.lines, 0, "unknown instance enemy stays quiet")
+  _G.IsInInstance = previousInstance
+  M.shift = false
+end)
+
 test("real Dread Swoop data shows crafting drops and priced gear with limited-sample labels", function()
   M.units = {}; M.items = {}; M.shift = false; M.secret = {}
   items()
