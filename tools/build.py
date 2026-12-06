@@ -69,7 +69,7 @@ def run(lock_path: Path, inputs: Path, curation: Path, out: Path, reports_dir: P
     manifest = {
         "dataVersion": input_digest[:12],
         "sources": {
-            "DT": {"revision": dt_src["revision"], "dataAsOf": dt_asof, "licence": "CC BY-SA 4.0",
+            "DT": {"revision": dt_src["revision"], "dataAsOf": dt_asof, "built": built, "licence": "CC BY-SA 4.0",
                    "attribution": shared.meta["attribution"], "submissions": shared.meta["submissions"]},
             "EGL": {"revision": dt_src["revision"], "dataAsOf": egl.meta.get("builds") or "unknown",
                     "licence": "CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0",
@@ -116,6 +116,8 @@ def run(lock_path: Path, inputs: Path, curation: Path, out: Path, reports_dir: P
         man_lua = {"dataVersion": manifest["dataVersion"], "counts": counts,
                    "sources": {k: {kk: vv for kk, vv in v.items() if vv is not None} for k, v in manifest["sources"].items()},
                    "files": {k: v["sha256"] for k, v in files.items()},
+                   "excludedItems": {int(row["itemId"]): True for row in exclusions.get("items", [])},
+                   "excludedNpcs": {int(row["npcId"]): True for row in exclusions.get("npcs", [])},
                    "layers": {"observed": True, "alternate": True, "reference": False}}
         write_text(staging / "data" / "Manifest.lua", emit_table("Manifest", "-- Dataset manifest (counts, sources, file checksums).\n", man_lua))
         p = staging / "data" / "Manifest.lua"

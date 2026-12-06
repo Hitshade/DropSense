@@ -88,6 +88,8 @@ local function addRows(tooltip, result, npcId)
         ev = L.CHANCE_UNKNOWN
       elseif row.layer == "alternate" then
         ev = L.CHANCE_ALTERNATE:format(pct(row.chance, row.tiny), row.opened)
+      elseif row.source == "DT_INSTALLED" then
+        ev = L.CHANCE_INSTALLED:format(pct(row.chance, row.tiny), row.opened)
       else
         ev = L.CHANCE_OBSERVED:format(pct(row.chance, row.tiny), row.opened)
       end

@@ -5,7 +5,7 @@
 ## Version: 1.0.1
 ## IconTexture: Interface\AddOns\DropSense\Media\DropSenseIcon
 ## SavedVariables: DropSenseDB
-## OptionalDeps: Auctionator, TradeSkillMaster
+## OptionalDeps: Auctionator, TradeSkillMaster, DropTables_Data
 ## X-License: GPL-3.0-or-later (code); data files under their own licences, see THIRD_PARTY_NOTICES.md
 
 Libs\LibStub\LibStub.lua

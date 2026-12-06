@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Support the optional Forever Drop Tables Data addon, with bundled fallback and source labels.
+
 - Removed the minimum drop chance and one-off sample filters. Small samples retain their warnings.
 
 - Removed Classic loot estimates and their source toggle. DropSense shows only Forever observations.

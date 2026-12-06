@@ -6,6 +6,7 @@ ns.Brand = {
   folder = "DropSense",
   savedVariables = "DropSenseDB",
   version = "1.0.1",
+  dataAddonUrl = "https://www.curseforge.com/wow/addons/forever-drop-tables-data",
   slash = { "/dropsense", "/dsense" },
   slashKey = "DROPSENSE",
   priceCaller = "DropSense",           -- caller id passed to Auctionator's API

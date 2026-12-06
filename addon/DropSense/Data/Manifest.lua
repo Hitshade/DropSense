@@ -5,7 +5,9 @@ ns.Data = ns.Data or {}
 ns.Data.Manifest = {
 counts={allNpcs=2770,alternateNpcs=122,alternatePairs=162,observedNpcs=2769,observedPairs=16021,purposeItems=51},
 dataVersion="cbcfe451d778",
+excludedItems={},
+excludedNpcs={},
 files={["Alternate.lua"]="d15234dfe5e391224bf182dd3c93c42fef36e63c655e5ed2548ab86d1db6de06",["Observed.lua"]="263b334db79859c55b14b467f6ac8bf149c07cab5ee113586c0079b967cc118f",["Purposes.lua"]="76c8be0dc301b34ee0b43b60c2ccd0c794fc66fa24a40fa15cad0d5122525c83"},
 layers={alternate=true,observed=true,reference=false},
-sources={DT={attribution="Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables",dataAsOf="2026-12-06T02:05:40Z",licence="CC BY-SA 4.0",revision="fcce56a0994a94ef605094a02cf9cefd363810e4",submissions=58},EGL={attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0; changed by Drop Tables and DropSense",dataAsOf="1.60.1.70205 to 1.60.1.71309",licence="CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0",revision="fcce56a0994a94ef605094a02cf9cefd363810e4"},FDB={attribution="ForeverDB contributors",dataAsOf="2026-12-05",licence="GPL-3.0 (build-time verification only; not shipped)",revision="e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe"}},
+sources={DT={attribution="Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables",built=1796522740,dataAsOf="2026-12-06T02:05:40Z",licence="CC BY-SA 4.0",revision="fcce56a0994a94ef605094a02cf9cefd363810e4",submissions=58},EGL={attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0; changed by Drop Tables and DropSense",dataAsOf="1.60.1.70205 to 1.60.1.71309",licence="CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0",revision="fcce56a0994a94ef605094a02cf9cefd363810e4"},FDB={attribution="ForeverDB contributors",dataAsOf="2026-12-05",licence="GPL-3.0 (build-time verification only; not shipped)",revision="e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe"}},
 }

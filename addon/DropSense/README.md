@@ -33,6 +33,15 @@ WoW: Forever client (Interface 16001). No other addons are needed.
   `/dropsense list` shows tracked items, and `/dropsense untrack` removes one.
 - `/dropsense sources` prints the dataset version and credits. `/dropsense help` lists every command.
 
+### Optional loot data updates
+
+Install [Forever Drop Tables Data](https://www.curseforge.com/wow/addons/forever-drop-tables-data)
+to pick up upstream loot updates independently of DropSense. DropSense uses a compatible installed
+snapshot if it is at least as recent as the bundled one. Bundled observations cover enemies with no usable
+installed record, and supplemental EG Link quest drops fill gaps. Counts from overlapping snapshots
+are never added together. The Data addon works independently of the main Forever Drop Tables addon.
+Check the active data in Sources or with /dropsense sources.
+
 ### Options
 - **Tooltip:** Shift details, hint line, chances and values in the short view, dead enemies, minimap button,
   colour by purpose, and how many lines each view shows.

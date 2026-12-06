@@ -261,13 +261,15 @@ pages.sources = function(page, f)
   end
   local m = ns.Database:GetManifest()
   local cnt = m.counts or {}
-  local c2 = card(page, -170, 188, L.SEC_DATASET)
+  local c2 = card(page, -170, 232, L.SEC_DATASET)
+  local installed = ns.Database:GetInstalledVersion()
   local stamp = T.Text(c2, "Tiny", L.DATASET_LINE:format(m.dataVersion or "?") .. "  |  " ..
     L.DATASET_DT:format(m.sources and m.sources.DT and m.sources.DT.dataAsOf or "?"))
   stamp:SetPoint("TOPRIGHT", -CARD_PAD, -16)
   stamp:SetJustifyH("RIGHT")
   local lines = {
-    { "Body", L.DATASET_COUNTS:format(cnt.allNpcs or 0, (cnt.observedPairs or 0) + (cnt.alternatePairs or 0),
+    { "Body", installed and L.DATASET_PROVIDER:format(installed) or L.DATASET_BUNDLED },
+    { "Tiny", L.DATASET_COUNTS:format(cnt.allNpcs or 0, (cnt.observedPairs or 0) + (cnt.alternatePairs or 0),
         cnt.purposeItems or 0) },
     { "Tiny", L.CREDIT_DT }, { "Tiny", L.CREDIT_EGL }, { "Tiny", L.CREDIT_FDB },
     { "Tiny", L.LIMITATIONS },
@@ -280,6 +282,16 @@ pages.sources = function(page, f)
     if prev then fs:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -4) else fs:SetPoint("TOPLEFT", CARD_PAD, -40) end
     prev = fs
   end
+  local url = T.EditField(c2, INNER_W, 23)
+  url:SetPoint("BOTTOMLEFT", CARD_PAD, 12)
+  url:SetText(ns.Brand.dataAddonUrl)
+  url:HookScript("OnEditFocusGained", function(self) self:HighlightText() end)
+  url:SetScript("OnTextChanged", function(self, userInput)
+    if userInput then self:SetText(ns.Brand.dataAddonUrl); self:HighlightText() end
+  end)
+  local label = T.Text(c2, "Tiny", L.DATASET_LINK)
+  label:SetPoint("BOTTOMLEFT", url, "TOPLEFT", 0, 3)
+  f.dataAddonLink = url
 end
 
 local function selectPage(f, key)

@@ -13,6 +13,8 @@ end
 local function sources()
   local m = ns.Database:GetManifest()
   local c = m.counts or {}
+  local installed = ns.Database:GetInstalledVersion()
+  ns.Print(installed and L.DATASET_PROVIDER:format(installed) or L.DATASET_BUNDLED)
   ns.Print(L.DATASET_LINE:format(m.dataVersion or "?"))
   ns.Print(L.DATASET_COUNTS:format(c.allNpcs or 0, (c.observedPairs or 0) + (c.alternatePairs or 0),
     c.purposeItems or 0))

@@ -312,6 +312,63 @@ test("duplicate items across layers appear once", function()
   eq(seen, 1)
 end)
 
+test("compatible installed loot replaces its bundled NPC record without summing counts", function()
+  local d = synthetic()
+  d.Manifest.sources.DT.built = 100
+  d.Manifest.excludedItems = { [9001] = true }
+  d.Manifest.excludedNpcs = { [999] = true }
+  local mob = { buckets = {
+    [1] = { kills = 40, lootable = 30, opened = 20, items = { [4306] = { drops = 8 }, [9001] = { drops = 1 } } },
+    [5] = { kills = 40, lootable = 30, opened = 20, items = { [4306] = { drops = 4 } } },
+  } }
+  local provider = { format = 1, version = "2026.12.06.1", built = 105 }
+  provider.GetMob = function(npcId)
+    if npcId == 100 or npcId == 999 then return mob end
+  end
+  _G.DropTablesData = provider
+  local ns = fresh({ data = d })
+  _G.DropTablesData = nil
+  eq(ns.Database:GetInstalledVersion(), provider.version)
+  local candidates = {}
+  for _, row in ipairs(ns.Database:GetCandidates(100)) do candidates[row.itemId] = row end
+  eq(candidates[4306].source, "DT_INSTALLED")
+  eq(candidates[4306].drops, 12)
+  eq(candidates[4306].opened, 40)
+  ok(math.abs(candidates[4306].chance - .225) < 1e-10, "per-kill chance uses the installed counts")
+  eq(candidates[5117], nil, "bundled observation is replaced for this NPC")
+  eq(candidates[9001], nil, "curated exclusions also apply to installed loot")
+  eq(candidates[12840].source, "EGL", "retain nonoverlapping supplemental quest drop")
+  eq(ns.Database:HasNPC(999), false, "curated NPC exclusion applies")
+  eq(ns.Database:GetCandidates(301)[1].source, "DT", "missing installed NPC falls back")
+  M.shift = true; hostile(100); M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "installed Drop Tables Data, 40 looted corpses"))
+end)
+
+test("old, incompatible, empty and broken installed records fall back to bundled loot", function()
+  local d = synthetic()
+  d.Manifest.sources.DT.built = 100
+  local provider = { format = 2, version = "2026.12.06", built = 105, GetMob = function() error("bad record") end }
+  _G.DropTablesData = provider
+  local ns = fresh({ data = d })
+  eq(ns.Database:GetInstalledVersion(), nil, "unknown format")
+  provider.format, provider.built = 1, 99
+  ns.Database:Init()
+  eq(ns.Database:GetInstalledVersion(), nil, "older snapshot")
+  provider.built = 100
+  ns.Database:Init()
+  eq(ns.Database:GetInstalledVersion(), provider.version, "same-day installed snapshot supported")
+  eq(ns.Database:GetCandidates(100)[1].source, "DT", "provider error")
+  provider.GetMob = function() return { buckets = {} } end
+  ns.Database:Init()
+  eq(ns.Database:GetCandidates(100)[1].source, "DT", "empty record")
+  provider.GetMob = function()
+    return { buckets = { { kills = 8, lootable = 8, opened = 8, items = { [4306] = { drops = 9 } } } } }
+  end
+  ns.Database:Init()
+  eq(ns.Database:GetCandidates(100)[1].source, "DT", "invalid sample")
+  _G.DropTablesData = nil
+end)
+
 test("empty database is harmless", function()
   local ns = fresh({ data = { Manifest = {}, Observed = {}, Alternate = {}, Purposes = {} } })
   hostile(100); M.SetUnit(GameTooltip, "mouseover")
@@ -705,6 +762,7 @@ test("options controls: every switch, slider, dropdown and page works", function
   ns.Options:Open()
   local f = DropSenseOptionsFrame
   for _, b in ipairs(f.nav) do b:Click(); eq(f.current, b.key); ok(f.pages[b.key]:IsShown(), b.key) end
+  eq(f.dataAddonLink:GetText(), "https://www.curseforge.com/wow/addons/forever-drop-tables-data")
   local switches, sliders, dropdowns = 0, 0, 0
   for _, c in ipairs(f.controls) do
     if getmetatable(c) and c:GetScript("OnClick") then
