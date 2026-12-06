@@ -757,6 +757,21 @@ test("prices: old Auctionator data adds a scan reminder, once in chat", function
   ns.Print = realPrint
 end)
 
+test("slider refresh does not write settings or a global guard", function()
+  local ns = fresh()
+  local writes = 0
+  local slider = ns.Theme.Slider(UIParent, {
+    label = "Test", get = function() return 2 end, set = function() writes = writes + 1 end,
+    min = 1, max = 5,
+  })
+  function slider.track:SetValue(value) self:Fire("OnValueChanged", value) end
+  slider:Refresh()
+  eq(writes, 0)
+  eq(_G.syncing, nil)
+  slider.track:Fire("OnValueChanged", 3)
+  eq(writes, 1)
+end)
+
 test("options controls: every switch, slider, dropdown and page works", function()
   local ns = fresh({ libs = true })
   ns.Options:Open()

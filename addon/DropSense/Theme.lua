@@ -221,7 +221,6 @@ function T.Switch(parent, label, desc, get, set, width, rightAligned)
     row.desc:SetPoint("RIGHT", row, "RIGHT", 0, 0)
     row.desc:SetWordWrap(true)
   end
-  local syncing = false
   function row:Refresh()
     local on = get() and true or false
     knob:ClearAllPoints()
@@ -336,6 +335,7 @@ function T.Slider(parent, opts)
       edit:SetText(fmt(v))
     end
   end
+  local syncing = false
   function row:Refresh()
     local v = toD(opts.get())
     if type(v) ~= "number" then v = lo end

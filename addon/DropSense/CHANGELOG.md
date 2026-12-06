@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 (2026-12-06)
 
 - Support the optional Forever Drop Tables Data addon, with bundled fallback and source labels.
-
+- Add optional vendor sell prices and an independent vendor value threshold.
+- Skip restricted unit data safely, including in instances.
 - Removed the minimum drop chance and one-off sample filters. Small samples retain their warnings.
-
 - Removed Classic loot estimates and their source toggle. DropSense shows only Forever observations.
 
 ## 1.0.1 (2026-12-05)
