@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add optional item icons to the enemy tooltip and native coin icons to its auction and vendor prices.
+- Refresh bundled Forever observations to Drop Tables revision 4c23c80fd4b5.
+
 ## 1.0.2 (2026-12-06)
 
 - Support the optional Forever Drop Tables Data addon, with bundled fallback and source labels.

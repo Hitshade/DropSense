@@ -3,72 +3,62 @@
   "note": "Pinned raw inputs. Normal builds never fetch; python -m tools.fetch --refresh proposes new pins in sources.lock.proposed.json for review.",
   "sources": [
     {
-      "key": "DT",
-      "name": "Forever Drop Tables (shared data)",
-      "repo": "valcheffnet/DropTables",
-      "homepage": "https://github.com/valcheffnet/DropTables",
-      "revision": "fcce56a0994a94ef605094a02cf9cefd363810e4",
-      "revisionDate": "2026-12-06T02:06:11Z",
-      "retrievedAt": "2026-12-06T02:21:07Z",
-      "dataAsOf": "from data/shared.json 'built' (recorded in the manifest at build time)",
-      "licence": "CC-BY-SA-4.0",
-      "licenceFile": "LICENSE-DATA",
       "attribution": "Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables",
+      "codeNotUsed": "DropTables addon code is all rights reserved and is not copied or used.",
       "constituents": [
         "Drop Tables player exports (CC BY-SA 4.0)",
         "Blackthornes Farmer harvest @43bc5ee (MIT, relicensed CC BY-SA 4.0 by DT)",
         "EG Link output (CC BY 4.0, adapted by DT under CC BY-SA 4.0)",
         "Everloot public corpus (CC BY-SA 4.0)"
       ],
-      "schemaVersion": "shared.json as documented in data/README.md at this revision",
-      "ruleset": "WoW Forever live servers (EG Link/Everloot imports); Blackthornes import from the Forever beta",
-      "enabled": true,
+      "dataAsOf": "from data/shared.json 'built' (recorded in the manifest at build time)",
       "distribute": true,
-      "codeNotUsed": "DropTables addon code is all rights reserved and is not copied or used.",
+      "enabled": true,
       "files": [
         {
+          "bytes": 4147755,
           "path": "data/shared.json",
           "role": "observed",
-          "sha256": "d87623c4d8b7444bb3cfdc6fc751dd6f07c38912e46980f2197a5b177101c073",
-          "bytes": 3655348
+          "sha256": "9fc662447f52c947e08fa3e432e004374ed7f502fbdada7bcc1fb42753016dc3"
         },
         {
+          "bytes": 1561085,
           "path": "data/imports/eglink.json",
           "role": "alternate-observed",
-          "sha256": "c7170438da32d42f4e1f9113fa95c060c24f47edd79abef2d01ba3e3c61ae42c",
-          "bytes": 1525870
+          "sha256": "b725fd5ee521bc51bda08dcd68ad9b5935160568767ebca1970de07d18b6374a"
         },
         {
+          "bytes": 36790,
           "path": "data/quest-items.json",
           "role": "filter-only (Blizzard game data; not redistributed)",
-          "sha256": "b48158b1b69607c28aff91153beb78a50fa7bfe8797d663b7580092845d72bb2",
-          "bytes": 36790
+          "sha256": "b48158b1b69607c28aff91153beb78a50fa7bfe8797d663b7580092845d72bb2"
         },
         {
+          "bytes": 24522,
           "path": "LICENSE-DATA",
           "role": "licence",
-          "sha256": "9040904034456b98133cf7da358cf06abc4f6123d9c02f284ab43b2a3d306c45",
-          "bytes": 24522
+          "sha256": "9040904034456b98133cf7da358cf06abc4f6123d9c02f284ab43b2a3d306c45"
         },
         {
+          "bytes": 13447,
           "path": "data/README.md",
           "role": "schema documentation",
-          "sha256": "05275287ddec383dddfa4c129707855b919667c5682dc94ab093bad14679bc18",
-          "bytes": 13447
+          "sha256": "05275287ddec383dddfa4c129707855b919667c5682dc94ab093bad14679bc18"
         }
-      ]
+      ],
+      "homepage": "https://github.com/valcheffnet/DropTables",
+      "key": "DT",
+      "licence": "CC-BY-SA-4.0",
+      "licenceFile": "LICENSE-DATA",
+      "name": "Forever Drop Tables (shared data)",
+      "repo": "valcheffnet/DropTables",
+      "retrievedAt": "2026-12-06T23:57:09Z",
+      "revision": "4c23c80fd4b5101de305bb42460d09028b2d1080",
+      "revisionDate": "2026-12-06T23:25:51Z",
+      "ruleset": "WoW Forever live servers (EG Link/Everloot imports); Blackthornes import from the Forever beta",
+      "schemaVersion": "shared.json as documented in data/README.md at this revision"
     },
     {
-      "key": "FDB",
-      "name": "ForeverDB (forever-db)",
-      "repo": "foreverfraddons/forever-db",
-      "homepage": "https://github.com/foreverfraddons/forever-db",
-      "revision": "e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe",
-      "revisionDate": "2026-12-05T08:59:05Z",
-      "retrievedAt": "2026-12-05T17:46:00Z",
-      "dataAsOf": "2026-12-05 (D.meta.build)",
-      "licence": "GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt",
-      "licenceFile": "ForeverDB/LICENSE-DATA.txt",
       "constituents": [
         "QuestieDB (GPL-3.0; notes older contributions never formally licensed)",
         "VMaNGOS (GPL-2.0-or-later)",
@@ -79,70 +69,80 @@
         "Drop Tables (CC BY-SA 4.0)",
         "LegacyForever, Shortest Path Forever (GPL-3.0-or-later)"
       ],
-      "schemaVersion": "README.md table list at this revision; generated Lua line grammar checked by tools/adapters/luadata.py",
-      "ruleset": "WoW Forever",
-      "enabled": true,
+      "dataAsOf": "2026-12-05 (D.meta.build)",
       "distribute": false,
       "distributeNote": "Build-time evidence only: verifies curated purpose facts and feeds review reports. The derived turn-in edge layer (Data/Reference.lua) is not shipped until the owner accepts the mixed-constituent risk (qx quest objectives come from QuestieDB). See docs/reports/DATA_AUDIT.md.",
+      "enabled": true,
       "files": [
         {
+          "bytes": 3193534,
           "path": "ForeverDB/ForeverDB.lua",
           "role": "item, quest, qg, npc, meta",
-          "sha256": "ccf81662175667ccead9c6cdddc465dd09a99c00e1a10af24280067a17b774ca",
-          "bytes": 3193534
+          "sha256": "ccf81662175667ccead9c6cdddc465dd09a99c00e1a10af24280067a17b774ca"
         },
         {
+          "bytes": 3321460,
           "path": "ForeverDB/ForeverDB_3.lua",
           "role": "qx (quest objectives, flags, reputation)",
-          "sha256": "7d907c118a9a4e9815c09023850b6e3656c8e43fa43734f4e37dc3fdc352c7a8",
-          "bytes": 3321460
+          "sha256": "7d907c118a9a4e9815c09023850b6e3656c8e43fa43734f4e37dc3fdc352c7a8"
         },
         {
+          "bytes": 3664,
           "path": "ForeverDB/LICENSE-DATA.txt",
           "role": "licence",
-          "sha256": "73af73e8a7e02cf6c7c58bb443162ae891977421be22f584635ec707bc1606c3",
-          "bytes": 3664
+          "sha256": "73af73e8a7e02cf6c7c58bb443162ae891977421be22f584635ec707bc1606c3"
         },
         {
+          "bytes": 18210,
           "path": "README.md",
           "role": "schema documentation",
-          "sha256": "5059556437e85f5421750df25103edcfbd5eee0c2a05d4a8546c3f5f07562713",
-          "bytes": 18210
+          "sha256": "5059556437e85f5421750df25103edcfbd5eee0c2a05d4a8546c3f5f07562713"
         }
-      ]
+      ],
+      "homepage": "https://github.com/foreverfraddons/forever-db",
+      "key": "FDB",
+      "licence": "GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt",
+      "licenceFile": "ForeverDB/LICENSE-DATA.txt",
+      "name": "ForeverDB (forever-db)",
+      "repo": "foreverfraddons/forever-db",
+      "retrievedAt": "2026-12-05T17:46:00Z",
+      "revision": "e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe",
+      "revisionDate": "2026-12-05T08:59:05Z",
+      "ruleset": "WoW Forever",
+      "schemaVersion": "README.md table list at this revision; generated Lua line grammar checked by tools/adapters/luadata.py"
     },
     {
+      "disabledReason": "Already inside DT shared.json (DT imports the Everloot corpus daily; summing would double count). everloot.app was unreachable from the build environment, and bulk export needs an account API key. Kept as a documented alternate for v1.1.",
+      "distribute": false,
+      "enabled": false,
+      "files": [],
+      "homepage": "https://everloot.app/database",
       "key": "EL",
+      "licence": "data CC-BY-SA-4.0; code AGPL-3.0",
       "name": "Everloot public corpus",
       "repo": "Everloot/everloot",
-      "homepage": "https://everloot.app/database",
-      "revision": "1453617b74c3029f056eb7a501c2dae2fcece610",
-      "licence": "data CC-BY-SA-4.0; code AGPL-3.0",
-      "enabled": false,
-      "distribute": false,
-      "disabledReason": "Already inside DT shared.json (DT imports the Everloot corpus daily; summing would double count). everloot.app was unreachable from the build environment, and bulk export needs an account API key. Kept as a documented alternate for v1.1.",
-      "files": []
+      "revision": "1453617b74c3029f056eb7a501c2dae2fcece610"
     },
     {
-      "key": "CM",
-      "name": "cMaNGOS classic-db",
-      "repo": "cmangos/classic-db",
-      "homepage": "https://github.com/cmangos/classic-db",
-      "licence": "GPL-3.0 (to be confirmed from LICENSE.md before enabling)",
-      "enabled": false,
-      "distribute": false,
       "disabledReason": "Classic loot is not used by the addon.",
-      "files": []
+      "distribute": false,
+      "enabled": false,
+      "files": [],
+      "homepage": "https://github.com/cmangos/classic-db",
+      "key": "CM",
+      "licence": "GPL-3.0 (to be confirmed from LICENSE.md before enabling)",
+      "name": "cMaNGOS classic-db",
+      "repo": "cmangos/classic-db"
     },
     {
-      "key": "NDB",
-      "name": "NorgannonDB",
-      "repo": "zmarotrix/NorgannonDB",
-      "licence": "GPL-3.0 per repository (constituents not audited)",
-      "enabled": false,
-      "distribute": false,
       "disabledReason": "Alternative metadata provider; one provider per relationship family (FDB chosen).",
-      "files": []
+      "distribute": false,
+      "enabled": false,
+      "files": [],
+      "key": "NDB",
+      "licence": "GPL-3.0 per repository (constituents not audited)",
+      "name": "NorgannonDB",
+      "repo": "zmarotrix/NorgannonDB"
     }
   ]
 }

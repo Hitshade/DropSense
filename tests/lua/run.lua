@@ -392,7 +392,7 @@ test("prices: Auctionator estimate makes a market row above threshold", function
   for _, row in ipairs(r.rows) do if row.itemId == 9001 then found = row end end
   ok(found, "gear shown because market value >= 1g")
   eq(found.primary.key, "market")
-  ok(found.primary.text:find("2g 50s"), found.primary.text)
+  ok(found.primary.text:find("UI%-GoldIcon") and found.primary.text:find("UI%-SilverIcon"), found.primary.text)
 end)
 
 test("prices: a 5 silver auction estimate qualifies at a 5 silver cutoff", function()
@@ -425,10 +425,10 @@ test("vendor value is opt-in and qualifies gear independently of auction data", 
   ok(not has(GameTooltip, "Dull Sword"))
   ns.Settings:Set("showVendorValue", true)
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "Dull Sword.*Vendor:.*5s"), "a 5s bound drop qualifies with the vendor option")
+  ok(has(GameTooltip, "Dull Sword.*Vendor:.*5.*UI%-SilverIcon"), "a 5s bound drop qualifies with the vendor option")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "Vendor:.*5s"), "Shift also labels vendor value")
+  ok(has(GameTooltip, "Vendor:.*5.*UI%-SilverIcon"), "Shift also labels vendor value")
   ns.Settings:Set("vendorThreshold", 1000)
   M.SetUnit(GameTooltip, "mouseover")
   ok(not has(GameTooltip, "Dull Sword"), "below the vendor cutoff")
@@ -526,6 +526,28 @@ test("slash commands: track, untrack, list, invalid, reset confirm", function()
 end)
 
 ------------------------------------------------------------------------------------------------ async + modifier
+test("optional item icons work with cached and late item data in both tooltip views", function()
+  local ns = fresh()
+  hostile(100)
+  M.items[5117].icon = 123456
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "|T123456"))
+  ns.Settings:Set("showItemIcons", true)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "|T123456:12:12|t Vibrant Plume"))
+  M.shift = true
+  M.items[5117].cached = false
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "|T123456:12:12|t Item #5117"))
+  M.items[5117].cached = true
+  M.Fire(ns, "GET_ITEM_INFO_RECEIVED", 5117, true)
+  eq(_G.GameTooltipTextLeft2.text, "|T123456:12:12|t Vibrant Plume")
+  M.items[5117].icon = nil
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Vibrant Plume"))
+  ok(not has(GameTooltip, "|T123456"))
+end)
+
 test("late item names patch only the same tooltip build", function()
   local ns = fresh()
   M.items[5117].cached = false
@@ -680,13 +702,13 @@ test("short view shows auction value next to the purpose", function()
   local ns = fresh()
   _G.Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, id) if id == 5117 then return 1234 end end } } }
   hostile(100); M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "|cffb68cffDarkmoon Faire turn%-in|r  |cffc7c7cf12s|r |cffeda55f34c|r"), table.concat(lines(GameTooltip), "\n"))
+  ok(has(GameTooltip, "|cffb68cffDarkmoon Faire turn%-in|r  |cffc7c7cf12|r|TInterface\\MoneyFrame\\UI%-SilverIcon:12:12|t |cffeda55f34|r|TInterface\\MoneyFrame\\UI%-CopperIcon:12:12|t"), table.concat(lines(GameTooltip), "\n"))
   ns.Settings:Set("showValueCompact", false)
   M.SetUnit(GameTooltip, "mouseover")
-  ok(not has(GameTooltip, "12s"), "value hidden when the option is off")
+  ok(not has(GameTooltip, "UI%-SilverIcon"), "value hidden when the option is off")
   ns.Settings:Set("showValueCompact", true); ns.Settings:Set("priceShow", false)
   M.SetUnit(GameTooltip, "mouseover")
-  ok(not has(GameTooltip, "12s"), "value hidden when prices are off")
+  ok(not has(GameTooltip, "UI%-SilverIcon"), "value hidden when prices are off")
   _G.Auctionator = nil
 end)
 
@@ -707,11 +729,11 @@ end)
 
 test("prices: coin text rounds and colours gold, silver and copper", function()
   local ns = fresh()
-  eq(ns.Prices.Coins(1234), "|cffc7c7cf12s|r |cffeda55f34c|r")
-  eq(ns.Prices.Coins(25049), "|cffffd1002g|r |cffc7c7cf50s|r")
-  eq(ns.Prices.Coins(1234567), "|cffffd100123g|r")
-  eq(ns.Prices.Coins(25049, true), "|cffffd1002g|r |cffc7c7cf50s|r |cffeda55f49c|r")
-  eq(ns.Prices.Coins(5), "|cffeda55f5c|r")
+  eq(ns.Prices.Coins(1234), "|cffc7c7cf12|r|TInterface\\MoneyFrame\\UI-SilverIcon:12:12|t |cffeda55f34|r|TInterface\\MoneyFrame\\UI-CopperIcon:12:12|t")
+  eq(ns.Prices.Coins(25049), "|cffffd1002|r|TInterface\\MoneyFrame\\UI-GoldIcon:12:12|t |cffc7c7cf50|r|TInterface\\MoneyFrame\\UI-SilverIcon:12:12|t")
+  eq(ns.Prices.Coins(1234567), "|cffffd100123|r|TInterface\\MoneyFrame\\UI-GoldIcon:12:12|t")
+  eq(ns.Prices.Coins(25049, true), "|cffffd1002|r|TInterface\\MoneyFrame\\UI-GoldIcon:12:12|t |cffc7c7cf50|r|TInterface\\MoneyFrame\\UI-SilverIcon:12:12|t |cffeda55f49|r|TInterface\\MoneyFrame\\UI-CopperIcon:12:12|t")
+  eq(ns.Prices.Coins(5), "|cffeda55f5|r|TInterface\\MoneyFrame\\UI-CopperIcon:12:12|t")
   eq(ns.Prices.Coins(0), "")
 end)
 
@@ -983,7 +1005,7 @@ test("real Dread Swoop data shows crafting drops and priced gear with limited-sa
   hostile(4692); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Buzzard Wing.*limited sample"))
   ok(has(GameTooltip, "Headhunter's Cloak.*limited sample"))
-  ok(has(GameTooltip, "Headhunter's Cloak.*~4%.3%%.*limited sample"), "one observation shows its rate and caveat")
+  ok(has(GameTooltip, "Headhunter's Cloak.*~4%.5%%.*limited sample"), "one observation shows its rate and caveat")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "found in 8 of 18 opened"))

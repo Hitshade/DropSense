@@ -87,6 +87,14 @@ function Compat.ItemClass(itemId)
   return classID, subclassID
 end
 
+function Compat.ItemIcon(itemId)
+  local ok, _, _, _, _, icon = call(getInstant, itemId)
+  if ok and not Compat.IsSecret(icon) then
+    if type(icon) == "number" and icon > 0 then return icon end
+    if type(icon) == "string" and icon ~= "" and not icon:find("|", 1, true) then return icon end
+  end
+end
+
 -- name, quality, sellPrice, bindType when the item is cached; nil otherwise.
 function Compat.ItemInfo(itemId)
   local ok, name, _, quality, _, _, _, _, _, _, _, sellPrice, _, _, bindType = call(getInfo, itemId)

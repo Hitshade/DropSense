@@ -116,19 +116,12 @@ function Prices:ItemArrived(itemId, success)
   if success ~= false and ns.Ranking then ns.Ranking:Invalidate() end
 end
 
-function Prices.Format(copper)
-  if type(copper) ~= "number" or copper < 0 then return "?" end
-  local g = math.floor(copper / 10000)
-  local s = math.floor((copper % 10000) / 100)
-  local c = copper % 100
-  if g > 0 then return s > 0 and ("%dg %ds"):format(g, s) or ("%dg"):format(g) end
-  if s > 0 then return c > 0 and ("%ds %dc"):format(s, c) or ("%ds"):format(s) end
-  return ("%dc"):format(c)
-end
-
 -- Short value for the compact tooltip: rounded (no copper above 1g, no silver above 100g) and coloured the usual
 -- WoW way, gold amounts in gold, silver in silver, copper in copper.
 local GOLD, SILVER, COPPER = "|cffffd100", "|cffc7c7cf", "|cffeda55f"
+local GOLD_ICON = "|TInterface\\MoneyFrame\\UI-GoldIcon:12:12|t"
+local SILVER_ICON = "|TInterface\\MoneyFrame\\UI-SilverIcon:12:12|t"
+local COPPER_ICON = "|TInterface\\MoneyFrame\\UI-CopperIcon:12:12|t"
 function Prices.Coins(copper, exact)
   if type(copper) ~= "number" or copper <= 0 then return "" end
   if exact then -- keep every coin
@@ -138,9 +131,9 @@ function Prices.Coins(copper, exact)
   local s = math.floor((copper % 10000) / 100)
   local c = copper % 100
   local out = {}
-  if g > 0 then out[#out + 1] = GOLD .. g .. "g|r" end
-  if s > 0 then out[#out + 1] = SILVER .. s .. "s|r" end
-  if c > 0 then out[#out + 1] = COPPER .. c .. "c|r" end
+  if g > 0 then out[#out + 1] = GOLD .. g .. "|r" .. GOLD_ICON end
+  if s > 0 then out[#out + 1] = SILVER .. s .. "|r" .. SILVER_ICON end
+  if c > 0 then out[#out + 1] = COPPER .. c .. "|r" .. COPPER_ICON end
   return table.concat(out, " ")
 end
 

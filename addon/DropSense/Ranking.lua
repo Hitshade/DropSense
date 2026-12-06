@@ -78,7 +78,7 @@ function Ranking:Select(npcId, db, expanded)
         if pr and pr.tradability ~= "bound" then price = pr end
       end
       if wantMarket and price and price.unitCopper >= db.priceThreshold then
-        local m = { key = "market", priority = ns.Settings.CATEGORY.market.priority, text = L.MARKET_FMT:format(ns.Prices.Format(price.unitCopper)) }
+        local m = { key = "market", priority = ns.Settings.CATEGORY.market.priority, text = L.MARKET_FMT:format(ns.Prices.Coins(price.unitCopper, expanded)) }
         if not primary then primary = m elseif not secondary then secondary = m end
       end
       local vendorPrice

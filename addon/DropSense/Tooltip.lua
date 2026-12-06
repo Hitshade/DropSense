@@ -29,11 +29,13 @@ Tooltip.FormatChance = pct
 
 local function itemText(itemId)
   local name, quality = ns.Compat.ItemInfo(itemId)
+  local icon = ns.db.showItemIcons and ns.Compat.ItemIcon(itemId)
+  local prefix = icon and ("|T%s:12:12|t "):format(icon) or ""
   if name then
     local r, g, b = ns.Compat.QualityColor(quality)
-    return name, r, g, b, false
+    return prefix .. name, r, g, b, false
   end
-  return L.ITEM_FALLBACK:format(itemId), 1, 1, 1, true
+  return prefix .. L.ITEM_FALLBACK:format(itemId), 1, 1, 1, true
 end
 
 local function lineFont(tooltip, side, index)
@@ -171,8 +173,8 @@ local function itemArrived(itemId)
   if not list then return end
   pending[itemId] = nil
   pendingCount = math.max(0, pendingCount - #list)
-  local name, quality = ns.Compat.ItemInfo(itemId)
-  if not name then return end
+  local name, r, g, b, placeholder = itemText(itemId)
+  if placeholder then return end
   local resize
   for _, p in ipairs(list) do
     local st = state[p.tooltip]
@@ -180,7 +182,7 @@ local function itemArrived(itemId)
       local fs = lineFont(p.tooltip, "Left", p.line)
       if fs and fs:GetText() == p.text then
         fs:SetText(name)
-        fs:SetTextColor(ns.Compat.QualityColor(quality))
+        fs:SetTextColor(r, g, b)
         resize = p.tooltip
       end
     end

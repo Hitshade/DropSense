@@ -44,7 +44,7 @@ Check the active data in Sources or with /dropsense sources.
 
 ### Options
 - **Tooltip:** Shift details, hint line, chances and values in the short view, dead enemies, minimap button,
-  colour by purpose, and how many lines each view shows.
+  colour by purpose, optional item icons, and how many lines each view shows. Auction and vendor prices use native coin icons.
 - **Categories:** which kinds of drops count as noteworthy. The coloured dot is the colour used in the tooltip.
 - **Small samples:** Drops from small samples can appear. Below 50 opened corpses, compact rows show a
   sample marker alongside the approximate percentage if compact chances are enabled. Shift shows the estimate

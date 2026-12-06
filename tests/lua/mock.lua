@@ -116,7 +116,7 @@ function M.Install()
   _G.C_Item = {
     GetItemInfoInstant = function(id)
       local it = M.items[id]; if not it then return nil end
-      return id, "type", "sub", "", 0, it.classID, it.subclassID
+      return id, "type", "sub", "", it.icon, it.classID, it.subclassID
     end,
     GetItemInfo = function(id)
       local it = M.items[id]; if not it or not it.cached then return nil end
