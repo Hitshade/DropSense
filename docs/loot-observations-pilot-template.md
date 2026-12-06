@@ -1,8 +1,6 @@
----
-name: Personal loot observations
-about: Submit a DropSense recorder export for manual review
-title: "Loot observations: NPC ID"
----
+# Draft issue template for the private recorder pilot
+
+Suggested issue title: **Loot observations: NPC ID**
 
 Paste the JSON exported by `/dropsense record export` here:
 

@@ -22,6 +22,7 @@ local function load(opts)
     end
   end
   if opts.saved ~= nil then _G.DropSenseDB = opts.saved end
+  if opts.recorderPilot then ns.Recorder.pilotEnabled = true end
   M.Fire(ns, "ADDON_LOADED", ADDON)
   return ns
 end
@@ -773,8 +774,18 @@ test("tiny-sample one-offs are opt-in and limited samples keep visible evidence"
   ok(has(GameTooltip, "limited sample"), "details retain the sample context")
 end)
 
+test("release keeps personal samples but does not activate the recorder", function()
+  local ns = fresh({ saved = { recordLoot = true, personalLoot = {
+    build = 71309, mobs = { [100] = { opened = 2, items = { [4306] = 1 } } },
+  } } })
+  eq(ns.eventFrame.events.LOOT_OPENED, nil, "release registers no loot event")
+  ns.Commands.Handle("record clear confirm")
+  eq(ns.db.personalLoot.mobs[100].opened, 2, "release retains existing observations")
+  eq(ns.Recorder:GetSample(100, 4306), nil)
+end)
+
 test("personal recorder counts verified solo corpse windows once and exports only aggregate data", function()
-  local ns = fresh()
+  local ns = fresh({ recorderPilot = true })
   local unitGuid = GUID(100)
   local sourceGuid, secondSource = unitGuid, unitGuid
   local grouped, instanced = false, false

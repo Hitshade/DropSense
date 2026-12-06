@@ -25,6 +25,12 @@ Python 3.10+, `pytest` (`requirements-dev.txt`), Lua 5.1 with `luac5.1`.
 
 ## DropSense community loot database pilot
 
+The pilot is paused in the public build. To resume internal testing, enable `Recorder.pilotEnabled` in a
+development copy. In WoW, use `/dropsense record on`, then loot solo outdoor corpses without gathering.
+Target a recorded creature and run `/dropsense record export`, or pass the NPC ID. Use `record off` to pause
+and `record clear confirm` only after preserving any needed exports. The GitHub issue template draft is kept
+in `docs/loot-observations-pilot-template.md` until public submissions are opened.
+
 The collector records verified solo outdoor loot windows. An empty kill, a window with unresolved sources,
 or an unidentified item slot contributes no sample. The sample is per accepted opened corpse. It cannot
 substitute for a per-kill chance. Until live tests verify Auto Loot, repeated opens, gathering interactions,

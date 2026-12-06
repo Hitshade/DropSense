@@ -1,6 +1,10 @@
-# DropSense 1.0.0
+# DropSense 1.0.1
 
-First full release for WoW: Forever 1.60.1.
+- Refreshed the Forever drop data with 213 more recorded mob–item pairs and six more mobs with real observations.
+- Compact chances can show an approximate percentage alongside a low- or limited-sample label. Hold Shift
+  to see how many opened corpses held the item.
+- Drops seen just once in fewer than 10 opened corpses remain opt-in under Tooltip settings.
+- The minimum auction value uses WoW coin icons and 5-silver steps. Enter amounts such as `5s` or `1g 5s`.
 
 **What it does**
 Hover an enemy and DropSense lists the useful things it drops and what they are for: Darkmoon Faire and

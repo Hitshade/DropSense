@@ -64,25 +64,6 @@ trigger that reminder. Bound items never show a value.
 An item that is not listed is unknown, not impossible. Chances are never shown as 0 %, and small samples are
 labelled.
 
-## Experimental personal loot log
-
-Use `/dropsense record on` to try the opt-in recorder. While testing, loot your own outdoor kills solo and
-target the corpse before opening it. Avoid skinning, picking herbs, or mining corpses with recording on.
-The pilot counts only loot windows attributable to one readable dead creature. It skips empty, incomplete,
-grouped, instanced, or ambiguous windows and deduplicates a corpse within a session. These are counts per
-verified opened window. Kill rates and the bundled data are separate.
-
-Target a recorded NPC and run `/dropsense record export`, or pass its numeric NPC ID. Copy the first field,
-open the GitHub Issues link in the second field, and paste the JSON in a public issue titled
-**Loot observations: NPC ID**. Include whether the same kills were also recorded for another data project.
-If sharing a newer export from the same character or installation, update the original issue rather than
-submitting it as a new batch. Exports are cumulative and contain only build, NPC and item IDs, and counts.
-They are reviewed manually. The addon never uploads them.
-
-`/dropsense record off` pauses recording. After a client build change, export the previous sample before
-running `/dropsense record clear confirm` and opting in again. The client saves the log on its normal
-SavedVariables cycle.
-
 ## Known limits
 - Kill loot only. Skinning, pickpocketing, gathering, fishing and containers are not covered yet.
 - Some quest items only drop while you have the quest. Those rows say so.

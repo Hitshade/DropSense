@@ -1,7 +1,7 @@
 -- Experimental solo loot-window census. Its denominator is verified opened corpses.
 local _, ns = ...
 local L = ns.L
-local Recorder = {}
+local Recorder = { pilotEnabled = false }
 ns.Recorder = Recorder
 
 local MAX_MOBS, MAX_ITEMS, MAX_SEEN = 200, 128, 10000
@@ -65,7 +65,7 @@ local function deadCreature(guid)
 end
 
 function Recorder:Capture(fromItem)
-  if not ns.db.recordLoot then return end
+  if not self.pilotEnabled or not ns.db.recordLoot then return end
   self.lastWindow = "context"
   if ns.Compat.IsSecret(fromItem) or fromItem
       or read(IsInGroup) ~= false or read(IsInInstance) ~= false then return end
@@ -126,6 +126,7 @@ function Recorder:Capture(fromItem)
 end
 
 function Recorder:GetSample(npc, item)
+  if not self.pilotEnabled then return end
   local data = ns.db.personalLoot
   local row = data.mobs[npc]
   if row and row.items[item] and data.build == getBuild() then return row.items[item], row.opened end
@@ -181,6 +182,7 @@ function Recorder:ShowExport(npc)
 end
 
 function Recorder:Command(rest)
+  if not self.pilotEnabled then ns.Print(L.RECORD_PILOT_PAUSED); return end
   local mode, arg = rest:lower():match("^(%S+)%s*(.-)$")
   if mode == "on" then
     local build = getBuild()
@@ -210,5 +212,6 @@ function Recorder:Command(rest)
 end
 
 function Recorder:Init()
+  if not self.pilotEnabled then return end
   ns.On("LOOT_OPENED", function(_, fromItem) self:Capture(fromItem) end)
 end

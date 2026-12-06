@@ -2,7 +2,7 @@
 ## Title: DropSense
 ## Notes: Shows why an enemy is worth killing: useful drops and their purpose in the enemy tooltip.
 ## Author: Hitshade
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: Interface\AddOns\DropSense\Media\DropSenseIcon
 ## SavedVariables: DropSenseDB
 ## OptionalDeps: Auctionator, TradeSkillMaster

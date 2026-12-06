@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-05)
+
+- Refreshed the pinned Drop Tables dataset to `fcce56a0994a` (data `029b98974ab5`).
+- Added sample labels alongside approximate compact chances and observed item counts in Shift details.
+- Restricted opt-in filtering to one-off drops in fewer than 10 opened corpses.
+- Added auction cutoff entry in gold and silver with native coin icons and 5s steps.
+- Paused the experimental loot recorder in release builds while preserving its code and saved samples.
+
 ## 1.0.0 (2026-12-05)
 
 - First full release for WoW: Forever 1.60.1.
