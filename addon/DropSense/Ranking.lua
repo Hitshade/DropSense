@@ -82,6 +82,17 @@ function Ranking:Select(npcId, db, expanded)
         local m = { key = "market", priority = ns.Settings.CATEGORY.market.priority, text = L.MARKET_FMT:format(ns.Prices.Format(price.unitCopper)) }
         if not primary then primary = m elseif not secondary then secondary = m end
       end
+      local vendorPrice
+      if db.showVendorValue then
+        local _, _, sell = ns.Compat.ItemInfo(c.itemId)
+        if type(sell) == "number" and not ns.Compat.IsSecret(sell)
+            and sell > 0 and sell < 1e12 and sell % 1 == 0 and sell >= db.vendorThreshold then
+          vendorPrice = sell
+          if not primary then
+            primary = { key = "vendor", priority = ns.Settings.CATEGORY.vendor.priority, text = L.VENDOR }
+          end
+        end
+      end
       if primary then
         local cat = ns.Settings.CATEGORY[primary.key]
         local bypass = cat and cat.bypassFloor
@@ -98,6 +109,7 @@ function Ranking:Select(npcId, db, expanded)
             reliability = RELIABILITY[c.layer] or 0, priority = primary.priority, primary = primary, secondary = secondary,
             price = price and price.unitCopper or nil, priceProvider = price and price.provider or nil,
             priceStale = price and price.stale or false,
+            vendorPrice = vendorPrice,
             questClass = questClass, wish = wish and true or false, classic = c.layer == "classic",
             sampleLabel = lowSample and L.SAMPLE_LOW or limitedSample and L.SAMPLE_LIMITED or nil,
             drops = c.drops,

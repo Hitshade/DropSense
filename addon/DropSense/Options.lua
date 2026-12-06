@@ -157,8 +157,12 @@ pages.prices = function(page, f)
   local ss = T.Switch(c1, L.OPT_STALE, L.DESC_STALE, getter("staleReminder"), setter("staleReminder"), INNER_W)
   ss:SetPoint("TOPLEFT", CARD_PAD, -150)
   f.controls[#f.controls + 1] = ss
-  local c2 = card(page, -226, 140, L.SEC_THRESHOLD)
-  local th = T.Slider(c2, { label = L.OPT_THRESHOLD, get = getter("priceThreshold"), set = setter("priceThreshold"),
+  local c2 = card(page, -226, 180, L.SEC_THRESHOLD)
+  local vendor = T.Switch(c2, L.OPT_VENDOR_VALUE, nil, getter("showVendorValue"), setter("showVendorValue"), 260)
+  vendor:SetPoint("TOPRIGHT", -CARD_PAD, -10)
+  f.controls[#f.controls + 1] = vendor
+  local function threshold(label, key, y)
+    local th = T.Slider(c2, { label = label, get = getter(key), set = setter(key),
                             min = 0, max = 10000, step = 5, editWidth = 96, width = INNER_W,
                             toDisplay = function(c) return c / 100 end,
                             fromDisplay = function(silver) return silver * 100 end,
@@ -172,10 +176,13 @@ pages.prices = function(page, f)
                               toTrack = function(v) return moneyScale(v, 1, 2) end,
                               fromTrack = function(v) return moneyScale(v, 2, 1) end,
                             } })
-  th:SetPoint("TOPLEFT", CARD_PAD, -40)
-  f.controls[#f.controls + 1] = th
-  local note = T.Text(c2, "Small", L.DESC_THRESHOLD_INPUT .. " " .. L.DESC_PRICES)
-  note:SetPoint("TOPLEFT", CARD_PAD, -80)
+    th:SetPoint("TOPLEFT", CARD_PAD, y)
+    f.controls[#f.controls + 1] = th
+  end
+  threshold(L.OPT_THRESHOLD, "priceThreshold", -40)
+  threshold(L.OPT_VENDOR_THRESHOLD, "vendorThreshold", -76)
+  local note = T.Text(c2, "Small", L.DESC_THRESHOLD_INPUT .. " " .. L.DESC_VENDOR_VALUE .. " " .. L.DESC_PRICES)
+  note:SetPoint("TOPLEFT", CARD_PAD, -114)
   note:SetWidth(INNER_W)
   note:SetWordWrap(true)
 end

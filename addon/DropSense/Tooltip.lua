@@ -62,6 +62,8 @@ local function addRows(tooltip, result, npcId)
     local purpose = row.primary.text
     if row.layer == "alternate" then usedEGL = true elseif row.layer == "classic" then usedClassic = true end
     if not expanded then
+      local vendorText = row.vendorPrice and L.VENDOR_PRICE_LINE:format(ns.Prices.Coins(row.vendorPrice, true))
+      if row.primary.key == "vendor" and vendorText then purpose = vendorText end
       local right = ns.Settings.Tint(row.primary.key, purpose)
       if db.showChanceCompact then
         local chance = pct(row.chance, row.tiny)
@@ -74,6 +76,7 @@ local function addRows(tooltip, result, npcId)
       if db.priceShow and db.showValueCompact and row.price and row.primary.key ~= "market" then
         right = right .. "  " .. ns.Prices.Coins(row.price)
       end
+      if vendorText and row.primary.key ~= "vendor" then right = right .. "  " .. vendorText end
       if row.classic then right = right .. CLASSIC_TAG end
       tooltip:AddDoubleLine(name, right, r, g, b, MUTED[1], MUTED[2], MUTED[3])
       if placeholder then remember(tooltip, row.itemId, tooltip:NumLines(), name) end
@@ -106,6 +109,9 @@ local function addRows(tooltip, result, npcId)
         local line = L.PRICE_LINE:format(ns.Prices.Coins(row.price, true), row.priceProvider or "?")
         if row.priceStale then line = line .. L.PRICE_OLD end
         tooltip:AddLine("   " .. line, GRAY[1], GRAY[2], GRAY[3])
+      end
+      if row.vendorPrice then
+        tooltip:AddLine("   " .. L.VENDOR_PRICE_LINE:format(ns.Prices.Coins(row.vendorPrice, true)), GRAY[1], GRAY[2], GRAY[3])
       end
     end
   end

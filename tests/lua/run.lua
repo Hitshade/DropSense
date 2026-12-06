@@ -361,6 +361,31 @@ test("prices: a 5 silver auction estimate qualifies at a 5 silver cutoff", funct
   eq(listed(), nil, "below 10 silver cutoff")
 end)
 
+test("vendor value is opt-in and qualifies gear independently of auction data", function()
+  local ns = fresh()
+  M.items[9001].sellPrice = 500
+  M.items[9001].bindType = 1
+  ns.Settings:Set("priceProvider", "off")
+  ns.Settings:Set("priceShow", false)
+  ns.Settings:Set("compactLimit", 10)
+  hostile(100)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "Dull Sword"))
+  ns.Settings:Set("showVendorValue", true)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Dull Sword.*Vendor:.*5s"), "a 5s bound drop qualifies with the vendor option")
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Vendor:.*5s"), "Shift also labels vendor value")
+  ns.Settings:Set("vendorThreshold", 1000)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "Dull Sword"), "below the vendor cutoff")
+  ns.Settings:Set("vendorThreshold", 0)
+  M.items[9001].sellPrice = 0
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(not has(GameTooltip, "Dull Sword"), "zero sell value is never eligible")
+end)
+
 test("prices: malformed provider output is unknown", function()
   local ns = fresh()
   local values = { -5, 0, "12", 0/0, math.huge }
@@ -720,7 +745,7 @@ test("options controls: every switch, slider, dropdown and page works", function
     end
   end
   ok(switches >= 22, "switches found: " .. switches)
-  eq(sliders, 4); eq(dropdowns, 1)
+  eq(sliders, 5); eq(dropdowns, 1)
   eq(ns.db.compactLimit, 4); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 4); eq(ns.db.priceThreshold, 1000)
   ns.Options:Refresh()
 end)

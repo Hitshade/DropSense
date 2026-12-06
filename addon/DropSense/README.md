@@ -44,6 +44,8 @@ WoW: Forever client (Interface 16001). No other addons are needed.
 - **Prices:** price source (Automatic uses TSM first, then Auctionator), value in the short view, a reminder when
   Auctionator prices are old, and the value at which an item counts as "worth money". The cutoff uses 5s steps
   and defaults to 1g. Enter amounts such as `5s` or `1g 5s`. A number by itself means silver.
+  **Show vendor sell prices** is off by default. Enable it to see an explicitly labeled per-item vendor value
+  and let drops qualify at the separate vendor cutoff (5s by default), even without an auction addon.
 - **Wishlist:** add and remove tracked items.
 - **Sources:** which evidence is used, plus the installed dataset and credits.
 

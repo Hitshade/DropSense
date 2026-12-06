@@ -63,6 +63,8 @@ local DEFAULTS = {
   priceShow = true,
   staleReminder = true,     -- remind to scan the AH when Auctionator prices are old
   priceThreshold = 10000,   -- copper, 0..1000g
+  showVendorValue = false,
+  vendorThreshold = 500,    -- 5 silver, independent of auction prices
   debug = false,
 }
 
@@ -71,6 +73,7 @@ local RANGES = {
   compactLimit = { 3, 10 },
   detailLimit = { 10, 40 },
   priceThreshold = { 0, 10000000 },
+  vendorThreshold = { 0, 1000000 },
 }
 
 local function copyDefaults()
