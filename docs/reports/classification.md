@@ -17,10 +17,10 @@ Records pending human review (status `source-edge`): 50; verified against a publ
 
 | Class | Distinct items |
 |---|---|
-| Armor | 2020 |
+| Armor | 2030 |
 | Quest | 1005 |
-| Weapon | 589 |
-| Recipe | 464 |
+| Weapon | 590 |
+| Recipe | 467 |
 | Miscellaneous | 362 |
 | Trade Goods | 220 |
 | Consumable | 180 |
@@ -94,11 +94,11 @@ Representative NPC ids are the five lowest ids in the shipped data. This is a re
 | NPCs | Item | Name (FDB) | Class | Example NPCs |
 |---|---|---|---|---|
 | 1001 | 7909 | Aquamarine | ? | 92 429 672 676 678 |
-| 958 | 4306 | Silk Cloth | ? | 3 48 202 203 210 |
+| 959 | 4306 | Silk Cloth | ? | 3 48 202 203 210 |
 | 872 | 7910 | Star Ruby | 7 | 193 675 677 678 680 |
 | 735 | 818 | Tigerseye | ? | 30 36 40 43 46 |
+| 728 | 2589 | Linen Cloth | ? | 3 6 38 40 48 |
 | 728 | 2592 | Wool Cloth | 7 | 3 48 98 122 125 |
-| 727 | 2589 | Linen Cloth | ? | 3 6 38 40 48 |
 | 711 | 1206 | Moss Agate | 7 | 3 48 98 115 122 |
 | 709 | 4338 | Mageweave Cloth | ? | 232 587 588 595 597 |
 | 683 | 8766 | Morning Glory Dew | ? | 193 603 950 1045 1046 |
@@ -127,7 +127,7 @@ Representative NPC ids are the five lowest ids in the shipped data. This is a re
 | 373 | 2290 | Scroll of Intellect II | 0 | 205 206 210 212 300 |
 | 372 | 858 | Lesser Healing Potion | 0 | 95 98 117 121 122 |
 | 371 | 954 | Scroll of Strength | 0 | 3 48 98 122 125 |
-| 369 | 1179 | Ice Cold Milk | ? | 95 98 117 121 122 |
+| 370 | 1179 | Ice Cold Milk | ? | 95 98 117 121 122 |
 | 369 | 1645 | Moonberry Juice | ? | 422 669 670 672 675 |
 | 369 | 1711 | Scroll of Stamina II | 0 | 205 206 210 212 300 |
 | 368 | 3012 | Scroll of Agility | 0 | 3 48 98 122 127 |

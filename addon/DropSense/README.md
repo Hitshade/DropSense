@@ -39,7 +39,8 @@ WoW: Forever client (Interface 16001). No other addons are needed.
 - **Categories:** which kinds of drops count as noteworthy. The coloured dot is the colour used in the tooltip.
 - **Small samples:** A drop seen once in fewer than 10 opened corpses is hidden by default. Enable **Show one-off
   drops in tiny samples** on the Tooltip page to see these drops. Below 50 opened corpses, compact rows show a
-  sample marker in place of the percentage. Shift shows the estimate and how many opened corpses held the item.
+  sample marker alongside the approximate percentage if compact chances are enabled. Shift shows the estimate
+  and how many opened corpses held the item.
 - **Prices:** price source (Automatic uses TSM first, then Auctionator), value in the short view, a reminder when
   Auctionator prices are old, and the value at which an item counts as "worth money". The cutoff uses 5s steps
   and defaults to 1g. Enter amounts such as `5s` or `1g 5s`. A number by itself means silver.

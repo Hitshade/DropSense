@@ -7,9 +7,9 @@
       "name": "Forever Drop Tables (shared data)",
       "repo": "valcheffnet/DropTables",
       "homepage": "https://github.com/valcheffnet/DropTables",
-      "revision": "b3ea6f02c1a673c54334da6671cb821732b10c76",
-      "revisionDate": "2026-12-05T16:17:14Z",
-      "retrievedAt": "2026-12-05T17:46:00Z",
+      "revision": "fcce56a0994a94ef605094a02cf9cefd363810e4",
+      "revisionDate": "2026-12-06T02:06:11Z",
+      "retrievedAt": "2026-12-06T02:21:07Z",
       "dataAsOf": "from data/shared.json 'built' (recorded in the manifest at build time)",
       "licence": "CC-BY-SA-4.0",
       "licenceFile": "LICENSE-DATA",
@@ -29,8 +29,8 @@
         {
           "path": "data/shared.json",
           "role": "observed",
-          "sha256": "5d283553866cadcbd37a0d61e3f47c545d3e21a0bf526a2e86259d99f17345e9",
-          "bytes": 3585696
+          "sha256": "d87623c4d8b7444bb3cfdc6fc751dd6f07c38912e46980f2197a5b177101c073",
+          "bytes": 3655348
         },
         {
           "path": "data/imports/eglink.json",

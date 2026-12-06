@@ -762,8 +762,12 @@ test("tiny-sample one-offs are opt-in and limited samples keep visible evidence"
   ok(has(GameTooltip, "Silk Cloth.*low sample"))
   ok(has(GameTooltip, "Dull Sword.*low sample"))
   ok(has(GameTooltip, "Scourgestone.*limited sample"))
-  ok(not has(GameTooltip, "Scourgestone.*%%"), "limited-sample compact rate hidden")
-  ok(not has(GameTooltip, "Silk Cloth.*%%"), "compact rate hidden")
+  ok(has(GameTooltip, "Scourgestone.*~1%.7%%.*limited sample"), "limited sample shows an approximate rate")
+  ok(has(GameTooltip, "Silk Cloth.*~3%.3%%.*low sample"), "low sample shows an approximate rate")
+  ns.Settings:Set("showChanceCompact", false)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Silk Cloth.*low sample") and not has(GameTooltip, "Silk Cloth.*%%"),
+    "sample label stays visible when compact rates are turned off")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "limited sample"), "details retain the sample context")
@@ -800,11 +804,11 @@ test("real Dread Swoop data shows crafting drops and priced gear with limited-sa
   hostile(4692); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Buzzard Wing.*limited sample"))
   ok(has(GameTooltip, "Headhunter's Cloak.*limited sample"))
-  ok(not has(GameTooltip, "Headhunter's Cloak.*%%"), "one observation in 17 does not get a compact percentage")
+  ok(has(GameTooltip, "Headhunter's Cloak.*~4%.3%%.*limited sample"), "one observation shows its rate and caveat")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "found in 8 of 17 opened"))
-  ok(has(GameTooltip, "found in 1 of 17 opened"))
+  ok(has(GameTooltip, "found in 8 of 18 opened"))
+  ok(has(GameTooltip, "found in 1 of 18 opened"))
   _G.TSM_API = nil
 end)
 
