@@ -740,24 +740,29 @@ test("localized item names come from the client", function()
 end)
 
 ------------------------------------------------------------------------------------------------ real data
-test("small samples are opt-in in both views and compact rates are replaced by a marker", function()
+test("tiny-sample one-offs are opt-in and limited samples keep visible evidence", function()
   local d = synthetic()
-  d.Observed[100] = { 60, 49, 49, 4306, 1 }
+  d.Observed[100] = { 60, 9, 9, 4306, 2, 9001, 1 }
   d.Alternate[100] = { 60, 17, 17, 12840, 1 }
   local ns = fresh({ data = d, saved = { showChanceCompact = true, categories = { gear = true } } })
   eq(ns.db.showSmallSampleLoot, false)
   hostile(100)
   M.SetUnit(GameTooltip, "mouseover")
-  ok(not has(GameTooltip, "Silk Cloth") and not has(GameTooltip, "Scourgestone"))
+  ok(has(GameTooltip, "Silk Cloth.*low sample"), "repeat drops in tiny samples still show")
+  ok(has(GameTooltip, "Scourgestone.*limited sample"), "a 17-corpse sample passes the visibility filter")
+  ok(not has(GameTooltip, "Dull Sword"), "tiny one-off hidden")
   ok(has(GameTooltip, "~Classic"), "Classic keeps its own evidence label")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(not has(GameTooltip, "Silk Cloth") and not has(GameTooltip, "Scourgestone"))
+  ok(not has(GameTooltip, "Dull Sword"), "tiny one-off also hidden in Shift")
+  ok(has(GameTooltip, "found in 2 of 9 opened"), "Shift explains the evidence for a repeat drop")
   ns.Settings:Set("showSmallSampleLoot", true)
   M.shift = false
   M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Silk Cloth.*low sample"))
-  ok(has(GameTooltip, "Scourgestone.*low sample"))
+  ok(has(GameTooltip, "Dull Sword.*low sample"))
+  ok(has(GameTooltip, "Scourgestone.*limited sample"))
+  ok(not has(GameTooltip, "Scourgestone.*%%"), "limited-sample compact rate hidden")
   ok(not has(GameTooltip, "Silk Cloth.*%%"), "compact rate hidden")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
@@ -779,6 +784,28 @@ test("real generated data loads; Vibrant Plume shows on Northspring Windcaller",
   hostile(5366); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Vibrant Plume | Darkmoon Faire turn%-in"), table.concat(lines(GameTooltip), "\n"))
   io.write(("    [info] generated data + addon Lua memory: %.1f MiB (mock VM, Lua 5.1)\n"):format((after - before) / 1024))
+end)
+
+test("real Dread Swoop data shows crafting drops and priced gear with limited-sample labels", function()
+  M.units = {}; M.items = {}; M.shift = false; M.secret = {}
+  items()
+  M.items[3404] = { name = "Buzzard Wing", quality = 1, classID = 7, subclassID = 8, cached = true }
+  M.items[15354] = { name = "Headhunter's Cloak", quality = 2, classID = 4, cached = true, bindType = 2 }
+  local ns = load({})
+  _G.TSM_API = { GetCustomPriceValue = function(_, item)
+    if item == "i:15354" then return 500 end
+  end }
+  ns.Settings:Set("priceThreshold", 500)
+  ns.Settings:Set("showChanceCompact", true)
+  hostile(4692); M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Buzzard Wing.*limited sample"))
+  ok(has(GameTooltip, "Headhunter's Cloak.*limited sample"))
+  ok(not has(GameTooltip, "Headhunter's Cloak.*%%"), "one observation in 17 does not get a compact percentage")
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "found in 8 of 17 opened"))
+  ok(has(GameTooltip, "found in 1 of 17 opened"))
+  _G.TSM_API = nil
 end)
 
 test("tooltip build timing (mock, informational)", function()

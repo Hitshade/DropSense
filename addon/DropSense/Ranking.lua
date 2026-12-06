@@ -8,7 +8,8 @@ ns.Ranking = Ranking
 
 local RELIABILITY = { observed = 3, alternate = 2, reference = 1, classic = 0 }
 local PRICE_BUDGET = 30      -- price lookups per selection
-local MIN_OPENED = 50        -- minimum observed sample for default display
+local LOW_SAMPLE_OPENED = 10
+local LIMITED_SAMPLE_OPENED = 50
 local CACHE_CAP = 128
 local CACHE_TTL = 30
 local cache, size = {}, 0
@@ -56,8 +57,10 @@ function Ranking:Select(npcId, db, expanded)
 
   for i = 1, #order do
     local c = order[i]
-    local smallSample = c.opened ~= nil and c.opened < MIN_OPENED
-    if db.sources[c.layer] ~= false and (not smallSample or db.showSmallSampleLoot) then
+    local lowSample = c.opened ~= nil and c.opened < LOW_SAMPLE_OPENED
+    local limitedSample = c.opened ~= nil and c.opened < LIMITED_SAMPLE_OPENED
+    local oneOff = lowSample and c.drops == 1
+    if db.sources[c.layer] ~= false and (not oneOff or db.showSmallSampleLoot) then
       local purposes, questClass = ns.Purposes:Resolve(c.itemId)
       local primary, secondary
       local wish = db.wishlist[c.itemId] and cats.wishlist
@@ -96,7 +99,8 @@ function Ranking:Select(npcId, db, expanded)
             price = price and price.unitCopper or nil, priceProvider = price and price.provider or nil,
             priceStale = price and price.stale or false,
             questClass = questClass, wish = wish and true or false, classic = c.layer == "classic",
-            smallSample = smallSample,
+            sampleLabel = lowSample and L.SAMPLE_LOW or limitedSample and L.SAMPLE_LIMITED or nil,
+            drops = c.drops,
           }
         end
       end

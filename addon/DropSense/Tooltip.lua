@@ -51,10 +51,6 @@ local function remember(tooltip, itemId, line, placeholder)
   ns.Compat.RequestItem(itemId)
 end
 
-local function sampleText(opened)
-  if opened < 10 then return L.SAMPLE_LOW elseif opened < 50 then return L.SAMPLE_LIMITED end
-end
-
 local function addRows(tooltip, result)
   local db = ns.db
   local expanded = result.expanded
@@ -67,8 +63,8 @@ local function addRows(tooltip, result)
     if row.layer == "alternate" then usedEGL = true elseif row.layer == "classic" then usedClassic = true end
     if not expanded then
       local right = ns.Settings.Tint(row.primary.key, purpose)
-      if row.smallSample then
-        right = right .. "  |cffd9a461[" .. L.SAMPLE_LOW .. "]|r"
+      if row.sampleLabel then
+        right = right .. "  |cffd9a461[" .. row.sampleLabel .. "]|r"
       elseif db.showChanceCompact then
         right = right .. "  " .. pct(row.chance, row.tiny)
       end
@@ -93,8 +89,10 @@ local function addRows(tooltip, result)
       else
         ev = L.CHANCE_OBSERVED:format(pct(row.chance, row.tiny), row.opened)
       end
-      local band = row.layer ~= "classic" and row.opened and sampleText(row.opened)
-      if band then ev = ev .. ", " .. band end
+      if row.sampleLabel then
+        ev = ev .. ", " .. row.sampleLabel
+        if row.drops then ev = ev .. ", " .. L.SAMPLE_HITS:format(row.drops, row.opened) end
+      end
       tooltip:AddLine("   " .. ev, GRAY[1], GRAY[2], GRAY[3])
       local rec = row.primary.rec
       if rec and rec.n then tooltip:AddLine("   " .. L.QUANTITY_FMT:format(rec.n), GRAY[1], GRAY[2], GRAY[3]) end
