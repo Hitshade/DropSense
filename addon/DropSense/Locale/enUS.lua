@@ -46,6 +46,13 @@ L.RECORD_ON = "Experimental loot recording on. For this pilot, target a corpse b
 L.RECORD_OFF = "Loot recording off. Your counts are kept."
 L.RECORD_ENABLED, L.RECORD_DISABLED = "on", "off"
 L.RECORD_STATUS = "Loot recording is %s. Recorded creatures: %d."
+L.RECORD_LAST_WINDOW = "Last loot window: %s."
+L.RECORD_WINDOW_RESULT = {
+  accepted = "recorded", context = "skipped (item container, group, instance, or unavailable context)",
+  build = "skipped (client build unavailable or changed)", slots = "skipped (no readable loot slots)",
+  source = "skipped (unreadable or mixed loot sources)", item = "skipped (unreadable item or unsupported slot)",
+  corpse = "skipped (no matching dead creature)", duplicate = "already counted", limit = "skipped (recording limit)",
+}
 L.RECORD_HELP = "/dropsense record on, off, or export [NPC ID]. Target an NPC to export without its ID."
 L.RECORD_UNAVAILABLE = "Could not read the client build. Recording is unavailable."
 L.RECORD_BUILD_CHANGED = "Your log is from an older client build. Export it first, then use /dropsense record clear confirm to start over."

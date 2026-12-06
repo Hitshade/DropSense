@@ -784,22 +784,26 @@ test("personal recorder counts verified solo corpse windows once and exports onl
   _G.IsInInstance = function() return instanced end
   _G.GetNumLootItems = function() return 2 end
   _G.LOOT_SLOT_ITEM, _G.LOOT_SLOT_MONEY = 1, 2
-  _G.GetLootSlotType = function() return LOOT_SLOT_ITEM end
+  _G.GetLootSlotType = function(slot) return slot == 1 and LOOT_SLOT_ITEM or LOOT_SLOT_MONEY end
   _G.GetLootSlotLink = function() return "|Hitem:4306:0|h[Silk Cloth]|h" end
-  _G.GetLootSourceInfo = function(slot) return slot == 1 and sourceGuid or secondSource, 4 end
-  local function window()
-    M.units.target = { guid = unitGuid, dead = true }
-    M.Fire(ns, "LOOT_OPENED")
+  _G.GetLootSourceInfo = function(slot) return slot == 1 and sourceGuid or secondSource end
+  local function window(fromItem)
+    M.units.softinteract = { guid = unitGuid, dead = true }
+    M.Fire(ns, "LOOT_OPENED", false, fromItem)
   end
   window()
   eq(ns.Recorder:Export(100), nil, "opt-in")
   ns.Commands.Handle("record on")
   grouped = true; window(); grouped = false
   instanced = true; window(); instanced = false
+  window(true)
+  eq(ns.Recorder.lastWindow, "context", "item container skipped")
   secondSource = GUID(200); window(); secondSource = sourceGuid
+  eq(ns.Recorder.lastWindow, "source", "mixed sources are reported")
   M.secret[sourceGuid] = true; window(); M.secret = {}
   eq(ns.Recorder:Export(100), nil, "reject ambiguous or restricted windows")
   window(); window()
+  eq(ns.Recorder.lastWindow, "duplicate")
   eq(ns.Recorder:Export(100),
     '{"schema":1,"method":"solo_opened_corpse","build":71309,"npc":100,"opened":1,"items":{"4306":1}}')
   ns.Commands.Handle("record export 100")

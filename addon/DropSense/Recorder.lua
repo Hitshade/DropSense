@@ -59,29 +59,38 @@ local function getBuild()
 end
 
 local function deadCreature(guid)
-  for _, unit in ipairs({ "target", "mouseover" }) do
+  for _, unit in ipairs({ "softinteract", "mouseover", "target" }) do
     if read(UnitGUID, unit) == guid and read(UnitIsDead, unit) == true then return true end
   end
 end
 
-function Recorder:Capture()
-  if not ns.db.recordLoot or seenCount >= MAX_SEEN then return end
-  if read(IsInGroup) ~= false or read(IsInInstance) ~= false then return end
+function Recorder:Capture(fromItem)
+  if not ns.db.recordLoot then return end
+  self.lastWindow = "context"
+  if ns.Compat.IsSecret(fromItem) or fromItem
+      or read(IsInGroup) ~= false or read(IsInInstance) ~= false then return end
+  self.lastWindow = "limit"
+  if seenCount >= MAX_SEEN then return end
+  self.lastWindow = "build"
   local build = getBuild()
   local data = ns.db.personalLoot
   if not build or (data.build and data.build ~= build) then return end
+  self.lastWindow = "slots"
   local slots = read(GetNumLootItems)
   if not integer(slots, MAX_ITEMS) then return end
   local kinds = Enum and Enum.LootSlotType
-  local itemKind = kinds and kinds.Item or LOOT_SLOT_ITEM
-  local moneyKind = kinds and kinds.Money or LOOT_SLOT_MONEY
+  local itemKind = kinds and kinds.Item or LOOT_SLOT_ITEM or 1
+  local moneyKind = kinds and kinds.Money or LOOT_SLOT_MONEY or 2
 
   local guid, itemIds = nil, {}
   for slot = 1, slots do
-    local source, quantity, extra = read(GetLootSourceInfo, slot)
-    if type(source) ~= "string" or not integer(quantity, MAX_COUNT) or extra ~= nil
+    self.lastWindow = "source"
+    -- This census counts presence once per corpse. A missing stack size is immaterial.
+    local source, _, extra = read(GetLootSourceInfo, slot)
+    if type(source) ~= "string" or extra ~= nil
         or (guid and guid ~= source) then return end
     guid = source
+    self.lastWindow = "item"
     local kind = read(GetLootSlotType, slot)
     if kind ~= nil and kind == itemKind then
       local item = ns.Compat.ParseItemRef(read(GetLootSlotLink, slot))
@@ -91,8 +100,12 @@ function Recorder:Capture()
       return
     end
   end
+  self.lastWindow = "corpse"
   local npc = ns.Compat.NpcIdFromGUID(guid)
-  if not npc or seen[guid] or not deadCreature(guid) then return end
+  if not npc or not deadCreature(guid) then return end
+  self.lastWindow = "duplicate"
+  if seen[guid] then return end
+  self.lastWindow = "limit"
   local row = data.mobs[npc]
   if not row and #sortedKeys(data.mobs) >= MAX_MOBS then return end
   if row and row.opened >= MAX_COUNT then return end
@@ -109,6 +122,7 @@ function Recorder:Capture()
   data.mobs[npc] = row
   row.opened = row.opened + 1
   for item in pairs(itemIds) do items[item] = (items[item] or 0) + 1 end
+  self.lastWindow = "accepted"
 end
 
 function Recorder:GetSample(npc, item)
@@ -190,10 +204,11 @@ function Recorder:Command(rest)
   else
     ns.Print(L.RECORD_STATUS:format(ns.db.recordLoot and L.RECORD_ENABLED or L.RECORD_DISABLED,
       #sortedKeys(ns.db.personalLoot.mobs)))
+    if self.lastWindow then ns.Print(L.RECORD_LAST_WINDOW:format(L.RECORD_WINDOW_RESULT[self.lastWindow])) end
     ns.Print(L.RECORD_HELP)
   end
 end
 
 function Recorder:Init()
-  ns.On("LOOT_OPENED", function() self:Capture() end)
+  ns.On("LOOT_OPENED", function(_, fromItem) self:Capture(fromItem) end)
 end
