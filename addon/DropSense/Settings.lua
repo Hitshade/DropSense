@@ -12,7 +12,7 @@ Settings.WISHLIST_CAP = 200
 -- Category taxonomy (mirrors curation/rules.json). priority is the base ranking weight; color (RRGGBB) tints the
 -- purpose label in the tooltip and the legend dot on the Categories page. Item names keep their quality colour.
 Settings.CATEGORIES = {
-  { key = "wishlist", color = "ff6ad5",            default = true,  priority = 1000, bypassFloor = true },
+  { key = "wishlist", color = "ff6ad5",            default = true,  priority = 1000 },
   { key = "darkmoon", color = "b68cff",            default = true,  priority = 90 },
   { key = "reputation", color = "3ccf8e",          default = true,  priority = 85 },
   { key = "rare_recipe", color = "ff9f40",         default = true,  priority = 80,   bypassFloor = true },
@@ -50,12 +50,10 @@ local DEFAULTS = {
   liveShift = true,
   showHint = true,
   showChanceCompact = false,
-  showSmallSampleLoot = false,
   recordLoot = false,
   showValueCompact = true,  -- auction value next to each row in the short view
   colorPurposes = true,     -- tint each purpose label by its category
   showDead = false,
-  minChance = 1,            -- percent, 0..100
   compactLimit = 5,         -- 3..10
   detailLimit = 25,         -- 10..40
   sources = { observed = true, alternate = true },
@@ -69,7 +67,6 @@ local DEFAULTS = {
 }
 
 local RANGES = {
-  minChance = { 0, 100 },
   compactLimit = { 3, 10 },
   detailLimit = { 10, 40 },
   priceThreshold = { 0, 10000000 },
@@ -112,7 +109,7 @@ function Settings.Sanitize(saved)
     elseif type(v) == "number" then
       local r = RANGES[k]
       if s ~= nil then
-        local clean = num(s, r[1], r[2], v, k ~= "minChance")
+        local clean = num(s, r[1], r[2], v, true)
         if clean ~= s then repaired = true end
         db[k] = clean
       end

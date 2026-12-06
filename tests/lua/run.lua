@@ -244,7 +244,6 @@ end)
 
 test("tiny chances are not rounded to zero", function()
   local ns = fresh()
-  ns.Settings:Set("minChance", 0)
   M.shift = true
   hostile(400); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "<0.01%%"), "tiny shown as <0.01%")
@@ -273,32 +272,27 @@ test("ranking: purpose priority first, then evidence, chance, id", function()
   eq(#r.rows, 4)
 end)
 
-test("wishlist outranks everything and bypasses the floor", function()
+test("wishlist ranks a low-chance drop first", function()
   local ns = fresh()
   ns.Settings:Track(9001)          -- gear, 1 % chance
-  ns.Settings:Set("minChance", 50)
   local r = ns.Ranking:Select(100, ns.db, false)
   eq(r.rows[1].itemId, 9001)
   eq(r.rows[1].primary.key, "wishlist")
 end)
 
-test("category toggles and chance floor", function()
-  local ns = fresh()
+test("category toggles still control rare drops", function()
+  local d = synthetic()
+  d.Observed[100] = { 1000, 1000, 1000, 5117, 1 }
+  local ns = fresh({ data = d, saved = { minChance = 25 } })
+  eq(ns.Ranking:Select(100, ns.db, false).rows[1].itemId, 5117, "0.1% drop ranks in compact view")
   ns.Settings:SetCategory("darkmoon", false)
-  local r = ns.Ranking:Select(100, ns.db, false)
-  for _, row in ipairs(r.rows) do ok(row.itemId ~= 5117, "darkmoon off") end
-  ns.Settings:SetCategory("darkmoon", true)
-  ns.Settings:Set("minChance", 15)
-  r = ns.Ranking:Select(100, ns.db, false)
-  for _, row in ipairs(r.rows) do ok(row.itemId ~= 5117, "12 % below 15 % floor") end
-  local hasRecipe = false
-  for _, row in ipairs(r.rows) do if row.itemId == 9003 then hasRecipe = true end end
-  ok(hasRecipe, "recipe bypasses the floor")
+  local rows = ns.Ranking:Select(100, ns.db, false).rows
+  eq(#rows, 1, "disabled category keeps the item hidden")
+  eq(rows[1].itemId, 12840, "other categories still show")
 end)
 
 test("compact and detail limits cap rows and count the rest", function()
   local ns = fresh()
-  ns.Settings:Set("minChance", 0)
   local r = ns.Ranking:Select(200, ns.db, false)
   eq(#r.rows, 5); eq(r.eligible, 100); eq(r.omitted, 95)
   r = ns.Ranking:Select(200, ns.db, true)
@@ -434,7 +428,7 @@ test("settings: corrupt or hostile saved data is repaired", function()
   ns = fresh({ saved = { enabled = "yes", compactLimit = 99, detailLimit = -3, minChance = 0/0, priceProvider = "evil",
     categories = { darkmoon = false, bogus = true }, wishlist = { [5117] = true, [-1] = true, ["x"] = true, [1.5] = true },
     sources = { classic = false, extra = true }, unknownField = { 1 } } })
-  eq(ns.db.enabled, true); eq(ns.db.compactLimit, 10); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 1)
+  eq(ns.db.enabled, true); eq(ns.db.compactLimit, 10); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, nil)
   eq(ns.db.priceProvider, "auto"); eq(ns.db.categories.darkmoon, false); eq(ns.db.categories.bogus, nil)
   eq(ns.db.wishlist[5117], true); eq(ns.db.wishlist[-1], nil); eq(ns.db.wishlist[1.5], nil)
   eq(ns.db.sources.classic, nil); eq(ns.db.sources.extra, nil); eq(ns.db.unknownField, nil)
@@ -451,7 +445,7 @@ end)
 test("settings: defaults match the specification", function()
   local ns = fresh()
   local d = ns.db
-  eq(d.enabled, true); eq(d.minChance, 1); eq(d.compactLimit, 5); eq(d.detailLimit, 25); eq(d.shiftExpand, true)
+  eq(d.enabled, true); eq(d.compactLimit, 5); eq(d.detailLimit, 25); eq(d.shiftExpand, true)
   eq(d.priceThreshold, 10000); eq(d.categories.quest, false); eq(d.categories.gear, false); eq(d.categories.vendor, false)
   eq(d.categories.darkmoon, true); eq(d.debug, false); eq(d.showChanceCompact, false); eq(d.priceProvider, "auto")
 end)
@@ -746,8 +740,8 @@ test("options controls: every switch, slider, dropdown and page works", function
     end
   end
   ok(switches >= 22, "switches found: " .. switches)
-  eq(sliders, 5); eq(dropdowns, 1)
-  eq(ns.db.compactLimit, 4); eq(ns.db.detailLimit, 10); eq(ns.db.minChance, 4); eq(ns.db.priceThreshold, 1000)
+  eq(sliders, 4); eq(dropdowns, 1)
+  eq(ns.db.compactLimit, 4); eq(ns.db.detailLimit, 10); eq(ns.db.priceThreshold, 1000)
   ns.Options:Refresh()
 end)
 
@@ -767,22 +761,23 @@ test("localized item names come from the client", function()
 end)
 
 ------------------------------------------------------------------------------------------------ real data
-test("tiny-sample one-offs are opt-in and limited samples keep visible evidence", function()
+test("one-off drops show in both views with sample warnings", function()
   local d = synthetic()
   d.Observed[100] = { 60, 9, 9, 4306, 2, 9001, 1 }
   d.Alternate[100] = { 60, 17, 17, 12840, 1 }
-  local ns = fresh({ data = d, saved = { showChanceCompact = true, categories = { gear = true } } })
-  eq(ns.db.showSmallSampleLoot, false)
+  local ns = fresh({ data = d, saved = { minChance = 100, showSmallSampleLoot = false,
+    showChanceCompact = true, categories = { gear = true } } })
+  eq(ns.db.showSmallSampleLoot, nil)
+  eq(ns.db.minChance, nil)
   hostile(100)
   M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Silk Cloth.*low sample"), "repeat drops in tiny samples still show")
-  ok(has(GameTooltip, "Scourgestone.*limited sample"), "a 17-corpse sample passes the visibility filter")
-  ok(not has(GameTooltip, "Dull Sword"), "tiny one-off hidden")
+  ok(has(GameTooltip, "Scourgestone.*limited sample"), "a 17-corpse sample is labeled")
+  ok(has(GameTooltip, "Dull Sword.*low sample"), "tiny one-off appears with a warning")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(not has(GameTooltip, "Dull Sword"), "tiny one-off also hidden in Shift")
+  ok(has(GameTooltip, "Dull Sword"), "tiny one-off also shown in Shift")
   ok(has(GameTooltip, "found in 2 of 9 opened"), "Shift explains the evidence for a repeat drop")
-  ns.Settings:Set("showSmallSampleLoot", true)
   M.shift = false
   M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Silk Cloth.*low sample"))
@@ -866,7 +861,6 @@ test("real generated data loads; Vibrant Plume shows on Northspring Windcaller",
   local m = ns.Database:GetManifest()
   ok(m.counts.observedNpcs > 2000, "observed npcs")
   ok(ns.Database:GetPurposes(5117)[1].n == 5)
-  ns.Settings:Set("showSmallSampleLoot", true)
   hostile(5366); M.SetUnit(GameTooltip, "mouseover")
   ok(has(GameTooltip, "Vibrant Plume | Darkmoon Faire turn%-in"), table.concat(lines(GameTooltip), "\n"))
   io.write(("    [info] generated data + addon Lua memory: %.1f MiB (mock VM, Lua 5.1)\n"):format((after - before) / 1024))

@@ -61,7 +61,7 @@ end
 local pages = {}
 
 pages.general = function(page, f)
-  local c1 = card(page, 0, 204, L.SEC_DISPLAY)
+  local c1 = card(page, 0, 178, L.SEC_DISPLAY)
   switchGrid(f, c1, -42, {
     { L.OPT_SHIFT, getter("shiftExpand"), setter("shiftExpand") },
     { L.OPT_LIVE_SHIFT, getter("liveShift"), setter("liveShift") },
@@ -71,13 +71,9 @@ pages.general = function(page, f)
     { L.OPT_DEAD, getter("showDead"), setter("showDead") },
     { L.OPT_MINIMAP, function() return not ns.db.minimap.hide end, function(v) ns.Minimap:SetShown(v) end },
     { L.OPT_COLOR_PURPOSES, getter("colorPurposes"), setter("colorPurposes") },
-    { L.OPT_SMALL_SAMPLE, getter("showSmallSampleLoot"), setter("showSmallSampleLoot") },
   })
-  local c2 = card(page, -216, 186, L.SEC_LIMITS)
-  local function pctFmt(v) return (v == math.floor(v)) and tostring(v) or ("%.1f"):format(v) end
+  local c2 = card(page, -190, 112, L.SEC_LIMITS)
   local sliders = {
-    T.Slider(c2, { label = L.OPT_MIN_CHANCE, get = getter("minChance"), set = setter("minChance"), min = 0, max = 25,
-                   step = 0.5, unit = "%", format = pctFmt, width = INNER_W }),
     T.Slider(c2, { label = L.OPT_COMPACT_LIMIT, get = getter("compactLimit"), set = setter("compactLimit"), min = 3, max = 10,
                    step = 1, unit = L.UNIT_ITEMS, width = INNER_W }),
     T.Slider(c2, { label = L.OPT_DETAIL_LIMIT, get = getter("detailLimit"), set = setter("detailLimit"), min = 10, max = 40,
@@ -87,9 +83,6 @@ pages.general = function(page, f)
     s:SetPoint("TOPLEFT", CARD_PAD, -40 - (i - 1) * 36)
     f.controls[#f.controls + 1] = s
   end
-  local note = T.Text(c2, "Small", L.DESC_FLOOR)
-  note:SetPoint("TOPLEFT", CARD_PAD, -152)
-  note:SetWidth(INNER_W)
 end
 
 pages.categories = function(page, f)

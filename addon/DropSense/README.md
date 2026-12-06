@@ -29,16 +29,15 @@ WoW: Forever client (Interface 16001). No other addons are needed.
 - `/dropsense` (or `/dsense`) opens the options. The minimap button does the same. Right-click it to turn the
   tooltip lines on or off.
 - `/dropsense track <item ID or link>` adds an item to your wishlist (up to 200). With the Wishlist category on,
-  eligible tracked drops from enabled sources rank first and skip the minimum chance. Row limits still apply.
+  eligible tracked drops from enabled sources rank first within the row limit.
   `/dropsense list` shows tracked items, and `/dropsense untrack` removes one.
 - `/dropsense sources` prints the dataset version and credits. `/dropsense help` lists every command.
 
 ### Options
 - **Tooltip:** Shift details, hint line, chances and values in the short view, dead enemies, minimap button,
-  colour by purpose, minimum chance, and how many lines each view shows.
+  colour by purpose, and how many lines each view shows.
 - **Categories:** which kinds of drops count as noteworthy. The coloured dot is the colour used in the tooltip.
-- **Small samples:** A drop seen once in fewer than 10 opened corpses is hidden by default. Enable **Show one-off
-  drops in tiny samples** on the Tooltip page to see these drops. Below 50 opened corpses, compact rows show a
+- **Small samples:** Drops from small samples can appear. Below 50 opened corpses, compact rows show a
   sample marker alongside the approximate percentage if compact chances are enabled. Shift shows the estimate
   and how many opened corpses held the item.
 - **Prices:** price source (Automatic uses TSM first, then Auctionator), value in the short view, a reminder when

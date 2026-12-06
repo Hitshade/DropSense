@@ -1,4 +1,4 @@
--- Ranking: filter by enabled categories, evidence and chance floor, then a stable lexicographic sort.
+-- Ranking: filter by enabled categories and sources, then a stable lexicographic sort.
 -- Usefulness comes first; a high drop chance never makes an item useful by itself.
 local _, ns = ...
 local L = ns.L
@@ -42,7 +42,7 @@ function Ranking:Select(npcId, db, expanded)
   local t = now()
   if hit and hit.rev == ns.Settings.revision and t - hit.at < CACHE_TTL then return hit.result end
 
-  local cats, floor = db.categories, (db.minChance or 0) / 100
+  local cats = db.categories
   local wantMarket = cats.market and db.priceShow and db.priceProvider ~= "off"
   local priceBudget = PRICE_BUDGET
   local eligible = {}
@@ -59,8 +59,7 @@ function Ranking:Select(npcId, db, expanded)
     local c = order[i]
     local lowSample = c.opened ~= nil and c.opened < LOW_SAMPLE_OPENED
     local limitedSample = c.opened ~= nil and c.opened < LIMITED_SAMPLE_OPENED
-    local oneOff = lowSample and c.drops == 1
-    if db.sources[c.layer] ~= false and (not oneOff or db.showSmallSampleLoot) then
+    if db.sources[c.layer] ~= false then
       local purposes, questClass = ns.Purposes:Resolve(c.itemId)
       local primary, secondary
       local wish = db.wishlist[c.itemId] and cats.wishlist
@@ -94,26 +93,16 @@ function Ranking:Select(npcId, db, expanded)
         end
       end
       if primary then
-        local cat = ns.Settings.CATEGORY[primary.key]
-        local bypass = cat and cat.bypassFloor
-        local passFloor
-        if c.chance == nil then
-          passFloor = bypass or primary.priority >= 75
-        else
-          passFloor = bypass or expanded or c.chance >= floor
-        end
-        if passFloor then
-          eligible[#eligible + 1] = {
-            itemId = c.itemId, chance = c.chance, tiny = c.tiny, opened = c.opened, layer = c.layer, source = c.source,
-            reliability = RELIABILITY[c.layer] or 0, priority = primary.priority, primary = primary, secondary = secondary,
-            price = price and price.unitCopper or nil, priceProvider = price and price.provider or nil,
-            priceStale = price and price.stale or false,
-            vendorPrice = vendorPrice,
-            questClass = questClass, wish = wish and true or false,
-            sampleLabel = lowSample and L.SAMPLE_LOW or limitedSample and L.SAMPLE_LIMITED or nil,
-            drops = c.drops,
-          }
-        end
+        eligible[#eligible + 1] = {
+          itemId = c.itemId, chance = c.chance, tiny = c.tiny, opened = c.opened, layer = c.layer, source = c.source,
+          reliability = RELIABILITY[c.layer] or 0, priority = primary.priority, primary = primary, secondary = secondary,
+          price = price and price.unitCopper or nil, priceProvider = price and price.provider or nil,
+          priceStale = price and price.stale or false,
+          vendorPrice = vendorPrice,
+          questClass = questClass, wish = wish and true or false,
+          sampleLabel = lowSample and L.SAMPLE_LOW or limitedSample and L.SAMPLE_LIMITED or nil,
+          drops = c.drops,
+        }
       end
     end
   end

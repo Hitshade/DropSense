@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the minimum drop chance and one-off sample filters. Small samples retain their warnings.
+
 - Removed Classic loot estimates and their source toggle. DropSense shows only Forever observations.
 
 ## 1.0.1 (2026-12-05)
