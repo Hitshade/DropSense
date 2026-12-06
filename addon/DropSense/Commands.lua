@@ -52,6 +52,8 @@ function Commands.Handle(msg)
     for _, id in ipairs(ids) do ns.Print(itemLabel(id)) end
   elseif cmd == "sources" then
     sources()
+  elseif cmd == "record" then
+    ns.Recorder:Command(rest)
   elseif cmd == "minimap" then
     ns.Minimap:SetShown(ns.db.minimap.hide)
   elseif cmd == "reset" then

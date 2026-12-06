@@ -51,7 +51,7 @@ local function remember(tooltip, itemId, line, placeholder)
   ns.Compat.RequestItem(itemId)
 end
 
-local function addRows(tooltip, result)
+local function addRows(tooltip, result, npcId)
   local db = ns.db
   local expanded = result.expanded
   local usedEGL, usedClassic = false, false
@@ -97,6 +97,8 @@ local function addRows(tooltip, result)
         if row.drops then ev = ev .. ", " .. L.SAMPLE_HITS:format(row.drops, row.opened) end
       end
       tooltip:AddLine("   " .. ev, GRAY[1], GRAY[2], GRAY[3])
+      local hits, opened = ns.Recorder:GetSample(npcId, row.itemId)
+      if hits then tooltip:AddLine("   " .. L.RECORD_SAMPLE:format(hits, opened), GRAY[1], GRAY[2], GRAY[3]) end
       local rec = row.primary.rec
       if rec and rec.n then tooltip:AddLine("   " .. L.QUANTITY_FMT:format(rec.n), GRAY[1], GRAY[2], GRAY[3]) end
       if row.questClass then tooltip:AddLine("   " .. L.QUEST_CONDITIONAL, GRAY[1], GRAY[2], GRAY[3]) end
@@ -150,7 +152,7 @@ function Tooltip.OnUnit(tooltip, data)
   building = true
   token = token + 1
   state[tooltip] = { token = token, guid = guid, done = true }
-  local ok, err = pcall(addRows, tooltip, result)
+  local ok, err = pcall(addRows, tooltip, result, npcId)
   building = false
   state[tooltip].lines = tooltip:NumLines()
   if not ok then ns.Debug("tooltip error: %s", tostring(err)) end

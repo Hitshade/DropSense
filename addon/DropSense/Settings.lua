@@ -51,6 +51,7 @@ local DEFAULTS = {
   showHint = true,
   showChanceCompact = false,
   showSmallSampleLoot = false,
+  recordLoot = false,
   showValueCompact = true,  -- auction value next to each row in the short view
   colorPurposes = true,     -- tint each purpose label by its category
   showDead = false,
@@ -73,7 +74,7 @@ local RANGES = {
 }
 
 local function copyDefaults()
-  local db = { schema = SCHEMA, categories = {}, wishlist = {}, minimap = { hide = false } }
+  local db = { schema = SCHEMA, categories = {}, wishlist = {}, minimap = { hide = false }, personalLoot = { mobs = {} } }
   for k, v in pairs(DEFAULTS) do
     if type(v) == "table" then
       db[k] = {}
@@ -99,6 +100,7 @@ end
 function Settings.Sanitize(saved)
   local db = copyDefaults()
   if type(saved) ~= "table" then return db, saved ~= nil end
+  db.personalLoot = ns.Recorder.Sanitize(saved.personalLoot)
   local repaired = false
   for k, v in pairs(DEFAULTS) do
     local s = saved[k]
@@ -226,6 +228,7 @@ end
 function Settings:Reset()
   local keepMinimap = ns.db and ns.db.minimap
   local db = copyDefaults()
+  if ns.db then db.personalLoot = ns.db.personalLoot end
   if keepMinimap and type(keepMinimap.minimapPos) == "number" then db.minimap.minimapPos = keepMinimap.minimapPos end
   _G[ns.Brand.savedVariables] = db
   ns.db = db

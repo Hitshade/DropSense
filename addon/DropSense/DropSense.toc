@@ -22,6 +22,7 @@ Data\Alternate.lua
 Data\Classic.lua
 Data\Purposes.lua
 Settings.lua
+Recorder.lua
 Database.lua
 Purposes.lua
 Prices.lua

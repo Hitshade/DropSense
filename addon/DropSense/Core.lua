@@ -58,6 +58,7 @@ ns.On("ADDON_LOADED", function(name)
   if name ~= ADDON or ns.initialized then return end
   ns.initialized = true
   ns.Settings:Load()
+  ns.Recorder:Init()
   ns.Database:Init()
   ns.Tooltip:Init()
   ns.Options:Init()
