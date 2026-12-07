@@ -1,8 +1,7 @@
-# DropSense 1.0.2
+# DropSense 1.0.3
 
-- Optional [Forever Drop Tables Data](https://www.curseforge.com/wow/addons/forever-drop-tables-data) support brings in newer loot observations between DropSense releases. Bundled Forever data is available out of the box. The Sources page identifies the active source and has a copyable link to the Data addon.
-- DropSense now shows only WoW: Forever observations. Low-chance drops and single observations can appear, with small samples flagged. Hold Shift to see the sample behind the estimate.
-- Optional vendor sell prices have their own threshold. Auction estimates still use your Auctionator or TradeSkillMaster data.
-- DropSense skips restricted unit information safely, including in dungeons. Coverage varies by enemy.
+- Auction and vendor prices in the enemy tooltip now use WoW's gold, silver, and copper icons.
+- To show item icons in the compact tooltip and Shift details, open /dropsense and enable Show item icons on the Tooltip page.
+- Refreshed the bundled Forever Drop Tables snapshot. It covers 2,895 enemies and 17,729 enemy-item pairs, including supplemental EG Link quest drops.
 
-For WoW: Forever 1.60.1. Open the settings with `/dropsense`.
+For WoW: Forever 1.60.1.
