@@ -1,7 +1,7 @@
-# DropSense 1.0.3
+# DropSense 1.0.4
 
-- Auction and vendor prices in the enemy tooltip now use WoW's gold, silver, and copper icons.
-- To show item icons in the compact tooltip and Shift details, open /dropsense and enable Show item icons on the Tooltip page.
-- Refreshed the bundled Forever Drop Tables snapshot. It covers 2,895 enemies and 17,729 enemy-item pairs, including supplemental EG Link quest drops.
+- Enable **Sort by auction price** under **/dropsense > Tooltip** to put the highest-priced eligible drops first. The short view shows the auction estimate and drop chance together.
+- Turn off **Show sample warnings in short view** for a cleaner compact tooltip. Shift details still show sample evidence.
+- Refreshed the bundled Forever loot data to 2,993 enemies and 19,540 enemy-item pairs.
 
 For WoW: Forever 1.60.1.
