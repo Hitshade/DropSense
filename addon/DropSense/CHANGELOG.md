@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add an optional auction-price sort to both tooltip views.
+
 ## 1.0.3 (2026-12-06)
 
 - Add optional item icons to the enemy tooltip and native coin icons to its auction and vendor prices.

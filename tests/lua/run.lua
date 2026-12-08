@@ -470,6 +470,28 @@ test("prices: bound items never count as market", function()
   for _, row in ipairs(r.rows) do ok(row.itemId ~= 9001, "bound gear not marketed") end
 end)
 
+test("optional auction sort finds rare expensive loot beyond the normal lookup budget", function()
+  local ns = fresh()
+  for id = 50001, 50100 do M.items[id].bindType = 2 end
+  _G.TSM_API = { GetCustomPriceValue = function(_, item)
+    if item == "i:50001" then return 50000 end
+    if item == "i:50100" then return 20000 end
+  end }
+  eq(ns.db.sortByAuctionPrice, false)
+  eq(ns.Ranking:Select(200, ns.db, false).rows[1].itemId, 50100)
+  ns.Settings:Set("showValueCompact", false)
+  ns.Settings:Set("sortByAuctionPrice", true)
+  local result = ns.Ranking:Select(200, ns.db, false)
+  eq(result.rows[1].itemId, 50001)
+  eq(result.rows[2].itemId, 50100)
+  eq(#result.rows, ns.db.compactLimit)
+  eq(ns.Ranking:Select(200, ns.db, true).rows[1].itemId, 50001)
+  hostile(200); M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "0%.10%%.*UI%-GoldIcon"), "priced compact rows show chance and value")
+  ns.Settings:Set("priceProvider", "off")
+  eq(ns.Ranking:Select(200, ns.db, false).rows[1].itemId, 50100)
+end)
+
 test("prices: lookups per selection are bounded", function()
   local ns = fresh()
   local calls = 0

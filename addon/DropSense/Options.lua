@@ -72,6 +72,7 @@ pages.general = function(page, f)
     { L.OPT_MINIMAP, function() return not ns.db.minimap.hide end, function(v) ns.Minimap:SetShown(v) end },
     { L.OPT_COLOR_PURPOSES, getter("colorPurposes"), setter("colorPurposes") },
     { L.OPT_ITEM_ICONS, getter("showItemIcons"), setter("showItemIcons") },
+    { L.OPT_SORT_AUCTION_PRICE, getter("sortByAuctionPrice"), setter("sortByAuctionPrice") },
   })
   local c2 = card(page, -222, 112, L.SEC_LIMITS)
   local sliders = {

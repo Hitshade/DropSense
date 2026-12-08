@@ -32,6 +32,12 @@ local function better(a, b)
 end
 Ranking.Compare = better
 
+local function higherPrice(a, b)
+  local ap, bp = a.price or 0, b.price or 0
+  if ap ~= bp then return ap > bp end
+  return better(a, b)
+end
+
 -- Returns { rows = {...}, eligible = n, omitted = n, expanded = bool } or nil when nothing qualifies.
 function Ranking:Select(npcId, db, expanded)
   db = db or ns.db
@@ -43,10 +49,18 @@ function Ranking:Select(npcId, db, expanded)
   if hit and hit.rev == ns.Settings.revision and t - hit.at < CACHE_TTL then return hit.result end
 
   local cats = db.categories
-  local wantMarket = cats.market and db.priceShow and db.priceProvider ~= "off"
+  local pricesEnabled = db.priceShow and db.priceProvider ~= "off"
+  local wantMarket = cats.market and pricesEnabled
+  local priceSort = false
+  if db.sortByAuctionPrice and pricesEnabled then
+    for _, provider in ipairs(ns.Prices:Available()) do
+      if db.priceProvider == "auto" or db.priceProvider == provider then priceSort = true; break end
+    end
+  end
+  local wantValue = pricesEnabled and (priceSort or expanded or db.showValueCompact)
   local priceBudget = PRICE_BUDGET
   local eligible = {}
-  -- price lookups go to the most likely drops first, so the budget is spent where it matters
+  -- Default ranking spends its price lookup budget on the most likely drops.
   local order = {}
   for i = 1, #candidates do order[i] = candidates[i] end
   table.sort(order, function(a, b)
@@ -71,9 +85,8 @@ function Ranking:Select(npcId, db, expanded)
         end
       end
       local price
-      local wantValue = db.priceShow and db.priceProvider ~= "off" and (expanded or db.showValueCompact)
-      if (wantMarket or wantValue) and priceBudget > 0 and (primary or wantMarket) then
-        priceBudget = priceBudget - 1
+      if (wantMarket or wantValue) and (priceSort or priceBudget > 0) and (primary or wantMarket or (priceSort and db.showVendorValue)) then
+        if not priceSort then priceBudget = priceBudget - 1 end
         local pr = ns.Prices:Get(c.itemId)
         if pr and pr.tradability ~= "bound" then price = pr end
       end
@@ -110,7 +123,7 @@ function Ranking:Select(npcId, db, expanded)
     self:Store(key, t, false)
     return nil
   end
-  table.sort(eligible, better)
+  table.sort(eligible, priceSort and higherPrice or better)
   local limit = expanded and db.detailLimit or db.compactLimit
   local rows = {}
   local stale = false
@@ -119,7 +132,7 @@ function Ranking:Select(npcId, db, expanded)
     if rows[i].priceStale then stale = true end
   end
   local result = { rows = rows, eligible = #eligible, omitted = #eligible - #rows, expanded = expanded and true or false,
-                   truncatedPrices = priceBudget <= 0, stalePrices = stale }
+                   priceSorted = priceSort and eligible[1].price ~= nil, truncatedPrices = priceBudget <= 0, stalePrices = stale }
   self:Store(key, t, result)
   return result
 end

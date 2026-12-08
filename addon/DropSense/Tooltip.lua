@@ -66,7 +66,7 @@ local function addRows(tooltip, result, npcId)
       local vendorText = row.vendorPrice and L.VENDOR_PRICE_LINE:format(ns.Prices.Coins(row.vendorPrice, true))
       if row.primary.key == "vendor" and vendorText then purpose = vendorText end
       local right = ns.Settings.Tint(row.primary.key, purpose)
-      if db.showChanceCompact then
+      if db.showChanceCompact or (result.priceSorted and row.price) then
         local chance = pct(row.chance, row.tiny)
         if row.sampleLabel and row.chance ~= nil and not row.tiny then chance = "~" .. chance end
         right = right .. "  " .. chance
@@ -74,7 +74,7 @@ local function addRows(tooltip, result, npcId)
       if row.sampleLabel then
         right = right .. "  |cffd9a461[" .. row.sampleLabel .. "]|r"
       end
-      if db.priceShow and db.showValueCompact and row.price and row.primary.key ~= "market" then
+      if db.priceShow and (db.showValueCompact or result.priceSorted) and row.price and row.primary.key ~= "market" then
         right = right .. "  " .. ns.Prices.Coins(row.price)
       end
       if vendorText and row.primary.key ~= "vendor" then right = right .. "  " .. vendorText end
@@ -115,7 +115,7 @@ local function addRows(tooltip, result, npcId)
       end
     end
   end
-  local stale = result.stalePrices and db.priceShow and (expanded or db.showValueCompact)
+  local stale = result.stalePrices and db.priceShow and (expanded or db.showValueCompact or result.priceSorted)
   if stale and db.staleReminder then
     tooltip:AddLine(L.HINT_STALE, STALE[1], STALE[2], STALE[3])
     ns.Prices:RemindStale()
