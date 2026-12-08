@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh bundled Forever loot observations to upstream revision 66881d9fdfea.
+
 - Add a setting to hide sample warning labels in the compact tooltip.
 
 - Add an optional auction-price sort to both tooltip views.

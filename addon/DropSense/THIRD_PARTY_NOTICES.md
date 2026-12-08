@@ -7,8 +7,8 @@ and keep their own terms.
 
 | File | Source | Licence | Changes |
 |---|---|---|---|
-| `Data/Observed.lua` | Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables (data/shared.json at 4c23c80fd4b5). Includes Blackthornes Farmer counts (MIT, (c) 2026 Blackthornes), EG Link output (CC BY 4.0, Efficient Games) and the Everloot public corpus (CC BY-SA 4.0) as merged by Drop Tables. | CC BY-SA 4.0 (`LICENSES/CC-BY-SA-4.0.txt`, notices in `LICENSES/DropTables-LICENSE-DATA.txt`) | Group-size buckets summed; names, maps, spots, money, skinning and install ids removed; reformatted as Lua. |
-| `Data/Alternate.lua` | Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0, via the Drop Tables EG Link import (data/imports/eglink.json at 4c23c80fd4b5). | CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`), adapted under CC BY-SA 4.0 | Only quest-class items that the Drop Tables merge leaves out; solo corpses; reformatted as Lua. |
+| `Data/Observed.lua` | Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables (data/shared.json at 66881d9fdfea). Includes Blackthornes Farmer counts (MIT, (c) 2026 Blackthornes), EG Link output (CC BY 4.0, Efficient Games) and the Everloot public corpus (CC BY-SA 4.0) as merged by Drop Tables. | CC BY-SA 4.0 (`LICENSES/CC-BY-SA-4.0.txt`, notices in `LICENSES/DropTables-LICENSE-DATA.txt`) | Group-size buckets summed; names, maps, spots, money, skinning and install ids removed; reformatted as Lua. |
+| `Data/Alternate.lua` | Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0, via the Drop Tables EG Link import (data/imports/eglink.json at 66881d9fdfea). | CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`), adapted under CC BY-SA 4.0 | Only quest-class items that the Drop Tables merge leaves out; solo corpses; reformatted as Lua. |
 | `Data/Purposes.lua` | Original DropSense curation; facts checked against ForeverDB quest objectives (not shipped). | CC BY-SA 4.0 | - |
 | `Data/Manifest.lua` | Generated counts and checksums. | GPL-3.0-or-later | - |
 

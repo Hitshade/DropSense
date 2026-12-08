@@ -16,22 +16,22 @@
       "enabled": true,
       "files": [
         {
-          "bytes": 4147755,
+          "bytes": 4686219,
           "path": "data/shared.json",
           "role": "observed",
-          "sha256": "9fc662447f52c947e08fa3e432e004374ed7f502fbdada7bcc1fb42753016dc3"
+          "sha256": "168738b560bdfba0cce0aa7898ed2eb03d8e08f1c2d06410b521c116e509da48"
         },
         {
-          "bytes": 1561085,
+          "bytes": 1579463,
           "path": "data/imports/eglink.json",
           "role": "alternate-observed",
-          "sha256": "b725fd5ee521bc51bda08dcd68ad9b5935160568767ebca1970de07d18b6374a"
+          "sha256": "f9300817cc1514dd20ee5ce3d5aa70e69f8b3d477e5f024af2d882a1a507af4f"
         },
         {
           "bytes": 36790,
           "path": "data/quest-items.json",
           "role": "filter-only (Blizzard game data; not redistributed)",
-          "sha256": "b48158b1b69607c28aff91153beb78a50fa7bfe8797d663b7580092845d72bb2"
+          "sha256": "7694d2a7b70542abed1c6fd5f2745a6a262143cee064b3aecc8598bf7b4f6a2f"
         },
         {
           "bytes": 24522,
@@ -52,9 +52,9 @@
       "licenceFile": "LICENSE-DATA",
       "name": "Forever Drop Tables (shared data)",
       "repo": "valcheffnet/DropTables",
-      "retrievedAt": "2026-12-06T23:57:09Z",
-      "revision": "4c23c80fd4b5101de305bb42460d09028b2d1080",
-      "revisionDate": "2026-12-06T23:25:51Z",
+      "retrievedAt": "2026-12-08T05:42:21Z",
+      "revision": "66881d9fdfea411e56fdb0617fda5bcc1308ab4e",
+      "revisionDate": "2026-12-08T05:28:38Z",
       "ruleset": "WoW Forever live servers (EG Link/Everloot imports); Blackthornes import from the Forever beta",
       "schemaVersion": "shared.json as documented in data/README.md at this revision"
     },
