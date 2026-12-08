@@ -71,7 +71,7 @@ local function addRows(tooltip, result, npcId)
         if row.sampleLabel and row.chance ~= nil and not row.tiny then chance = "~" .. chance end
         right = right .. "  " .. chance
       end
-      if row.sampleLabel then
+      if db.showSampleWarningsCompact and row.sampleLabel then
         right = right .. "  |cffd9a461[" .. row.sampleLabel .. "]|r"
       end
       if db.priceShow and (db.showValueCompact or result.priceSorted) and row.price and row.primary.key ~= "market" then

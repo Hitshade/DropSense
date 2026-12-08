@@ -50,6 +50,7 @@ local DEFAULTS = {
   liveShift = true,
   showHint = true,
   showChanceCompact = false,
+  showSampleWarningsCompact = true,
   recordLoot = false,
   showItemIcons = false,
   sortByAuctionPrice = false,

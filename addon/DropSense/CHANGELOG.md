@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a setting to hide sample warning labels in the compact tooltip.
+
 - Add an optional auction-price sort to both tooltip views.
 
 ## 1.0.3 (2026-12-06)

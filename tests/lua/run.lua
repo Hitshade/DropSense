@@ -878,6 +878,24 @@ test("localized item names come from the client", function()
 end)
 
 ------------------------------------------------------------------------------------------------ real data
+test("compact sample warnings can be hidden while Shift retains the evidence", function()
+  local d = synthetic()
+  d.Observed[100] = { 17, 17, 17, 4306, 1 }
+  d.Alternate[100] = { 8, 8, 8, 12840, 1 }
+  local ns = fresh({ data = d, saved = { showChanceCompact = true } })
+  hostile(100); M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Silk Cloth.*limited sample"))
+  ok(has(GameTooltip, "Scourgestone.*low sample"))
+  ns.Settings:Set("showSampleWarningsCompact", false)
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "Silk Cloth.*~5%.9%%"))
+  ok(not has(GameTooltip, "limited sample") and not has(GameTooltip, "low sample"))
+  M.shift = true
+  M.SetUnit(GameTooltip, "mouseover")
+  ok(has(GameTooltip, "limited sample.*found in 1 of 17 opened"))
+  ok(has(GameTooltip, "low sample.*found in 1 of 8 opened"))
+end)
+
 test("one-off drops show in both views with sample warnings", function()
   local d = synthetic()
   d.Observed[100] = { 60, 9, 9, 4306, 2, 9001, 1 }
