@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 (2026-12-10)
+
+- Refresh bundled Forever Drop Tables observations to revision ffca47906749.
+
 ## 1.0.4 (2026-12-08)
 
 - Refresh bundled Forever loot observations to upstream revision 66881d9fdfea.

@@ -1,6 +1,6 @@
 # Coverage report
 
-Built from DT `66881d9fdfea` (data built 2026-12-08T05:28:07Z) and EG Link via DT. Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.
+Built from DT `ffca47906749` (data built 2026-12-10T23:24:15Z) and EG Link via DT. Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.
 
 Coverage is partial by nature: these are the NPCs that players reported. Absence means *unknown*, never *does not drop*.
 
@@ -8,25 +8,25 @@ Coverage is partial by nature: these are the NPCs that players reported. Absence
 
 | Layer | NPCs | NPC-item pairs |
 |---|---|---|
-| observed (DT shared.json) | 2993 | 19369 |
-| alternate (EG Link via DT, quest-class items only) | 131 | 171 |
-| any layer | 2993 | 19540 |
+| observed (DT shared.json) | 3167 | 23180 |
+| alternate (EG Link via DT, quest-class items only) | 140 | 180 |
+| any layer | 3167 | 23360 |
 
 ## Sample size of item pairs (opened corpses)
 
 | Band | Pairs |
 |---|---|
-| low (<10) | 3981 |
-| limited (10-49) | 8204 |
-| established (>=50) | 7355 |
+| low (<10) | 3697 |
+| limited (10-49) | 9470 |
+| established (>=50) | 10193 |
 
 ## Observed NPCs by looted-corpse sample
 
 | Band | NPCs |
 |---|---|
-| low | 1415 |
-| limited | 1134 |
-| established | 444 |
+| low | 1307 |
+| limited | 1253 |
+| established | 607 |
 
 ## Quality checks
 
@@ -34,9 +34,9 @@ Coverage is partial by nature: these are the NPCs that players reported. Absence
 |---|---|
 | pairs with unknown probability (no denominator) | 0 |
 | pairs below 0.01 % (flagged tiny, not rounded to 0) | 0 |
-| DT mobs without opened corpses (skipped, no chance) | 238 |
-| DT mobs with kills but no item drops | 225 |
-| EG Link quest-class pairs considered | 171 |
+| DT mobs without opened corpses (skipped, no chance) | 253 |
+| DT mobs with kills but no item drops | 209 |
+| EG Link quest-class pairs considered | 180 |
 | EG Link pairs shadowed by DT (not added) | 0 |
 | pairs removed by curation/exclusions.json | 0 |
 | DT records with inconsistent counts (items dropped) | 0 |

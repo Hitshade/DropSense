@@ -21,7 +21,7 @@
     {
       "npcId": 1529, "npcName": "Bleeding Horror", "itemId": 2589, "itemName": "Linen Cloth",
       "layer": "observed", "source": "DT",
-      "expect": {"kills": 147, "lootable": 131, "opened": 121},
+      "expect": {"kills": 153, "lootable": 136, "opened": 121},
       "purpose": null,
       "crossCheck": "DT data/README.md uses this npc/item pair as its worked example (solo bucket only); the build sums all group buckets.",
       "reviewedOn": "2026-12-05"

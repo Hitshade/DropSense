@@ -1,18 +1,18 @@
 # Build report
 
-DropSense data version `27b8950dd2db`. Outputs are deterministic: the same pinned inputs give the same bytes (checked by `python -m tools.verify`).
+DropSense data version `c548f238eab4`. Outputs are deterministic: the same pinned inputs give the same bytes (checked by `python -m tools.verify`).
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| Alternate.lua | 4240 | 1626a40b9b4514cdfb7a5aa168e76dba9c985a8e983cb79ad4639b5894a0da60 |
-| Manifest.lua | 1410 | e796103504b60438872ef284db273a0a608b23a3485a623a68d93cfc601cceab |
-| Observed.lua | 198356 | 84e61b33066d6faa9dfc233087577c45676035998139f5b3493e45d1aaa3395a |
+| Alternate.lua | 4469 | 9929adff25638e8a4914561e7990d6426b9dde2a48693be35980a821ab8185f9 |
+| Manifest.lua | 1411 | bdde29774a3ba4479aeb9d026df9dac18706fd856f09a650e03ceca099bb9bec |
+| Observed.lua | 231333 | 70de080b8fc170b4fea461251cd8e78cae5d8d2e1b4f7cefbf49ec4c8ad87e03 |
 | Purposes.lua | 5591 | 76c8be0dc301b34ee0b43b60c2ccd0c794fc66fa24a40fa15cad0d5122525c83 |
 
 ## Inputs
 
 | Source | Revision | Data as of | Licence |
 |---|---|---|---|
-| DT | 66881d9fdfea411e56fdb0617fda5bcc1308ab4e | 2026-12-08T05:28:07Z | CC BY-SA 4.0 |
-| EGL | 66881d9fdfea411e56fdb0617fda5bcc1308ab4e | 1.60.1.70205 to 1.60.1.71309 | CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0 |
+| DT | ffca47906749e100b0f7d9eadfc596535be089ae | 2026-12-10T23:24:15Z | CC BY-SA 4.0 |
+| EGL | ffca47906749e100b0f7d9eadfc596535be089ae | 1.60.1.70205 to 1.60.1.71346 | CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0 |
 | FDB | e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe | 2026-12-05 | GPL-3.0 (build-time verification only; not shipped) |

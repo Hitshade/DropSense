@@ -7,7 +7,7 @@ pinned revisions, counted across all records. Nothing here is copied from upstre
 
 | Key | Repository | Revision | Enabled | Shipped | Licence |
 |---|---|---|---|---|---|
-| DT | valcheffnet/DropTables | `66881d9fdfea` | True | True | CC-BY-SA-4.0 |
+| DT | valcheffnet/DropTables | `ffca47906749` | True | True | CC-BY-SA-4.0 |
 | FDB | foreverfraddons/forever-db | `e31cb7220ddb` | True | False | GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt |
 | EL | Everloot/everloot | `1453617b74c3` | False | False | data CC-BY-SA-4.0; code AGPL-3.0 |
 | CM | cmangos/classic-db | `` | False | False | GPL-3.0 (to be confirmed from LICENSE.md before enabling) |
@@ -19,8 +19,8 @@ Input hash check: all pinned files match
 
 | Source | File | Bytes | SHA-256 |
 |---|---|---|---|
-| DT | data/shared.json | 4686219 | `168738b560bdfba0cce0aa7898ed2eb03d8e08f1c2d06410b521c116e509da48` |
-| DT | data/imports/eglink.json | 1579463 | `f9300817cc1514dd20ee5ce3d5aa70e69f8b3d477e5f024af2d882a1a507af4f` |
+| DT | data/shared.json | 5700709 | `9bea282968cf9d1eb0614b74fcd86beb9125402a1a7428aaace6b5ee31bfa55e` |
+| DT | data/imports/eglink.json | 1621865 | `72196a5bc80ac9b7da6b6a3aff0d6edc7309578bf3711c343c42c050934147d3` |
 | DT | data/quest-items.json | 36790 | `7694d2a7b70542abed1c6fd5f2745a6a262143cee064b3aecc8598bf7b4f6a2f` |
 | DT | LICENSE-DATA | 24522 | `9040904034456b98133cf7da358cf06abc4f6123d9c02f284ab43b2a3d306c45` |
 | DT | data/README.md | 13447 | `05275287ddec383dddfa4c129707855b919667c5682dc94ab093bad14679bc18` |
@@ -38,19 +38,19 @@ Disabled source NDB: Alternative metadata provider; one provider per relationshi
 ## DT data/shared.json
 
 - Top-level fields: `attribution` (1), `built` (1), `imports` (1), `license` (1), `mobs` (1), `submissions` (1)
-- `license` value: `CC-BY-SA-4.0`; `built`: 1796707687
-- Mobs: 3456. Mob fields: `buckets` (3456), `from` (3456), `maps` (3456), `maxLevel` (2579), `minLevel` (2579), `name` (2893), `skins` (600), `spots` (2559)
-- Bucket keys (group size): `1` (3169), `2` (1119), `3` (558), `4` (353), `5` (868), `6` (71)
-- Bucket fields: `items` (6138), `kills` (6138), `lootable` (6138), `money` (6138), `opened` (6138)
-- Item record fields: `drops` (22096), `max` (18972), `min` (18972), `qty` (22096)
+- `license` value: `CC-BY-SA-4.0`; `built`: 1796945055
+- Mobs: 3629. Mob fields: `buckets` (3629), `from` (3629), `maps` (3629), `maxLevel` (2716), `minLevel` (2716), `name` (3040), `skins` (647), `spots` (2694)
+- Bucket keys (group size): `1` (3347), `2` (1469), `3` (799), `4` (489), `5` (1010), `6` (84)
+- Bucket fields: `items` (7198), `kills` (7198), `lootable` (7198), `money` (7198), `opened` (7198)
+- Item record fields: `drops` (27433), `max` (24535), `min` (24535), `qty` (27433)
 - Used: kills, lootable, opened, items[].drops (qty for reports only). Ignored: name, levels, maps, spots, from, skins, money.
 
 ## DT data/imports/eglink.json
 
 - Top-level fields: `index` (1), `issue` (1), `names` (1), `partial` (1), `received` (1), `result` (1), `source` (1), `submitter` (1)
 - `source` fields: `builds` (1), `copyright` (1), `license` (1), `name` (1), `notice` (1), `url` (1); licence `CC BY 4.0`
-- Mobs: 1636. Mob fields: `buckets` (1636), `cells` (1636), `levels` (1636), `maps` (1636), `name` (1636), `skins` (454)
-- Bucket fields: `items` (1487), `kills` (1487), `lootable` (1487), `money` (1487), `opened` (1487)
+- Mobs: 1676. Mob fields: `buckets` (1676), `cells` (1676), `levels` (1676), `maps` (1676), `name` (1676), `skins` (466)
+- Bucket fields: `items` (1519), `kills` (1519), `lootable` (1519), `money` (1519), `opened` (1519)
 - Used only for quest-class items that the DT merge leaves out (see quest-items.json).
 
 ## DT data/quest-items.json

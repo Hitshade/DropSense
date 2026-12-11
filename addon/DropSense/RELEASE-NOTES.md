@@ -1,7 +1,5 @@
-# DropSense 1.0.4
+# DropSense 1.0.5
 
-- Enable **Sort by auction price** under **/dropsense > Tooltip** to put the highest-priced eligible drops first. The short view shows the auction estimate and drop chance together.
-- Turn off **Show sample warnings in short view** for a cleaner compact tooltip. Shift details still show sample evidence.
-- Refreshed the bundled Forever loot data to 2,993 enemies and 19,540 enemy-item pairs.
+Refreshed the bundled WoW: Forever loot data to 3,167 enemies and 23,360 enemy-item pairs. This is a net gain of 174 enemies and 3,820 pairs.
 
 For WoW: Forever 1.60.1.
