@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 (2026-12-12)
+
+- Refresh bundled loot observations and rebuild with the latest pinned ForeverDB verification data.
+
 ## 1.0.5 (2026-12-10)
 
 - Refresh bundled Forever Drop Tables observations to revision ffca47906749.

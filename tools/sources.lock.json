@@ -16,16 +16,16 @@
       "enabled": true,
       "files": [
         {
-          "bytes": 5700709,
+          "bytes": 5915242,
           "path": "data/shared.json",
           "role": "observed",
-          "sha256": "9bea282968cf9d1eb0614b74fcd86beb9125402a1a7428aaace6b5ee31bfa55e"
+          "sha256": "f3091266b4699f97102947e43f60e077d0947148beab0bbff562e7648d798de3"
         },
         {
-          "bytes": 1621865,
+          "bytes": 1641858,
           "path": "data/imports/eglink.json",
           "role": "alternate-observed",
-          "sha256": "72196a5bc80ac9b7da6b6a3aff0d6edc7309578bf3711c343c42c050934147d3"
+          "sha256": "10b405693cbb059da4df0f1829c6adcd93346c0280c6719b00d69800a700bd90"
         },
         {
           "bytes": 36790,
@@ -52,9 +52,9 @@
       "licenceFile": "LICENSE-DATA",
       "name": "Forever Drop Tables (shared data)",
       "repo": "valcheffnet/DropTables",
-      "retrievedAt": "2026-12-11T00:04:03Z",
-      "revision": "ffca47906749e100b0f7d9eadfc596535be089ae",
-      "revisionDate": "2026-12-10T23:24:39Z",
+      "retrievedAt": "2026-12-12T06:21:43Z",
+      "revision": "3fb4c65b14a9a09e70b0c8776ec51dbd0dd187cd",
+      "revisionDate": "2026-12-12T05:14:49Z",
       "ruleset": "WoW Forever live servers (EG Link/Everloot imports); Blackthornes import from the Forever beta",
       "schemaVersion": "shared.json as documented in data/README.md at this revision"
     },
@@ -67,36 +67,38 @@
         "AllTheThings (MIT)",
         "WoW Forever client tables (Blizzard game data, no licence)",
         "Drop Tables (CC BY-SA 4.0)",
-        "LegacyForever, Shortest Path Forever (GPL-3.0-or-later)"
+        "LegacyForever, Shortest Path Forever (GPL-3.0-or-later)",
+        "Kovarel reputation reference (permission granted to ForeverDB)",
+        "InFlight Taxi Timer flight times (MIT)"
       ],
-      "dataAsOf": "2026-12-05 (D.meta.build)",
+      "dataAsOf": "2026-12-12 (D.meta.build)",
       "distribute": false,
       "distributeNote": "Build-time evidence only: verifies curated purpose facts and feeds review reports. The derived turn-in edge layer (Data/Reference.lua) is not shipped until the owner accepts the mixed-constituent risk (qx quest objectives come from QuestieDB). See docs/reports/DATA_AUDIT.md.",
       "enabled": true,
       "files": [
         {
-          "bytes": 3193534,
+          "bytes": 3413109,
           "path": "ForeverDB/ForeverDB.lua",
           "role": "item, quest, qg, npc, meta",
-          "sha256": "ccf81662175667ccead9c6cdddc465dd09a99c00e1a10af24280067a17b774ca"
+          "sha256": "c59a187e5c5b3208dd39e904a55abf7376c60c60ee346f5f9dee507147971f50"
         },
         {
-          "bytes": 3321460,
+          "bytes": 3430389,
           "path": "ForeverDB/ForeverDB_3.lua",
           "role": "qx (quest objectives, flags, reputation)",
-          "sha256": "7d907c118a9a4e9815c09023850b6e3656c8e43fa43734f4e37dc3fdc352c7a8"
+          "sha256": "f872238cf33b6bdb3f8fc91f1333d645374100038190a3d950632b4dd59e4e6d"
         },
         {
-          "bytes": 3664,
+          "bytes": 4610,
           "path": "ForeverDB/LICENSE-DATA.txt",
           "role": "licence",
-          "sha256": "73af73e8a7e02cf6c7c58bb443162ae891977421be22f584635ec707bc1606c3"
+          "sha256": "586a9081a494deb4704af4505fba1adcb0222c9b89bd4246915919fcb719ee5b"
         },
         {
-          "bytes": 18210,
+          "bytes": 46837,
           "path": "README.md",
           "role": "schema documentation",
-          "sha256": "5059556437e85f5421750df25103edcfbd5eee0c2a05d4a8546c3f5f07562713"
+          "sha256": "0c8638784c3464eaf7f72ffc27060414160f266e17c381733ab50db56b6a9097"
         }
       ],
       "homepage": "https://github.com/foreverfraddons/forever-db",
@@ -105,9 +107,9 @@
       "licenceFile": "ForeverDB/LICENSE-DATA.txt",
       "name": "ForeverDB (forever-db)",
       "repo": "foreverfraddons/forever-db",
-      "retrievedAt": "2026-12-05T17:46:00Z",
-      "revision": "e31cb7220ddbe3a01ea083b5391ea7929e3ac8fe",
-      "revisionDate": "2026-12-05T08:59:05Z",
+      "retrievedAt": "2026-12-12T06:21:44Z",
+      "revision": "ab7bc7d9f19f2fd5c88079be53974f2f8ccae00f",
+      "revisionDate": "2026-12-12T05:43:24Z",
       "ruleset": "WoW Forever",
       "schemaVersion": "README.md table list at this revision; generated Lua line grammar checked by tools/adapters/luadata.py"
     },
