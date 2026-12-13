@@ -2,7 +2,7 @@
 -- Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0, as adapted by
 -- Forever Drop Tables (CC BY-SA 4.0). Changed by DropSense: only quest-class items that the Drop Tables merge
 -- leaves out, solo corpses only. Licence of this file: CC BY-SA 4.0. Never summed with Observed.lua.
--- Source revision 3fb4c65b14a9a09e70b0c8776ec51dbd0dd187cd (EG Link builds 1.60.1.70205 to 1.60.1.71346).
+-- Source revision 6389555070ec959cad8105024db9c6041865b374 (EG Link builds 1.60.1.70205 to 1.60.1.71346).
 -- Layout: [npcId] = {kills, lootable, opened, itemId, corpsesWithItem, ...}
 local _, ns = ...
 ns.Data = ns.Data or {}

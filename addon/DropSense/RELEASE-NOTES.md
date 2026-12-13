@@ -1,5 +1,5 @@
-# DropSense 1.0.6
+# DropSense 1.0.7
 
-Refreshed bundled WoW: Forever loot data to 3,208 enemies and 24,422 enemy-item pairs. That is a net gain of 41 enemies and 1,062 pairs.
+Refreshed bundled WoW: Forever loot data to 3,303 enemies and 26,545 enemy-item pairs. That is a net gain of 95 enemies and 2,123 pairs.
 
 For WoW: Forever 1.60.1.

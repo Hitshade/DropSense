@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 (2026-12-13)
+
+- Refresh bundled loot observations and rebuild with the latest pinned ForeverDB verification data.
+
 ## 1.0.6 (2026-12-12)
 
 - Refresh bundled loot observations and rebuild with the latest pinned ForeverDB verification data.
