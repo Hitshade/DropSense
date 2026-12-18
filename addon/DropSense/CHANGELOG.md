@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8 (2026-12-18)
+
+- Refresh bundled Forever loot data with 3,459 enemies and 32,161 enemy-item pairs.
+- Refresh the ForeverDB snapshot used to verify curated item purposes at build time.
+
 ## 1.0.7 (2026-12-13)
 
 - Refresh bundled loot observations and rebuild with the latest pinned ForeverDB verification data.

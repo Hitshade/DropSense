@@ -17,15 +17,15 @@ Records pending human review (status `source-edge`): 50; verified against a publ
 
 | Class | Distinct items |
 |---|---|
-| Armor | 2577 |
-| Weapon | 607 |
-| Recipe | 396 |
-| Miscellaneous | 288 |
-| Trade Goods | 187 |
-| Consumable | 180 |
-| Quest | 54 |
-| class 13 | 27 |
-| Container | 22 |
+| Armor | 2943 |
+| Weapon | 672 |
+| Recipe | 455 |
+| Miscellaneous | 308 |
+| Trade Goods | 193 |
+| Consumable | 183 |
+| Quest | 55 |
+| class 13 | 29 |
+| Container | 23 |
 | class 6 | 4 |
 | class 11 | 2 |
 
@@ -92,103 +92,103 @@ Representative NPC ids are the five lowest ids in the shipped data. This is a re
 
 | NPCs | Item | Name (FDB) | Class | Example NPCs |
 |---|---|---|---|---|
-| 622 | 4306 | Silk Cloth | 7 | 3 48 202 203 210 |
-| 487 | 2589 | Linen Cloth | 7 | 3 6 38 40 48 |
-| 437 | 2592 | Wool Cloth | 7 | 3 48 98 122 202 |
-| 367 | 4338 | Mageweave Cloth | 7 | 587 595 597 660 667 |
-| 149 | 1205 | Melon Juice | 0 | 3 202 203 205 206 |
-| 132 | 929 | Healing Potion | 0 | 203 205 212 397 431 |
-| 131 | 159 | Refreshing Spring Water | 0 | 6 38 40 46 80 |
-| 130 | 1179 | Ice Cold Milk | 0 | 95 122 123 126 171 |
-| 130 | 1645 | Moonberry Juice | 0 | 669 670 676 745 750 |
-| 117 | 1708 | Sweet Nectar | 0 | 587 588 597 660 667 |
-| 117 | 8146 | Wicked Claw | 7 | 682 684 686 687 689 |
-| 111 | 4599 | Cured Ham Steak | 0 | 669 670 675 676 781 |
-| 106 | 8766 | Morning Glory Dew | 0 | 950 1783 1784 1785 1789 |
-| 100 | 1710 | Greater Healing Potion | 0 | 587 588 595 667 671 |
-| 99 | 3928 | Superior Healing Potion | 0 | 669 751 782 783 818 |
-| 98 | 858 | Lesser Healing Potion | 0 | 117 121 122 126 127 |
-| 98 | 3385 | Lesser Mana Potion | 0 | 48 202 203 205 206 |
-| 97 | 818 | Tigerseye | 7 | 36 40 113 121 122 |
-| 96 | 5635 | Sharp Claw | 7 | 205 206 213 441 533 |
-| 92 | 274964 | Mote of Unstable Magic | 15 | 5271 5709 5721 5722 8905 |
-| 85 | 13446 | Major Healing Potion | 0 | 1783 1784 1785 1787 1789 |
-| 84 | 3771 | Wild Hog Shank | 0 | 587 588 595 597 660 |
-| 82 | 1210 | Shadowgem | 7 | 114 126 171 428 441 |
-| 81 | 118 | Minor Healing Potion | 0 | 40 46 61 94 97 |
-| 81 | 213546 | Scroll: SHOOBEEDOOP | 0 | 92 682 687 701 741 |
-| 80 | 2287 | Haunch of Meat | 0 | 117 123 124 423 424 |
-| 80 | 213544 | Scroll: TOPAZ YORAK | 0 | 669 677 687 701 736 |
-| 78 | 774 | Malachite | 7 | 43 46 113 157 285 |
-| 77 | 3770 | Mutton Chop | 0 | 205 206 212 429 431 |
-| 74 | 262889 | Sealed Expert's Writ | 0 | 595 597 676 681 684 |
-| 73 | 211855 | Scroll: STHENIC LUNATE | 0 | 205 423 452 531 565 |
-| 71 | 5637 | Large Fang | 7 | 681 682 684 685 686 |
-| 70 | 17057 | Shiny Fish Scales | 15 | 391 544 871 873 875 |
-| 69 | 8952 | Roasted Quail | 0 | 6004 6005 6006 6007 6008 |
-| 68 | 213547 | Scroll: THAW WORDS | 0 | 597 686 689 697 780 |
-| 67 | 3013 | Scroll of Protection | 0 | 95 285 474 475 476 |
-| 66 | 1520 | Troll Sweat | 15 | 587 667 669 670 672 |
-| 66 | 262890 | Sealed Artisan's Writ | 0 | 1783 2645 4466 5259 5283 |
-| 65 | 2455 | Minor Mana Potion | 0 | 117 124 430 481 500 |
-| 65 | 7909 | Aquamarine | 7 | 781 2640 2647 2727 4844 |
-| 65 | 211853 | Scroll: VOCE WELL | 0 | 217 437 440 452 657 |
-| 63 | 7973 | Big-mouth Clam | 7 | 747 750 751 752 950 |
-| 63 | 211854 | Scroll: OMIT KESA | 0 | 3 127 213 429 435 |
-| 62 | 211784 | Scroll: WUBBA WUBBA | 0 | 124 217 429 533 547 |
-| 61 | 5523 | Small Barnacled Clam | 7 | 126 127 171 391 422 |
-| 61 | 8948 | Dried King Bolete | 0 | 1783 1784 1785 1787 1789 |
-| 60 | 117 | Tough Jerky | 0 | 97 448 478 706 707 |
-| 60 | 1181 | Scroll of Spirit | 0 | 40 590 1115 1116 1135 |
-| 60 | 6149 | Greater Mana Potion | 0 | 750 781 783 1489 1563 |
-| 59 | 213545 | Scroll: PEATCHY ATTAX | 0 | 667 669 684 688 780 |
-| 57 | 17056 | Light Feather | 15 | 154 199 428 1109 1194 |
-| 57 | 211786 | Scroll: CHAP BALK WELLES | 0 | 95 97 116 124 423 |
-| 56 | 12037 | Mystery Meat | 7 | 1082 1084 1150 1151 1152 |
-| 55 | 1206 | Moss Agate | 7 | 202 424 435 547 949 |
-| 54 | 262888 | Sealed Journeyman's Writ | 0 | 203 212 930 1010 1020 |
-| 53 | 213543 | Scroll: UPDOG | 0 | 597 745 750 757 768 |
-| 52 | 17058 | Fish Oil | 15 | 747 750 751 752 871 |
-| 51 | 248693 | Waylaid Crate: Expert Textiles | 0 | 678 687 691 940 1082 |
-| 49 | 1707 | Stormwind Brie | 0 | 937 938 939 940 941 |
-| 49 | 248691 | Waylaid Crate: Flowering Expert Herbs | 0 | 595 687 772 780 782 |
-| 48 | 211780 | Scroll: KWYJIBO | 0 | 95 116 118 124 126 |
-| 48 | 248694 | Waylaid Crate: Expert Curiosities | 0 | 669 686 767 780 941 |
-| 47 | 1416 | Rusty Hatchet | 2 | 40 478 480 481 1116 |
-| 47 | 4583 | Thick Furry Mane | 15 | 1817 2680 2681 2727 2728 |
-| 47 | 7972 | Ichor of Undeath | 7 | 1488 1489 1783 1784 1785 |
-| 47 | 211787 | Scroll: LOWER PING WHOMEVER | 0 | 199 454 478 504 1161 |
-| 46 | 12203 | Red Wolf Meat | 7 | 1817 2680 2681 2727 2728 |
-| 45 | 2774 | Rust-covered Blunderbuss | 2 | 40 474 475 478 735 |
-| 44 | 3365 | Frayed Bracers | 4 | 6 38 69 80 257 |
-| 44 | 7910 | Star Ruby | 7 | 687 2929 5226 5649 6196 |
-| 43 | 1370 | Ragged Leather Bracers | 4 | 6 38 69 80 257 |
-| 43 | 1374 | Frayed Shoes | 4 | 38 69 80 257 299 |
-| 43 | 1413 | Feeble Sword | 2 | 475 478 735 1115 1135 |
-| 43 | 1414 | Cracked Sledge | 2 | 40 474 481 1116 1135 |
-| 43 | 1417 | Beaten Battle Axe | 2 | 97 732 1115 1123 1211 |
-| 43 | 2773 | Cracked Shortbow | 2 | 40 474 478 735 1117 |
-| 43 | 211785 | Scroll: CWAL | 0 | 36 117 199 423 454 |
-| 42 | 1367 | Ragged Leather Boots | 4 | 6 38 80 257 299 |
-| 42 | 1372 | Ragged Cloak | 4 | 6 38 80 257 299 |
-| 42 | 1411 | Withered Staff | 2 | 40 116 285 474 480 |
-| 42 | 5524 | Thick-shelled Clam | 7 | 1024 1025 1026 1027 1028 |
-| 41 | 730 | Murloc Eye | 7 | 126 127 171 391 422 |
-| 41 | 1366 | Ragged Leather Pants | 4 | 38 69 80 257 299 |
-| 41 | 2318 | Light Leather | 7 | 113 213 565 822 1022 |
-| 40 | 1377 | Frayed Gloves | 4 | 6 38 69 80 257 |
-| 40 | 1380 | Frayed Robe | 4 | 6 38 69 80 257 |
-| 40 | 2211 | Bent Large Shield | 4 | 6 38 69 80 94 |
-| 40 | 2654 | Flimsy Chain Pants | 4 | 6 38 69 80 257 |
-| 40 | 6530 | Nightcrawlers | 0 | 3 210 511 570 604 |
-| 39 | 1369 | Ragged Leather Belt | 4 | 38 69 80 103 257 |
-| 39 | 2210 | Battered Buckler | 4 | 38 80 94 257 299 |
-| 39 | 3363 | Frayed Belt | 4 | 6 80 257 299 705 |
-| 39 | 4775 | Cracked Bill | 15 | 154 199 428 1109 1194 |
-| 38 | 1368 | Ragged Leather Gloves | 4 | 6 80 94 103 257 |
-| 37 | 1378 | Frayed Pants | 4 | 6 38 80 299 475 |
-| 37 | 1412 | Crude Bastard Sword | 2 | 116 327 478 480 1123 |
-| 37 | 1427 | Patchwork Shoes | 4 | 40 116 474 476 735 |
-| 37 | 2649 | Flimsy Chain Belt | 4 | 6 38 80 103 257 |
-| 37 | 2656 | Flimsy Chain Vest | 4 | 6 38 80 257 299 |
-| 37 | 3012 | Scroll of Agility | 0 | 122 424 434 437 440 |
+| 673 | 4306 | Silk Cloth | 7 | 3 48 202 203 210 |
+| 511 | 2589 | Linen Cloth | 7 | 3 6 38 40 48 |
+| 466 | 2592 | Wool Cloth | 7 | 3 48 98 122 125 |
+| 401 | 4338 | Mageweave Cloth | 7 | 587 595 597 660 667 |
+| 171 | 1205 | Melon Juice | 0 | 3 202 203 205 206 |
+| 154 | 8766 | Morning Glory Dew | 0 | 950 1783 1784 1785 1787 |
+| 151 | 1645 | Moonberry Juice | 0 | 669 670 676 745 750 |
+| 144 | 929 | Healing Potion | 0 | 203 205 212 397 431 |
+| 143 | 1179 | Ice Cold Milk | 0 | 95 98 117 122 123 |
+| 136 | 159 | Refreshing Spring Water | 0 | 6 38 40 46 80 |
+| 136 | 8146 | Wicked Claw | 7 | 682 684 686 687 689 |
+| 133 | 1708 | Sweet Nectar | 0 | 587 588 597 660 667 |
+| 125 | 4599 | Cured Ham Steak | 0 | 669 670 672 675 676 |
+| 124 | 262890 | Sealed Artisan's Writ | 0 | 1783 1789 1811 2645 2648 |
+| 124 | 274964 | Mote of Unstable Magic | 15 | 1853 5271 5709 5710 5711 |
+| 123 | 818 | Tigerseye | 7 | 36 95 113 114 116 |
+| 122 | 3385 | Lesser Mana Potion | 0 | 48 202 203 205 206 |
+| 116 | 13446 | Major Healing Potion | 0 | 1783 1784 1785 1787 1789 |
+| 113 | 1710 | Greater Healing Potion | 0 | 587 588 595 667 671 |
+| 113 | 3928 | Superior Healing Potion | 0 | 669 751 782 783 818 |
+| 109 | 858 | Lesser Healing Potion | 0 | 95 117 121 122 126 |
+| 107 | 5635 | Sharp Claw | 7 | 205 206 213 441 533 |
+| 104 | 262889 | Sealed Expert's Writ | 0 | 595 597 667 674 676 |
+| 102 | 1210 | Shadowgem | 7 | 114 122 126 127 171 |
+| 101 | 213546 | Scroll: SHOOBEEDOOP | 0 | 92 667 683 687 701 |
+| 99 | 7909 | Aquamarine | 7 | 752 781 1562 1783 2565 |
+| 97 | 213544 | Scroll: TOPAZ YORAK | 0 | 669 677 686 687 701 |
+| 91 | 774 | Malachite | 7 | 36 43 46 95 113 |
+| 91 | 211855 | Scroll: STHENIC LUNATE | 0 | 124 154 205 423 432 |
+| 90 | 3771 | Wild Hog Shank | 0 | 587 588 595 597 660 |
+| 88 | 211853 | Scroll: VOCE WELL | 0 | 98 127 206 210 217 |
+| 88 | 213545 | Scroll: PEATCHY ATTAX | 0 | 660 667 669 684 688 |
+| 87 | 8952 | Roasted Quail | 0 | 5977 6004 6005 6006 6007 |
+| 86 | 2287 | Haunch of Meat | 0 | 98 117 123 124 423 |
+| 86 | 213547 | Scroll: THAW WORDS | 0 | 597 687 689 697 780 |
+| 83 | 118 | Minor Healing Potion | 0 | 40 46 61 94 97 |
+| 82 | 3770 | Mutton Chop | 0 | 205 206 212 429 431 |
+| 81 | 5637 | Large Fang | 7 | 205 681 682 684 685 |
+| 79 | 2455 | Minor Mana Potion | 0 | 95 117 124 422 423 |
+| 78 | 3013 | Scroll of Protection | 0 | 46 95 124 285 474 |
+| 78 | 6149 | Greater Mana Potion | 0 | 750 781 783 1489 1490 |
+| 78 | 211784 | Scroll: WUBBA WUBBA | 0 | 124 127 171 212 217 |
+| 78 | 211854 | Scroll: OMIT KESA | 0 | 3 127 213 429 435 |
+| 76 | 8948 | Dried King Bolete | 0 | 1783 1784 1785 1787 1789 |
+| 76 | 213543 | Scroll: UPDOG | 0 | 597 736 745 750 757 |
+| 73 | 17057 | Shiny Fish Scales | 15 | 391 544 871 873 875 |
+| 72 | 262888 | Sealed Journeyman's Writ | 0 | 203 212 232 565 930 |
+| 71 | 1181 | Scroll of Spirit | 0 | 124 126 474 590 1115 |
+| 68 | 1520 | Troll Sweat | 15 | 587 667 669 670 672 |
+| 68 | 7972 | Ichor of Undeath | 7 | 1488 1489 1783 1784 1785 |
+| 67 | 7910 | Star Ruby | 7 | 687 2929 5226 5269 5649 |
+| 66 | 7973 | Big-mouth Clam | 7 | 747 750 751 752 950 |
+| 65 | 211786 | Scroll: CHAP BALK WELLES | 0 | 95 97 114 116 117 |
+| 64 | 1206 | Moss Agate | 7 | 202 424 435 547 628 |
+| 63 | 5523 | Small Barnacled Clam | 7 | 126 127 171 391 422 |
+| 62 | 248693 | Waylaid Crate: Expert Textiles | 0 | 678 687 691 940 1082 |
+| 61 | 117 | Tough Jerky | 0 | 97 448 478 706 707 |
+| 61 | 248691 | Waylaid Crate: Flowering Expert Herbs | 0 | 595 687 772 780 782 |
+| 60 | 12037 | Mystery Meat | 7 | 1082 1084 1150 1151 1152 |
+| 58 | 17056 | Light Feather | 15 | 154 199 428 1109 1194 |
+| 57 | 211780 | Scroll: KWYJIBO | 0 | 95 116 118 123 124 |
+| 55 | 5759 | Thorium Lockbox | 15 | 1827 7028 7460 8528 8904 |
+| 54 | 17058 | Fish Oil | 15 | 747 750 751 752 871 |
+| 53 | 1707 | Stormwind Brie | 0 | 937 938 939 940 941 |
+| 53 | 3365 | Frayed Bracers | 4 | 6 38 69 80 257 |
+| 53 | 4583 | Thick Furry Mane | 15 | 1817 2680 2681 2727 2728 |
+| 53 | 211785 | Scroll: CWAL | 0 | 36 95 117 199 423 |
+| 53 | 211787 | Scroll: LOWER PING WHOMEVER | 0 | 199 454 478 504 1161 |
+| 52 | 1416 | Rusty Hatchet | 2 | 40 478 480 481 1116 |
+| 52 | 2318 | Light Leather | 7 | 113 213 345 565 822 |
+| 51 | 248694 | Waylaid Crate: Expert Curiosities | 0 | 314 669 686 767 780 |
+| 50 | 1411 | Withered Staff | 2 | 40 116 285 474 480 |
+| 50 | 12203 | Red Wolf Meat | 7 | 1817 2680 2681 2727 2728 |
+| 49 | 1417 | Beaten Battle Axe | 2 | 97 480 732 1115 1123 |
+| 47 | 1366 | Ragged Leather Pants | 4 | 38 69 80 257 299 |
+| 47 | 1370 | Ragged Leather Bracers | 4 | 6 38 69 80 257 |
+| 47 | 2774 | Rust-covered Blunderbuss | 2 | 40 474 475 478 735 |
+| 46 | 1367 | Ragged Leather Boots | 4 | 6 38 80 257 299 |
+| 46 | 1374 | Frayed Shoes | 4 | 38 69 80 257 299 |
+| 46 | 1378 | Frayed Pants | 4 | 6 38 80 299 475 |
+| 46 | 1413 | Feeble Sword | 2 | 475 478 735 1115 1135 |
+| 46 | 1414 | Cracked Sledge | 2 | 474 478 481 1116 1135 |
+| 46 | 2319 | Medium Leather | 7 | 205 206 533 681 683 |
+| 46 | 2773 | Cracked Shortbow | 2 | 474 478 735 1117 1134 |
+| 46 | 3363 | Frayed Belt | 4 | 6 80 257 299 475 |
+| 45 | 1377 | Frayed Gloves | 4 | 6 38 69 80 257 |
+| 45 | 2211 | Bent Large Shield | 4 | 6 38 69 80 94 |
+| 44 | 730 | Murloc Eye | 7 | 126 127 171 391 422 |
+| 44 | 1372 | Ragged Cloak | 4 | 6 38 80 257 299 |
+| 44 | 1415 | Carpenter's Mallet | 2 | 116 474 478 480 1116 |
+| 44 | 2654 | Flimsy Chain Pants | 4 | 6 38 69 80 257 |
+| 44 | 248682 | Waylaid Crate: Apprentice Herbs | 0 | 114 430 452 458 580 |
+| 44 | 248689 | Waylaid Crate: Journeyman Curiosities | 0 | 3 206 681 787 1013 |
+| 43 | 1380 | Frayed Robe | 4 | 6 38 69 80 257 |
+| 43 | 1514 | Rusty Warhammer | 2 | 95 117 124 126 500 |
+| 43 | 1705 | Lesser Moonstone | 7 | 533 587 694 702 785 |
+| 43 | 2777 | Feeble Shortbow | 2 | 114 117 123 423 448 |
+| 43 | 5524 | Thick-shelled Clam | 7 | 1024 1025 1026 1027 1028 |
+| 43 | 248690 | Waylaid Crate: Earthly Expert Herbs | 0 | 667 684 772 1490 1557 |
+| 43 | 248697 | Waylaid Crate: Artisan Ore | 0 | 2645 2648 4493 5277 5280 |
