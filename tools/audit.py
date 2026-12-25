@@ -69,8 +69,10 @@ def audit(lock_path: Path = DEFAULT_LOCK, inputs: Path = DEFAULT_INPUTS) -> str:
     qi = load_json(inputs / "DT" / "data" / "quest-items.json")
     out += ["", "## DT data/quest-items.json", "", f"- Fields: {_fmt(Counter(qi.keys()))}; items: {len(qi.get('items', []))}"]
 
-    fdb = ForeverDB.load(inputs / "FDB")
-    out += ["", "## FDB ForeverDB.lua + ForeverDB_3.lua (build-time only, not shipped)", "",
+    fdb_source = next(source for source in lock["sources"] if source["key"] == "FDB")
+    fdb = ForeverDB.load(inputs / "FDB", fdb_source["files"])
+    lua_files = ", ".join(Path(entry["path"]).name for entry in fdb_source["files"] if entry["path"].endswith(".lua"))
+    out += ["", f"## FDB {lua_files} (build-time only, not shipped)", "",
             f"- Tables read: item ({len(fdb.items)}), quest ({len(fdb.quests)}), qx ({len(fdb.qx)}), qg ({len(fdb.qg)}), meta",
             f"- meta: {', '.join(f'{k}={v}' for k, v in sorted(fdb.meta.items()) if not isinstance(v, (dict, list)))}",
             "- qx fields used: [10] required items, [11] zone or sort (-364 Darkmoon Faire), [13] flags (bit 1 repeatable),",

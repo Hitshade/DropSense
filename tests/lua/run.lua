@@ -1043,13 +1043,13 @@ test("real Dread Swoop data shows crafting drops and priced gear from an establi
   ns.Settings:Set("priceThreshold", 500)
   ns.Settings:Set("showChanceCompact", true)
   hostile(4692); M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "Buzzard Wing.*34%%"))
+  ok(has(GameTooltip, "Buzzard Wing.*35%%"))
   ok(has(GameTooltip, "Headhunter's Cloak.*1%.1%%"))
-  ok(not has(GameTooltip, "limited sample"), "71 opened corpses clears the limited-sample threshold")
+  ok(not has(GameTooltip, "limited sample"), "74 opened corpses clears the limited-sample threshold")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "34%% observed %(71 looted corpses%)"))
-  ok(has(GameTooltip, "1%.1%% observed %(71 looted corpses%)"))
+  ok(has(GameTooltip, "35%% observed %(74 looted corpses%)"))
+  ok(has(GameTooltip, "1%.1%% observed %(74 looted corpses%)"))
   _G.TSM_API = nil
 end)
 

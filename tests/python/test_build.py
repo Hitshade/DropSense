@@ -46,6 +46,18 @@ def test_reviewed_fixtures_reproduce(built):
             assert c[k] == v, (fx["npcName"], k)
 
 
+def test_quest_objectives_from_pinned_foreverdb_continuation(built):
+    from tools.adapters.foreverdb import ForeverDB
+
+    source = next(source for source in load_lock(DEFAULT_LOCK)["sources"] if source["key"] == "FDB")
+    first_files = [entry for entry in source["files"] if entry["path"] != "ForeverDB/ForeverDB_4.lua"]
+    assert ForeverDB.load(DEFAULT_INPUTS / "FDB", first_files).turn_in(7894) is None
+
+    res, out = built
+    assert res["manifest"]["counts"]["purposeItems"] == 51
+    assert "[4363]" in (out / "data" / "Purposes.lua").read_text()
+
+
 def test_no_zero_chance_rows(built):
     res, _ = built
     for c in res["canon"]:

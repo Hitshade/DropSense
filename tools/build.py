@@ -50,7 +50,7 @@ def run(lock_path: Path, inputs: Path, curation: Path, out: Path, reports_dir: P
     shared = droptables.parse_shared(load_json(inputs / "DT" / "data" / "shared.json"))
     egl = droptables.parse_eglink_import(load_json(inputs / "DT" / "data" / "imports" / "eglink.json"))
     quest_items = droptables.parse_quest_items(load_json(inputs / "DT" / "data" / "quest-items.json"))
-    fdb = ForeverDB.load(inputs / "FDB")
+    fdb = ForeverDB.load(inputs / "FDB", fdb_src["files"])
 
     exclusions = load_json(curation / "exclusions.json")
     observed, alternate, canon, stats = build_layers(shared, egl, quest_items, exclusions)

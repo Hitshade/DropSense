@@ -52,8 +52,9 @@ class ForeverDB:
         self._by_item: dict[int, list[TurnIn]] | None = None
 
     @classmethod
-    def load(cls, root: Path) -> "ForeverDB":
-        files = [root / "ForeverDB" / "ForeverDB.lua", root / "ForeverDB" / "ForeverDB_3.lua"]
+    def load(cls, root: Path, pinned_files: list[dict]) -> "ForeverDB":
+        """Read only generated Lua files named in the verified source lock, in lock order."""
+        files = [root / entry["path"] for entry in pinned_files if entry["path"].endswith(".lua")]
         return cls(read_tables(files, {"item", "quest", "qx", "qg", "meta"}))
 
     def item_name(self, item_id: int) -> str | None:
