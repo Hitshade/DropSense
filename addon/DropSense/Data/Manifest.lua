@@ -3,11 +3,11 @@
 local _, ns = ...
 ns.Data = ns.Data or {}
 ns.Data.Manifest = {
-counts={allNpcs=3650,alternateNpcs=164,alternatePairs=218,observedNpcs=3650,observedPairs=40981,purposeItems=51},
-dataVersion="668517c6e4a3",
+counts={allNpcs=3675,alternateNpcs=164,alternatePairs=218,observedNpcs=3675,observedPairs=42260,purposeItems=51},
+dataVersion="ee810ff84df5",
 excludedItems={},
 excludedNpcs={},
-files={["Alternate.lua"]="0f8f0b9d8046401799526458c29321d79fc668ce650cfdf349f4eb8d3b7c52e2",["Observed.lua"]="f9175f0779c6619d39ce4ab3d4477c5ea139024801ab336e24d3a37a10be72a0",["Purposes.lua"]="76c8be0dc301b34ee0b43b60c2ccd0c794fc66fa24a40fa15cad0d5122525c83"},
+files={["Alternate.lua"]="4742eef22be9c9ec64310fcaa1a3d7da75f9015d3f05fd1fc40c120f4b9ce719",["Observed.lua"]="93ee64fdbbde8f814f5f0aeef174e79dd55aff71061accf6199c167866fb81fa",["Purposes.lua"]="76c8be0dc301b34ee0b43b60c2ccd0c794fc66fa24a40fa15cad0d5122525c83"},
 layers={alternate=true,observed=true,reference=false},
-sources={DT={attribution="Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables",built=1798231778,dataAsOf="2026-12-25T20:49:38Z",licence="CC BY-SA 4.0",revision="716715de4b0ef9f1fe89f677c0bb94c4b689c248",submissions=292},EGL={attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0; changed by Drop Tables and DropSense",dataAsOf="1.60.1.70205 to 1.60.1.71619",licence="CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0",revision="716715de4b0ef9f1fe89f677c0bb94c4b689c248"},FDB={attribution="ForeverDB contributors",dataAsOf="2026-12-25",licence="GPL-3.0 (build-time verification only; not shipped)",revision="4d1d7d6cabb187771cdb10a46a96efede284c409"}},
+sources={DT={attribution="Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables",built=1798316300,dataAsOf="2026-12-26T20:18:20Z",licence="CC BY-SA 4.0",revision="d257453dce417159c9480285a84e7277306dea11",submissions=310},EGL={attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0; changed by Drop Tables and DropSense",dataAsOf="1.60.1.70205 to 1.60.1.71619",licence="CC BY 4.0 (Efficient Games), adapted by DT under CC BY-SA 4.0",revision="d257453dce417159c9480285a84e7277306dea11"},FDB={attribution="ForeverDB contributors",dataAsOf="2026-12-26",licence="GPL-3.0 (build-time verification only; not shipped)",revision="9d3b81ed7e683fdbf89177ca77f34d1deef674b6"}},
 }

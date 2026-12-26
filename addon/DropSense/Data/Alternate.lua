@@ -2,7 +2,7 @@
 -- Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0, as adapted by
 -- Forever Drop Tables (CC BY-SA 4.0). Changed by DropSense: only quest-class items that the Drop Tables merge
 -- leaves out, solo corpses only. Licence of this file: CC BY-SA 4.0. Never summed with Observed.lua.
--- Source revision 716715de4b0ef9f1fe89f677c0bb94c4b689c248 (EG Link builds 1.60.1.70205 to 1.60.1.71619).
+-- Source revision d257453dce417159c9480285a84e7277306dea11 (EG Link builds 1.60.1.70205 to 1.60.1.71619).
 -- Layout: [npcId] = {kills, lootable, opened, itemId, corpsesWithItem, ...}
 local _, ns = ...
 ns.Data = ns.Data or {}
@@ -57,7 +57,7 @@ ns.Data.Alternate = {
 [2358]={3,3,3,3745,1},
 [2415]={1,1,1,3711,1},
 [2545]={2,2,2,2745,1},
-[2727]={26,20,20,4582,2},
+[2727]={27,21,21,4582,2},
 [2728]={28,25,19,4582,2},
 [2729]={45,36,35,4582,10},
 [2927]={17,17,17,5117,2},
@@ -128,9 +128,9 @@ ns.Data.Alternate = {
 [7154]={6,6,6,21377,1},
 [7156]={6,5,5,21377,2},
 [7158]={7,7,7,21377,3},
-[7438]={41,41,41,12431,2,21383,9},
-[7439]={58,58,58,12431,5,21383,9},
-[7440]={80,80,80,12431,7,21383,15},
+[7438]={45,45,45,12431,2,21383,11},
+[7439]={62,62,62,12431,5,21383,10},
+[7440]={93,93,93,12431,7,21383,18},
 [7454]={4,4,4,12433,1},
 [7455]={9,8,8,5117,2},
 [7459]={11,11,11,12435,2},
