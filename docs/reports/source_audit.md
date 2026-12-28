@@ -7,8 +7,8 @@ pinned revisions, counted across all records. Nothing here is copied from upstre
 
 | Key | Repository | Revision | Enabled | Shipped | Licence |
 |---|---|---|---|---|---|
-| DT | valcheffnet/DropTables | `d257453dce41` | True | True | CC-BY-SA-4.0 |
-| FDB | foreverfraddons/forever-db | `9d3b81ed7e68` | True | False | GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt |
+| DT | valcheffnet/DropTables | `550a7be3fedb` | True | True | CC-BY-SA-4.0 |
+| FDB | foreverfraddons/forever-db | `f5cfc86e73c4` | True | False | GPL-3.0 (merged data as declared); constituents differ, see LICENSE-DATA.txt |
 | EL | Everloot/everloot | `1453617b74c3` | False | False | data CC-BY-SA-4.0; code AGPL-3.0 |
 | CM | cmangos/classic-db | `` | False | False | GPL-3.0 (to be confirmed from LICENSE.md before enabling) |
 | NDB | zmarotrix/NorgannonDB | `` | False | False | GPL-3.0 per repository (constituents not audited) |
@@ -19,16 +19,16 @@ Input hash check: all pinned files match
 
 | Source | File | Bytes | SHA-256 |
 |---|---|---|---|
-| DT | data/shared.json | 10475312 | `b41dff0265234512aad27c457069c35c4568cc0fff54ca9e884b60bae4651e5c` |
-| DT | data/imports/eglink.json | 1784464 | `9a7b5c1cc415fdf216188f6edc673d53d624698c6c3a7c76f2667e212d0be27e` |
+| DT | data/shared.json | 11362700 | `3f480ab97707ce380e5540ad9d5898fcd2502b87007397eaa1294735ca1b612a` |
+| DT | data/imports/eglink.json | 1788342 | `5a5856e947aa88777622cf2e3ebe28c152862002e7fdbf815e62aafb6a72448f` |
 | DT | data/quest-items.json | 36790 | `8f9417c928a9e8fe29a9caefbf0f1a4fe1e09398c60345ab8f0d2319af0af450` |
 | DT | LICENSE-DATA | 24522 | `9040904034456b98133cf7da358cf06abc4f6123d9c02f284ab43b2a3d306c45` |
 | DT | data/README.md | 13447 | `05275287ddec383dddfa4c129707855b919667c5682dc94ab093bad14679bc18` |
-| FDB | ForeverDB/ForeverDB.lua | 3444929 | `bd75c9a904eee931aed5fd94c5eccddc628bec8fd359daccbcd2fb6fea7b2d79` |
-| FDB | ForeverDB/ForeverDB_3.lua | 3465315 | `74afba8932c3e6de47637ff6c92c346b46b6bfc1468d6a095ffc45ea48f97cd8` |
-| FDB | ForeverDB/ForeverDB_4.lua | 3277836 | `da0edaeaaf0384676de1bc288923f86621c1335cf6bedb9efc8cb2c75f5604bf` |
+| FDB | ForeverDB/ForeverDB.lua | 3454400 | `1c2e18fd184c17e138cdd8314fb0087ad0b037f21c9ac0b843713d6ff724ae7d` |
+| FDB | ForeverDB/ForeverDB_3.lua | 3482752 | `3e0894f93f22b093417005a46ba663daf84a3f1e9f27e7a941550fd5411d2459` |
+| FDB | ForeverDB/ForeverDB_4.lua | 3291902 | `0f28c706873f74548b0c699a8c264a2beaf48558933c15a6ffbefeb1b49bb7e9` |
 | FDB | ForeverDB/LICENSE-DATA.txt | 4610 | `586a9081a494deb4704af4505fba1adcb0222c9b89bd4246915919fcb719ee5b` |
-| FDB | README.md | 59388 | `c599b9e69eb077e1b37282e53c1af8ccec46afef1ea92946984382d6981b2528` |
+| FDB | README.md | 67376 | `034acf1144736a9524bc99043f57ad5ffb20f29aef3f11b4712f4dfc5224f8c4` |
 
 Disabled source EL: Already inside DT shared.json (DT imports the Everloot corpus daily; summing would double count). everloot.app was unreachable from the build environment, and bulk export needs an account API key. Kept as a documented alternate for v1.1.
 
@@ -39,19 +39,19 @@ Disabled source NDB: Alternative metadata provider; one provider per relationshi
 ## DT data/shared.json
 
 - Top-level fields: `attribution` (1), `built` (1), `imports` (1), `license` (1), `mobs` (1), `submissions` (1)
-- `license` value: `CC-BY-SA-4.0`; `built`: 1798316300
-- Mobs: 4106. Mob fields: `buckets` (4106), `from` (4106), `maps` (4106), `maxLevel` (3091), `minLevel` (3091), `name` (3409), `skins` (740), `spots` (3067)
-- Bucket keys (group size): `1` (3765), `2` (2473), `3` (1658), `4` (1283), `5` (1407), `6` (243)
-- Bucket fields: `items` (10829), `kills` (10829), `lootable` (10829), `money` (10829), `opened` (10829)
-- Item record fields: `drops` (53629), `max` (51419), `min` (51419), `qty` (53629)
+- `license` value: `CC-BY-SA-4.0`; `built`: 1798429701
+- Mobs: 4156. Mob fields: `buckets` (4156), `from` (4156), `maps` (4156), `maxLevel` (3136), `minLevel` (3136), `name` (3452), `skins` (754), `spots` (3113)
+- Bucket keys (group size): `1` (3811), `2` (2538), `3` (1816), `4` (1368), `5` (1463), `6` (263)
+- Bucket fields: `items` (11259), `kills` (11259), `lootable` (11259), `money` (11259), `opened` (11259)
+- Item record fields: `drops` (58470), `max` (56393), `min` (56393), `qty` (58470)
 - Used: kills, lootable, opened, items[].drops (qty for reports only). Ignored: name, levels, maps, spots, from, skins, money.
 
 ## DT data/imports/eglink.json
 
 - Top-level fields: `index` (1), `issue` (1), `names` (1), `partial` (1), `received` (1), `result` (1), `source` (1), `submitter` (1)
 - `source` fields: `builds` (1), `copyright` (1), `license` (1), `name` (1), `notice` (1), `url` (1); licence `CC BY 4.0`
-- Mobs: 1811. Mob fields: `buckets` (1811), `cells` (1811), `levels` (1811), `maps` (1811), `name` (1811), `skins` (502)
-- Bucket fields: `items` (1656), `kills` (1656), `lootable` (1656), `money` (1656), `opened` (1656)
+- Mobs: 1815. Mob fields: `buckets` (1815), `cells` (1815), `levels` (1815), `maps` (1815), `name` (1815), `skins` (502)
+- Bucket fields: `items` (1660), `kills` (1660), `lootable` (1660), `money` (1660), `opened` (1660)
 - Used only for quest-class items that the DT merge leaves out (see quest-items.json).
 
 ## DT data/quest-items.json
@@ -60,8 +60,8 @@ Disabled source NDB: Alternative metadata provider; one provider per relationshi
 
 ## FDB ForeverDB.lua, ForeverDB_3.lua, ForeverDB_4.lua (build-time only, not shipped)
 
-- Tables read: item (32349), quest (6357), qx (6149), qg (5740), meta
-- meta: build=2026-12-26, chainPrereqs=159, combed=68, fixes=84, hash=06698f7de17e8fd5, recordings=72, schema=1, sources=WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings, waitingForComb=78
+- Tables read: item (32349), quest (6358), qx (6149), qg (5742), meta
+- meta: build=2026-12-28, chainPrereqs=159, combed=72, fixes=122, hash=a0b1ed0dcdb4e4f0, ownQuiet=None, recordings=77, removedSpots=26, schema=1, sources=WoW Forever client tables + AllTheThings + QuestieDB (Forever) + VMaNGOS + cMaNGOS classic-db + pfQuest + LegacyForever + Shortest Path Forever, cross-checked, + Drop Tables + Kovarel reputation reference (with permission) + WoW Forever in-game recordings, waitingForComb=81
 - qx fields used: [10] required items, [11] zone or sort (-364 Darkmoon Faire), [13] flags (bit 1 repeatable),
   [15] reputation pairs. item fields used: [1] name, [5] class, [6] subclass.
-- Turn-in edges derivable: 4635 over 2861 items.
+- Turn-in edges derivable: 4636 over 2862 items.

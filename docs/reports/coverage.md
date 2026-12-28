@@ -1,6 +1,6 @@
 # Coverage report
 
-Built from DT `d257453dce41` (data built 2026-12-26T20:18:20Z) and EG Link via DT. Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.
+Built from DT `550a7be3fedb` (data built 2026-12-28T03:48:21Z) and EG Link via DT. Kill loot only; skinning, pickpocket, gathering, fishing and containers are not in 1.0.
 
 Coverage is partial by nature: these are the NPCs that players reported. Absence means *unknown*, never *does not drop*.
 
@@ -8,25 +8,25 @@ Coverage is partial by nature: these are the NPCs that players reported. Absence
 
 | Layer | NPCs | NPC-item pairs |
 |---|---|---|
-| observed (DT shared.json) | 3675 | 42260 |
+| observed (DT shared.json) | 3721 | 45930 |
 | alternate (EG Link via DT, quest-class items only) | 164 | 218 |
-| any layer | 3675 | 42478 |
+| any layer | 3721 | 46148 |
 
 ## Sample size of item pairs (opened corpses)
 
 | Band | Pairs |
 |---|---|
-| low (<10) | 2706 |
-| limited (10-49) | 11440 |
-| established (>=50) | 28332 |
+| low (<10) | 2602 |
+| limited (10-49) | 11232 |
+| established (>=50) | 32314 |
 
 ## Observed NPCs by looted-corpse sample
 
 | Band | NPCs |
 |---|---|
-| low | 956 |
-| limited | 1380 |
-| established | 1339 |
+| low | 903 |
+| limited | 1356 |
+| established | 1462 |
 
 ## Quality checks
 
@@ -34,8 +34,8 @@ Coverage is partial by nature: these are the NPCs that players reported. Absence
 |---|---|
 | pairs with unknown probability (no denominator) | 0 |
 | pairs below 0.01 % (flagged tiny, not rounded to 0) | 0 |
-| DT mobs without opened corpses (skipped, no chance) | 283 |
-| DT mobs with kills but no item drops | 148 |
+| DT mobs without opened corpses (skipped, no chance) | 297 |
+| DT mobs with kills but no item drops | 138 |
 | EG Link quest-class pairs considered | 218 |
 | EG Link pairs shadowed by DT (not added) | 0 |
 | pairs removed by curation/exclusions.json | 0 |

@@ -1013,7 +1013,7 @@ test("dungeon tooltip uses observed data and skips restricted or unknown enemies
   ok(has(GameTooltip, "Silk Cloth.*limited sample"), "instance GUID matches the shipped boss record")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "found in 2 of 25 opened"), "instance uses the actual observed sample")
+  ok(has(GameTooltip, "found in 2 of 29 opened"), "instance uses the actual observed sample")
 
   GameTooltip:ClearLines()
   ns.Tooltip.OnUnit(GameTooltip, { guid = { secret = true } })
@@ -1043,13 +1043,13 @@ test("real Dread Swoop data shows crafting drops and priced gear from an establi
   ns.Settings:Set("priceThreshold", 500)
   ns.Settings:Set("showChanceCompact", true)
   hostile(4692); M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "Buzzard Wing.*35%%"))
-  ok(has(GameTooltip, "Headhunter's Cloak.*1%.1%%"))
-  ok(not has(GameTooltip, "limited sample"), "74 opened corpses clears the limited-sample threshold")
+  ok(has(GameTooltip, "Buzzard Wing.*33%%"))
+  ok(has(GameTooltip, "Headhunter's Cloak.*0%.96%%"))
+  ok(not has(GameTooltip, "limited sample"), "82 opened corpses clears the limited-sample threshold")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "35%% observed %(74 looted corpses%)"))
-  ok(has(GameTooltip, "1%.1%% observed %(74 looted corpses%)"))
+  ok(has(GameTooltip, "33%% observed %(82 looted corpses%)"))
+  ok(has(GameTooltip, "0%.96%% observed %(82 looted corpses%)"))
   _G.TSM_API = nil
 end)
 
