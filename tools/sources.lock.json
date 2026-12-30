@@ -16,16 +16,16 @@
       "enabled": true,
       "files": [
         {
-          "bytes": 11795005,
+          "bytes": 12156643,
           "path": "data/shared.json",
           "role": "observed",
-          "sha256": "68f3092298c117f6d23508eb523d9477a8c76c0d74216a6f154fcf821e2693b8"
+          "sha256": "3464e54fbb0d57491e409d8e573d1621a167901661ffbc5492e9dbc6e3138365"
         },
         {
-          "bytes": 1800767,
+          "bytes": 1832820,
           "path": "data/imports/eglink.json",
           "role": "alternate-observed",
-          "sha256": "cb3ae40c40f1591ea242f85f32eb66353152fbd59568ab40bf5d2565790aa2c9"
+          "sha256": "ddc27a29babd9aa0eacd6f46815ff804e51b1799aaee1d67acedfc54b2970b82"
         },
         {
           "bytes": 36790,
@@ -52,9 +52,9 @@
       "licenceFile": "LICENSE-DATA",
       "name": "Forever Drop Tables (shared data)",
       "repo": "valcheffnet/DropTables",
-      "retrievedAt": "2026-12-28T19:45:45Z",
-      "revision": "32025a2c2527f016c29ca184e0b611ebffb4f6c8",
-      "revisionDate": "2026-12-28T19:45:15Z",
+      "retrievedAt": "2026-12-30T14:40:12Z",
+      "revision": "64e23430008756e3672fe87398d991eb6ce57697",
+      "revisionDate": "2026-12-30T13:49:36Z",
       "ruleset": "WoW Forever live servers (EG Link/Everloot imports); Blackthornes import from the Forever beta",
       "schemaVersion": "shared.json as documented in data/README.md at this revision"
     },
@@ -71,28 +71,28 @@
         "Kovarel reputation reference (permission granted to ForeverDB)",
         "InFlight Taxi Timer flight times (MIT)"
       ],
-      "dataAsOf": "2026-12-28 (D.meta.build)",
+      "dataAsOf": "2026-12-30 (D.meta.build)",
       "distribute": false,
       "distributeNote": "Build-time evidence only: verifies curated purpose facts and feeds review reports. The derived turn-in edge layer (Data/Reference.lua) is not shipped until the owner accepts the mixed-constituent risk (qx quest objectives come from QuestieDB). See docs/reports/DATA_AUDIT.md.",
       "enabled": true,
       "files": [
         {
-          "bytes": 3454892,
+          "bytes": 3456303,
           "path": "ForeverDB/ForeverDB.lua",
           "role": "item, quest, qg, npc, meta",
-          "sha256": "651bd19a46253dc6fb9c3f5026b5d9c43aa52e4a149897ec920e011c65b537d6"
+          "sha256": "bfff0642a62457e70d34ada84127dcbf4dd3c466156f1707ae03e45934aacc85"
         },
         {
-          "bytes": 3488223,
+          "bytes": 3499068,
           "path": "ForeverDB/ForeverDB_3.lua",
           "role": "qx (quest objectives, flags, reputation)",
-          "sha256": "be47742dcaa216d6d743aca6bc7d8172bd5bd6eda25a01f451c3c483482c70ba"
+          "sha256": "8f7e6ab6af0e8885f212f88c2124e81a7ee331c946fe6b327eaa7608276906bf"
         },
         {
-          "bytes": 3292512,
+          "bytes": 3296216,
           "path": "ForeverDB/ForeverDB_4.lua",
           "role": "qx continuation (quest objectives, flags, reputation)",
-          "sha256": "9483350663765361d68785e0e97897d6740238fbc51f8b39f37e467698f046a3"
+          "sha256": "70e152ceba6e091f47f83d582e08b9f6dc174286408ff900d580329815449c23"
         },
         {
           "bytes": 4610,
@@ -101,10 +101,10 @@
           "sha256": "586a9081a494deb4704af4505fba1adcb0222c9b89bd4246915919fcb719ee5b"
         },
         {
-          "bytes": 68239,
+          "bytes": 72597,
           "path": "README.md",
           "role": "schema documentation",
-          "sha256": "f692667e716205e270b2c6167eb6913388e469a50d5731794325e05157c27e00"
+          "sha256": "ba1baa032b049ace0b4da5fe37438ca1c0b88f35558085fab7ab22937c26984e"
         }
       ],
       "homepage": "https://github.com/foreverfraddons/forever-db",
@@ -113,9 +113,9 @@
       "licenceFile": "ForeverDB/LICENSE-DATA.txt",
       "name": "ForeverDB (forever-db)",
       "repo": "foreverfraddons/forever-db",
-      "retrievedAt": "2026-12-28T19:45:45Z",
-      "revision": "e561145df9d9aec97180a7aa84cefd0592112a6a",
-      "revisionDate": "2026-12-28T19:03:51Z",
+      "retrievedAt": "2026-12-30T14:40:12Z",
+      "revision": "5250cacd3a01887a8ec323c3f9f8d081854f55b1",
+      "revisionDate": "2026-12-30T12:59:51Z",
       "ruleset": "WoW Forever",
       "schemaVersion": "README.md table list at this revision; generated Lua line grammar checked by tools/adapters/luadata.py"
     },

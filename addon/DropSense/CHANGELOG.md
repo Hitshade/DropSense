@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.15 (2026-12-30)
+
+- Refresh bundled Forever loot data with 3,758 enemies and 49,522 enemy-item pairs.
+
 ## 1.0.14 (2026-12-28)
 
 - Refresh bundled Forever loot data with 3,747 enemies and 48,062 enemy-item pairs.
