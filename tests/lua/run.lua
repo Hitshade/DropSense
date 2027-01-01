@@ -1013,7 +1013,7 @@ test("dungeon tooltip uses observed data and skips restricted or unknown enemies
   ok(has(GameTooltip, "Silk Cloth.*limited sample"), "instance GUID matches the shipped boss record")
   M.shift = true
   M.SetUnit(GameTooltip, "mouseover")
-  ok(has(GameTooltip, "found in 2 of 33 opened"), "instance uses the actual observed sample")
+  ok(has(GameTooltip, "found in 2 of 35 opened"), "instance uses the actual observed sample")
 
   GameTooltip:ClearLines()
   ns.Tooltip.OnUnit(GameTooltip, { guid = { secret = true } })

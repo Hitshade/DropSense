@@ -50,8 +50,9 @@ def test_quest_objectives_from_pinned_foreverdb_continuation(built):
     from tools.adapters.foreverdb import ForeverDB
 
     source = next(source for source in load_lock(DEFAULT_LOCK)["sources"] if source["key"] == "FDB")
-    first_files = [entry for entry in source["files"] if entry["path"] != "ForeverDB/ForeverDB_4.lua"]
-    assert ForeverDB.load(DEFAULT_INPUTS / "FDB", first_files).turn_in(7894) is None
+    turn_in = ForeverDB.load(DEFAULT_INPUTS / "FDB", source["files"]).turn_in(7894)
+    assert turn_in is not None
+    assert 4363 in turn_in.item_ids
 
     res, out = built
     assert res["manifest"]["counts"]["purposeItems"] == 51
